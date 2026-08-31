@@ -3,7 +3,8 @@
 ## Unreleased
 - **FEATURE:** sumy runs in the browser. `micropip.install("sumy")` now works under Pyodide/PyEmscripten ([PEP 783](https://peps.python.org/pep-0783/)), and there is a live demo at https://miso-belica.github.io/sumy/demo/. See [running sumy in the browser](docs/in-the-browser.md).
 - **FEATURE:** `breadability`, `requests` and `docopt-ng` are no longer installed on Emscripten, where they cannot be resolved or cannot work. Every other platform installs them as before.
-- **FIX:** `sumy.utils` and `sumy.parsers.html` no longer import `requests` and `breadability` at import time; both now say what to install when the dependency is missing.
+- **FEATURE:** `sumy.utils.fetch_url` works in the browser, using Pyodide's synchronous `XMLHttpRequest` client instead of `requests`. Only same-origin or CORS-enabled URLs can answer, and `timeout` does not apply there.
+- **FIX:** `sumy.utils` and `sumy.parsers.html` no longer import `requests` and `breadability` at import time; both now raise `ValueError` naming what to install, as the rest of sumy does for a missing optional dependency, and the HTML one repeats the underlying import error so a missing `lxml` is not reported as a missing `breadability`.
 - **FIX:** Fixed the `Thai` extra installing a `pythainlp` that fails to import, like 5.0.0 or any 5.0.5+ on Python 3.8.
 
 ## 0.15.1 (2026-12-19)
