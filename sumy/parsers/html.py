@@ -1,7 +1,5 @@
 from string import punctuation
 
-from breadability.readable import Article
-
 from ..models.dom import ObjectDocumentModel, Paragraph, Sentence
 from ..utils import _FETCH_TIMEOUT, cached_property, fetch_url
 from .parser import DocumentParser
@@ -39,7 +37,22 @@ class HtmlParser(DocumentParser):
 
     def __init__(self, html_content, tokenizer, url=None):
         super().__init__(tokenizer)
-        self._article = Article(html_content, url)
+        self._article = self._read_article(html_content, url)
+
+    @staticmethod
+    def _read_article(html_content, url):
+        # Imported here, not at module level: breadability requires docopt, which PyPI only
+        # carries as a source distribution, so it cannot be installed under Emscripten. That
+        # must not stop the plaintext side of sumy from being imported in a browser.
+        try:
+            from breadability.readable import Article
+        except ImportError as e:
+            raise ImportError(
+                "Parsing HTML requires breadability, which is not available on this platform. "
+                "Please, install it by command 'pip install breadability' or use PlaintextParser."
+            ) from e
+
+        return Article(html_content, url)
 
     @cached_property
     def significant_words(self):
