@@ -2,7 +2,6 @@ import pkgutil
 from contextlib import closing
 from functools import wraps
 
-import requests
 from pycountry import languages
 
 _HTTP_HEADERS = {
@@ -36,6 +35,10 @@ _FETCH_TIMEOUT = (3, 60)
 
 
 def fetch_url(url, timeout=_FETCH_TIMEOUT):
+    # Imported here, not at module level: requests cannot open a socket under Emscripten, so
+    # sumy does not declare it there. Everything else in this module has to keep working.
+    import requests
+
     with closing(requests.get(url, headers=_HTTP_HEADERS, timeout=timeout)) as response:
         response.raise_for_status()
         return response.content
