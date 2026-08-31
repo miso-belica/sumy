@@ -37,7 +37,14 @@ _FETCH_TIMEOUT = (3, 60)
 def fetch_url(url, timeout=_FETCH_TIMEOUT):
     # Imported here, not at module level: requests cannot open a socket under Emscripten, so
     # sumy does not declare it there. Everything else in this module has to keep working.
-    import requests
+    try:
+        import requests
+    except ImportError as e:
+        raise ImportError(
+            "Downloading a document requires requests, which is not available on this platform "
+            "(a browser cannot open a socket). Please, install it by command 'pip install requests' "
+            "or pass the document text to sumy yourself."
+        ) from e
 
     with closing(requests.get(url, headers=_HTTP_HEADERS, timeout=timeout)) as response:
         response.raise_for_status()
