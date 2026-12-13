@@ -1,6 +1,5 @@
 
 
-from sumy._compat import to_unicode
 from sumy.nlp.tokenizers import Tokenizer
 from sumy.parsers.html import HtmlParser
 
@@ -19,14 +18,14 @@ def test_annotated_text():
     assert len(document.paragraphs[0].headings) == 1
     assert len(document.paragraphs[0].sentences) == 1
 
-    assert to_unicode(document.paragraphs[0].headings[0]) == "Toto je nadpis prvej úrovne"
-    assert to_unicode(document.paragraphs[0].sentences[0]) == "Toto je prvý odstavec a to je fajn."
+    assert str(document.paragraphs[0].headings[0]) == "Toto je nadpis prvej úrovne"
+    assert str(document.paragraphs[0].sentences[0]) == "Toto je prvý odstavec a to je fajn."
 
     assert len(document.paragraphs[1].headings) == 0
     assert len(document.paragraphs[1].sentences) == 2
 
-    assert to_unicode(document.paragraphs[1].sentences[0]) == "Tento text je tu aby vyplnil prázdne miesto v srdci súboru."
-    assert to_unicode(document.paragraphs[1].sentences[1]) == "Aj súbory majú predsa city."
+    assert str(document.paragraphs[1].sentences[0]) == "Tento text je tu aby vyplnil prázdne miesto v srdci súboru."
+    assert str(document.paragraphs[1].sentences[1]) == "Aj súbory majú predsa city."
 
 
 def test_no_whitespace_before_punctuation_characters():

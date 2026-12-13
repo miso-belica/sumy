@@ -1,6 +1,5 @@
 
 
-from sumy._compat import to_unicode
 from sumy.nlp.stemmers.czech import stem_word
 from sumy.nlp.tokenizers import Tokenizer
 from sumy.parsers.plaintext import PlaintextParser
@@ -33,7 +32,7 @@ def test_two_sentences():
     summarizer.stop_words = ("já", "jsem", "a", "ta",)
 
     returned = summarizer(document, 10)
-    assert list(map(to_unicode, returned)) == [
+    assert list(map(str, returned)) == [
         "Já jsem 1. věta",
         "A já ta 2. vítězná výhra",
     ]
@@ -48,7 +47,7 @@ def test_two_sentences_but_one_winner():
     summarizer.stop_words = ("já", "jsem", "a", "ta",)
 
     returned = summarizer(document, 1)
-    assert list(map(to_unicode, returned)) == [
+    assert list(map(str, returned)) == [
         "A já ta 2. vítězná věta",
     ]
 
@@ -63,18 +62,18 @@ def test_three_sentences():
     summarizer.stop_words = ("s",)
 
     returned = summarizer(document, 1)
-    assert list(map(to_unicode, returned)) == [
+    assert list(map(str, returned)) == [
         "wb s wb s wb s s s s s s s s s wb",
     ]
 
     returned = summarizer(document, 2)
-    assert list(map(to_unicode, returned)) == [
+    assert list(map(str, returned)) == [
         "wb s wb s wb s s s s s s s s s wb",
         "wc s s wc s s wc",
     ]
 
     returned = summarizer(document, 3)
-    assert list(map(to_unicode, returned)) == [
+    assert list(map(str, returned)) == [
         "wa s s s wa s s s wa",
         "wb s wb s wb s s s s s s s s s wb",
         "wc s s wc s s wc",
@@ -94,18 +93,18 @@ def test_various_words_with_significant_percentage():
     summarizer.stop_words = ("1", "2", "3", "4", "5", "6")
 
     returned = summarizer(document, 1)
-    assert list(map(to_unicode, returned)) == [
+    assert list(map(str, returned)) == [
         "6 e e e e e",
     ]
 
     returned = summarizer(document, 2)
-    assert list(map(to_unicode, returned)) == [
+    assert list(map(str, returned)) == [
         "5 z z z z",
         "6 e e e e e",
     ]
 
     returned = summarizer(document, 3)
-    assert list(map(to_unicode, returned)) == [
+    assert list(map(str, returned)) == [
         "3 c c c",
         "5 z z z z",
         "6 e e e e e",
@@ -126,7 +125,7 @@ def test_real_example():
     summarizer.stop_words = get_stop_words("czech")
 
     returned = summarizer(parser.document, 2)
-    assert list(map(to_unicode, returned)) == [
+    assert list(map(str, returned)) == [
         "Jednalo se o případ chlapce v 6. třídě, který měl problémy s učením.",
         "Připadal si, že je mezi malými dětmi a realizoval se tím, že si ve třídě o rok mladších dětí budoval vedoucí pozici.",
     ]

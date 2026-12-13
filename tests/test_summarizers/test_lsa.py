@@ -3,7 +3,6 @@
 import pytest
 
 import sumy.summarizers.lsa as lsa_module
-from sumy._compat import to_unicode
 from sumy.nlp.stemmers import Stemmer
 from sumy.nlp.tokenizers import Tokenizer
 from sumy.parsers.plaintext import PlaintextParser
@@ -56,7 +55,7 @@ def test_single_sentence():
 
     sentences = summarizer(document, 10)
     assert len(sentences) == 1
-    assert to_unicode(sentences[0]) == "I am the sentence you like"
+    assert str(sentences[0]) == "I am the sentence you like"
 
 
 def test_document():
@@ -71,8 +70,8 @@ def test_document():
 
     sentences = summarizer(document, 2)
     assert len(sentences) == 2
-    assert to_unicode(sentences[0]) == "I am the sentence you like"
-    assert to_unicode(sentences[1]) == "This sentence is better than that above"
+    assert str(sentences[0]) == "I am the sentence you like"
+    assert str(sentences[1]) == "This sentence is better than that above"
 
 
 def test_real_example():

@@ -2,7 +2,6 @@
 
 from os.path import abspath, dirname, join
 
-from sumy._compat import to_unicode
 from sumy.models.dom import ObjectDocumentModel, Paragraph, Sentence
 from sumy.nlp.tokenizers import Tokenizer
 
@@ -15,8 +14,8 @@ def expand_resource_path(path):
 
 def load_resource(path):
     path = expand_resource_path(path)
-    with open(path, "rb") as file:
-        return to_unicode(file.read())
+    with open(path, encoding="utf-8") as file:
+        return file.read()
 
 
 def build_document(*sets_of_sentences):
