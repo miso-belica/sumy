@@ -12,7 +12,7 @@ from .ukrainian import stem_word as ukrainian_stemmer
 
 
 def null_stemmer(object):
-    """Converts given object to unicode with lower letters."""
+    """Returns the word in lower letters."""
     return object.lower()
 
 
