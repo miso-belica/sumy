@@ -2,9 +2,10 @@
 
 import math
 from collections import Counter
+from collections.abc import Sequence
 from pprint import pformat
 
-from .._compat import Sequence, string_types, to_unicode, unicode
+from .._compat import string_types, to_unicode, unicode
 
 
 class TfDocumentModel:

@@ -1,7 +1,5 @@
 
 
-from collections.abc import Sequence
-from itertools import filterfalse as ffilter
 
 unicode = str
 string_types = (bytes, unicode,)
