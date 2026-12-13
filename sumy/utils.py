@@ -9,7 +9,7 @@ from os.path import abspath, dirname, join
 import requests
 from pycountry import languages
 
-from ._compat import string_types, to_string, to_unicode
+from ._compat import string_types, to_unicode
 
 _HTTP_HEADERS = {
     "User-Agent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/109.0",
@@ -65,7 +65,7 @@ def cached_property(getter):
 def expand_resource_path(path):
     directory = dirname(sys.modules["sumy"].__file__)
     directory = abspath(directory)
-    return join(directory, to_string("data"), to_string(path))
+    return join(directory, "data", path)
 
 
 def get_stop_words(language):
@@ -106,4 +106,4 @@ class ItemsCount:
             raise TypeError(f"Unsuported value of items count '{self._value}'.")
 
     def __repr__(self):
-        return to_string(f"<ItemsCount: {self._value!r}>")
+        return f"<ItemsCount: {self._value!r}>"

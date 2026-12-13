@@ -1,6 +1,6 @@
 
 
-from ..._compat import to_string, to_unicode
+from ..._compat import to_unicode
 from ...utils import cached_property
 
 
@@ -34,7 +34,4 @@ class Sentence:
         return self._text
 
     def __repr__(self):
-        return to_string("<%s: %s>") % (
-            "Heading" if self._is_heading else "Sentence",
-            self.__str__()
-        )
+        return f"<{'Heading' if self._is_heading else 'Sentence'}: {self._text}>"

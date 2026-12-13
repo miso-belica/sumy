@@ -2,7 +2,7 @@
 
 from os.path import abspath, dirname, join
 
-from sumy._compat import to_string, to_unicode
+from sumy._compat import to_unicode
 from sumy.models.dom import ObjectDocumentModel, Paragraph, Sentence
 from sumy.nlp.tokenizers import Tokenizer
 
@@ -10,7 +10,7 @@ _TOKENIZER = Tokenizer("czech")
 
 
 def expand_resource_path(path):
-    return join(abspath(dirname(__file__)), to_string("data"), to_string(path))
+    return join(abspath(dirname(__file__)), "data", path)
 
 
 def load_resource(path):

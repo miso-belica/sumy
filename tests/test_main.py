@@ -6,7 +6,7 @@ import pytest
 from docopt import DocoptExit, docopt
 
 from sumy.__main__ import __doc__ as main_doc
-from sumy.__main__ import __version__, handle_arguments, to_string
+from sumy.__main__ import __version__, handle_arguments
 
 DEFAULT_ARGS = {
     '--file': None,
@@ -29,33 +29,33 @@ DEFAULT_ARGS = {
 
 
 def test_ok_args():
-    docopt(to_string(main_doc), ['luhn', '--url=URL', '--format=FORMAT'], version=__version__)
+    docopt(main_doc, ['luhn', '--url=URL', '--format=FORMAT'], version=__version__)
 
 
 def test_args_none():
     with pytest.raises(DocoptExit):
-        docopt(to_string(main_doc), None, version=__version__)
+        docopt(main_doc, None, version=__version__)
 
 
 def test_args_just_command():
-    args = docopt(to_string(main_doc), ['lsa'], version=__version__)
+    args = docopt(main_doc, ['lsa'], version=__version__)
 
     assert DEFAULT_ARGS == args
 
 
 def test_args_two_commands():
     with pytest.raises(DocoptExit):
-        docopt(to_string(main_doc), ['lsa', 'luhn'], version=__version__)
+        docopt(main_doc, ['lsa', 'luhn'], version=__version__)
 
 
 def test_args_url_and_file():
     with pytest.raises(DocoptExit):
-        docopt(to_string(main_doc), ['lsa', '--url=URL', '--file=FILE'], version=__version__)
+        docopt(main_doc, ['lsa', '--url=URL', '--file=FILE'], version=__version__)
 
 
 def test_args_url_and_text():
     with pytest.raises(DocoptExit):
-        docopt(to_string(main_doc), ['lsa', '--url=URL', '--text=TEXT'], version=__version__)
+        docopt(main_doc, ['lsa', '--url=URL', '--text=TEXT'], version=__version__)
 
 
 def test_handle_default_arguments():

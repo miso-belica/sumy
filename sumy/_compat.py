@@ -1,10 +1,6 @@
 string_types = (bytes, str,)
 
 
-def to_string(object):
-    return to_unicode(object)
-
-
 def to_bytes(object):
     if isinstance(object, bytes):
         return object
