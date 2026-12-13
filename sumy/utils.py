@@ -72,16 +72,16 @@ def get_stop_words(language):
         stopwords_data = pkgutil.get_data("sumy", f"data/stopwords/{language}.txt")
     except OSError:
         raise LookupError(f"Stop-words are not available for language {language}.")
-    return parse_stop_words(stopwords_data)
+    return parse_stop_words(stopwords_data.decode("utf-8"))
 
 
 def read_stop_words(filename):
-    with open(filename, "rb") as open_file:
+    with open(filename, encoding="utf-8") as open_file:
         return parse_stop_words(open_file.read())
 
 
 def parse_stop_words(data):
-    return frozenset(w.rstrip() for w in data.decode("utf-8").splitlines() if w)
+    return frozenset(w.rstrip() for w in data.splitlines() if w)
 
 
 class ItemsCount:
