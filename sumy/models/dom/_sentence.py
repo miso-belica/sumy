@@ -1,6 +1,5 @@
 
 
-from ..._compat import to_unicode
 from ...utils import cached_property
 
 
@@ -8,7 +7,7 @@ class Sentence:
     __slots__ = ("_cached_property_words", "_is_heading", "_text", "_tokenizer")
 
     def __init__(self, text, tokenizer, is_heading=False):
-        self._text = to_unicode(text).strip()
+        self._text = text.strip()
         self._tokenizer = tokenizer
         self._is_heading = bool(is_heading)
 

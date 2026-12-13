@@ -1,6 +1,5 @@
 
 
-from .._compat import to_unicode
 from ..models.dom import ObjectDocumentModel, Paragraph, Sentence
 from ..utils import cached_property
 from .parser import DocumentParser
@@ -33,7 +32,7 @@ class PlaintextParser(DocumentParser):
 
     def __init__(self, text, tokenizer):
         super().__init__(tokenizer)
-        self._text = to_unicode(text).strip()
+        self._text = text.strip()
 
     @cached_property
     def significant_words(self):

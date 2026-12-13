@@ -7,7 +7,6 @@ from typing import ClassVar
 
 import nltk
 
-from .._compat import to_unicode
 from ..utils import normalize_language
 
 
@@ -216,11 +215,11 @@ class Tokenizer:
         if hasattr(self._sentence_tokenizer, '_params'):
             extra_abbreviations = self.LANGUAGE_EXTRA_ABREVS.get(self._language, [])
             self._sentence_tokenizer._params.abbrev_types.update(extra_abbreviations)
-        sentences = self._sentence_tokenizer.tokenize(to_unicode(paragraph))
+        sentences = self._sentence_tokenizer.tokenize(paragraph)
         return tuple(map(str.strip, sentences))
 
     def to_words(self, sentence):
-        words = self._word_tokenizer.tokenize(to_unicode(sentence))
+        words = self._word_tokenizer.tokenize(sentence)
         return tuple(filter(self._is_word, words))
 
     @staticmethod

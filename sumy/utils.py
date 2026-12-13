@@ -9,8 +9,6 @@ from os.path import abspath, dirname, join
 import requests
 from pycountry import languages
 
-from ._compat import string_types, to_unicode
-
 _HTTP_HEADERS = {
     "User-Agent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/109.0",
     # "User-Agent": "Sumy (Automatic text summarizer) Version/%s" % __version__,
@@ -83,7 +81,7 @@ def read_stop_words(filename):
 
 
 def parse_stop_words(data):
-    return frozenset(w.rstrip() for w in to_unicode(data).splitlines() if w)
+    return frozenset(w.rstrip() for w in data.decode("utf-8").splitlines() if w)
 
 
 class ItemsCount:
@@ -91,7 +89,7 @@ class ItemsCount:
         self._value = value
 
     def __call__(self, sequence):
-        if isinstance(self._value, string_types):
+        if isinstance(self._value, str):
             if self._value.endswith("%"):
                 total_count = len(sequence)
                 percentage = int(self._value[:-1])
