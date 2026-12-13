@@ -5,7 +5,7 @@ from collections import Counter
 from collections.abc import Sequence
 from pprint import pformat
 
-from .._compat import string_types, to_unicode, unicode
+from .._compat import string_types, to_unicode
 
 
 class TfDocumentModel:
@@ -20,7 +20,7 @@ class TfDocumentModel:
             raise ValueError(
                 "Parameter ``words`` has to be sequence or string with tokenizer given.")
 
-        self._terms = Counter(map(unicode.lower, words))
+        self._terms = Counter(map(str.lower, words))
         self._max_frequency = max(self._terms.values()) if self._terms else 1
 
     @property

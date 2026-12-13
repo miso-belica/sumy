@@ -7,7 +7,7 @@ from typing import ClassVar
 
 import nltk
 
-from .._compat import to_unicode, unicode
+from .._compat import to_unicode
 from ..utils import normalize_language
 
 
@@ -217,7 +217,7 @@ class Tokenizer:
             extra_abbreviations = self.LANGUAGE_EXTRA_ABREVS.get(self._language, [])
             self._sentence_tokenizer._params.abbrev_types.update(extra_abbreviations)
         sentences = self._sentence_tokenizer.tokenize(to_unicode(paragraph))
-        return tuple(map(unicode.strip, sentences))
+        return tuple(map(str.strip, sentences))
 
     def to_words(self, sentence):
         words = self._word_tokenizer.tokenize(to_unicode(sentence))
