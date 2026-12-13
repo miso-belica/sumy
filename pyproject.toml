@@ -199,10 +199,9 @@ exclude = [
 # Never enforce `E501` (line length violations).
 ignore = ["E501"]
 
-# Ignore `E402` (import violations) in all `__init__.py` files, and in `_compat.py`.
+# Ignore `F401` (unused imports) in all `__init__.py` files.
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["F401"]
-"_compat.py" = ["F401"]
 
 [tool.flake8]
 ignore = ["S001", "D100"]
