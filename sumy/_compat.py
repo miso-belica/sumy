@@ -1,17 +1,6 @@
 string_types = (bytes, str,)
 
 
-def unicode_compatible(cls):
-    """
-    Decorator for unicode compatible classes. Method ``__unicode__``
-    has to be implemented to work decorator as expected.
-    """
-    cls.__str__ = cls.__unicode__
-    cls.__bytes__ = lambda self: self.__str__().encode("utf-8")
-
-    return cls
-
-
 def to_string(object):
     return to_unicode(object)
 

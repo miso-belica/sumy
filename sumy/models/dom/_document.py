@@ -2,11 +2,9 @@
 
 from itertools import chain
 
-from ..._compat import unicode_compatible
 from ...utils import cached_property
 
 
-@unicode_compatible
 class ObjectDocumentModel:
     def __init__(self, paragraphs):
         self._paragraphs = tuple(paragraphs)
@@ -30,7 +28,7 @@ class ObjectDocumentModel:
         words = (p.words for p in self._paragraphs)
         return tuple(chain(*words))
 
-    def __unicode__(self):
+    def __str__(self):
         return f"<DOM with {len(self.paragraphs):d} paragraphs>"
 
     def __repr__(self):

@@ -1,10 +1,9 @@
 
 
-from ..._compat import to_string, to_unicode, unicode_compatible
+from ..._compat import to_string, to_unicode
 from ...utils import cached_property
 
 
-@unicode_compatible
 class Sentence:
     __slots__ = ("_cached_property_words", "_is_heading", "_text", "_tokenizer")
 
@@ -31,7 +30,7 @@ class Sentence:
     def __hash__(self):
         return hash((self._is_heading, self._text))
 
-    def __unicode__(self):
+    def __str__(self):
         return self._text
 
     def __repr__(self):
