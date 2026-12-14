@@ -84,27 +84,45 @@ def test_weight_scales_rating_of_its_method():
     assert list(map(str, sentences)) == ["Super dogs run there"]
 
 
+def test_summarizer_without_cue_words_raises():
+    summarizer = EdmundsonSummarizer(cue_weight=1, key_weight=0, title_weight=0, location_weight=0)
+
+    with pytest.raises(ValueError, match="bonus or stigma words"):
+        summarizer(build_document(("Cats sleep here",)), 1)
+
+
+def test_summarizer_with_bonus_words_only_rates_by_cue_method():
+    summarizer = EdmundsonSummarizer(cue_weight=1, key_weight=0, title_weight=0, location_weight=0)
+    summarizer.bonus_words = ("super",)
+
+    sentences = summarizer(build_document(("Cats sleep here", "Super dogs run there")), 1)
+
+    assert list(map(str, sentences)) == ["Super dogs run there"]
+
+
 def test_cue_with_no_words():
     summarizer = EdmundsonSummarizer()
 
-    with pytest.raises(ValueError, match="bonus words is empty"):
+    with pytest.raises(ValueError, match="bonus or stigma words"):
         summarizer.cue_method(build_document(), 10)
 
 
 def test_cue_with_no_stigma_words():
     summarizer = EdmundsonSummarizer()
-    summarizer.bonus_words = ("great", "very", "beautiful",)
+    summarizer.bonus_words = ("great",)
 
-    with pytest.raises(ValueError, match="stigma words is empty"):
-        summarizer.cue_method(build_document(), 10)
+    sentences = summarizer.cue_method(build_document(("Cats sleep", "Great dogs run")), 1)
+
+    assert list(map(str, sentences)) == ["Great dogs run"]
 
 
 def test_cue_with_no_bonus_words():
     summarizer = EdmundsonSummarizer()
-    summarizer.stigma_words = ("useless", "bad", "spinach",)
+    summarizer.stigma_words = ("bad",)
 
-    with pytest.raises(ValueError, match="bonus words is empty"):
-        summarizer.cue_method(build_document(), 10)
+    sentences = summarizer.cue_method(build_document(("Bad cats sleep", "Dogs run")), 1)
+
+    assert list(map(str, sentences)) == ["Dogs run"]
 
 
 def test_cue_empty():

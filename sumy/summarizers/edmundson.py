@@ -88,8 +88,9 @@ class EdmundsonSummarizer(AbstractSummarizer):
             stigma_word_value)
 
     def _build_cue_method_instance(self):
-        self.__check_bonus_words()
-        self.__check_stigma_words()
+        if not (self._bonus_words or self._stigma_words):
+            raise ValueError("The cue method needs bonus or stigma words. Please set attribute "
+                "'bonus_words' or 'stigma_words', or set 'cue_weight' to 0.")
 
         return EdmundsonCueMethod(self._stemmer, self._bonus_words, self._stigma_words)
 
@@ -123,10 +124,6 @@ class EdmundsonSummarizer(AbstractSummarizer):
     def __check_bonus_words(self):
         if not self._bonus_words:
             raise ValueError("Set of bonus words is empty. Please set attribute 'bonus_words' with collection of words.")
-
-    def __check_stigma_words(self):
-        if not self._stigma_words:
-            raise ValueError("Set of stigma words is empty. Please set attribute 'stigma_words' with collection of words.")
 
     def __check_null_words(self):
         if not self._null_words:

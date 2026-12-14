@@ -23,6 +23,7 @@
 - **INCOMPATIBILITY:** Removed the unused `sumy.utils.expand_resource_path`.
 - **INCOMPATIBILITY:** Removed `LexRankSummarizer.cosine_similarity`, unused since LexRank builds its matrix with NumPy.
 - **CHORE:** Dropped the direct `lxml-html-clean` dependency, which `breadability>=0.1.21` already requires.
+- **FIX:** Fixed `EdmundsonSummarizer` raising `ValueError` when only bonus or only stigma words are set.
 - **FIX:** Fixed `rouge_n` counting a repeated n-gram only once. See https://github.com/miso-belica/sumy/issues/278
 
 ## 0.14.0 (2026-11-22)
