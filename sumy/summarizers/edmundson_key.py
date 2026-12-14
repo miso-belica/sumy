@@ -26,11 +26,11 @@ class EdmundsonKeyMethod(AbstractSummarizer):
 
         # no frequencies means no significant words
         if not word_frequencies:
-            return ()
+            return frozenset()
 
         # return only words greater than weight
         max_word_frequency = max(word_frequencies)
-        return tuple(word for word, frequency in word_counts.items()
+        return frozenset(word for word, frequency in word_counts.items()
             if frequency/max_word_frequency > weight)
 
     def _is_cue_word(self, word):
