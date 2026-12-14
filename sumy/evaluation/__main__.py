@@ -2,22 +2,26 @@
 Sumy - evaluation of automatic text summary.
 
 Usage:
-    sumy_eval (random | luhn | edmundson | lsa | text-rank | lex-rank | sum-basic | kl) <reference_summary> [--length=<length>] [--language=<lang>]
-    sumy_eval (random | luhn | edmundson | lsa | text-rank | lex-rank | sum-basic | kl) <reference_summary> [--length=<length>] [--language=<lang>] [--format=<format>] --url=<url>
-    sumy_eval (random | luhn | edmundson | lsa | text-rank | lex-rank | sum-basic | kl) <reference_summary> [--length=<length>] [--language=<lang>] --file=<file_path> --format=<file_format>
+    sumy_eval (random | luhn | edmundson | lsa | text-rank | lex-rank | sum-basic | kl) <reference_summary> [--length=<length>] [--language=<lang>] [--stopwords=<file_path>] [--format=<format>]
+    sumy_eval (random | luhn | edmundson | lsa | text-rank | lex-rank | sum-basic | kl) <reference_summary> [--length=<length>] [--language=<lang>] [--stopwords=<file_path>] [--format=<format>] --url=<url>
+    sumy_eval (random | luhn | edmundson | lsa | text-rank | lex-rank | sum-basic | kl) <reference_summary> [--length=<length>] [--language=<lang>] [--stopwords=<file_path>] [--format=<format>] --file=<file_path>
+    sumy_eval (random | luhn | edmundson | lsa | text-rank | lex-rank | sum-basic | kl) <reference_summary> [--length=<length>] [--language=<lang>] [--stopwords=<file_path>] [--format=<format>] --text=<text>
     sumy_eval --version
     sumy_eval --help
 
 Options:
-    <reference_summary>  Path to the file with reference summary.
-    --url=<url>          URL address of summarized message.
-    --file=<file>        Path to file with summarized text.
-    --format=<format>    Format of input document. Possible values: html, plaintext
-    --length=<length>    Length of summarized text. It may be count of sentences
-                         or percentage of input text. [default: 20%]
-    --language=<lang>    Natural language of summarized text. [default: english]
-    --version            Displays version of application.
-    --help               Displays this text.
+    <reference_summary>      Path to the file with reference summary.
+    --length=<length>        Length of summarized text. It may be count of sentences
+                             or percentage of input text. [default: 20%]
+    --language=<lang>        Natural language of summarized text. [default: english]
+    --stopwords=<file_path>  Path to a file containing a list of stopwords. One word per line in UTF-8 encoding.
+                             If it's not provided default list of stop-words is used according to chosen language.
+    --format=<format>        Format of input document. Possible values: html, plaintext
+    --url=<url>              URL address of the web page to summarize.
+    --file=<file_path>       Path to the text file to summarize.
+    --text=<text>            Raw text to summarize
+    --version                Displays version of application.
+    --help                   Displays this text.
 
 """
 
@@ -27,21 +31,12 @@ from itertools import chain
 
 from docopt import docopt
 
+from .. import __main__ as sumy_main
 from .. import __version__
 from ..models import TfDocumentModel
-from ..nlp.stemmers import Stemmer
 from ..nlp.tokenizers import Tokenizer
-from ..parsers.html import HtmlParser
 from ..parsers.plaintext import PlaintextParser
-from ..summarizers.edmundson import EdmundsonSummarizer
-from ..summarizers.kl import KLSummarizer
-from ..summarizers.lex_rank import LexRankSummarizer
-from ..summarizers.lsa import LsaSummarizer
-from ..summarizers.luhn import LuhnSummarizer
 from ..summarizers.random import RandomSummarizer
-from ..summarizers.sum_basic import SumBasicSummarizer
-from ..summarizers.text_rank import TextRankSummarizer
-from ..utils import ItemsCount, fetch_url, get_stop_words
 from . import (
     cosine_similarity,
     f_score,
@@ -54,65 +49,10 @@ from . import (
     unit_overlap,
 )
 
-PARSERS = {
-    "html": HtmlParser,
-    "plaintext": PlaintextParser,
+AVAILABLE_METHODS = {
+    "random": RandomSummarizer,
+    **sumy_main.AVAILABLE_METHODS,
 }
-
-
-def build_random(parser, language):
-    return RandomSummarizer()
-
-
-def build_luhn(parser, language):
-    summarizer = LuhnSummarizer(Stemmer(language))
-    summarizer.stop_words = get_stop_words(language)
-
-    return summarizer
-
-
-def build_edmundson(parser, language):
-    summarizer = EdmundsonSummarizer(Stemmer(language))
-    summarizer.null_words = get_stop_words(language)
-    summarizer.bonus_words = parser.significant_words
-    summarizer.stigma_words = parser.stigma_words
-
-    return summarizer
-
-
-def build_lsa(parser, language):
-    summarizer = LsaSummarizer(Stemmer(language))
-    summarizer.stop_words = get_stop_words(language)
-
-    return summarizer
-
-
-def build_text_rank(parser, language):
-    summarizer = TextRankSummarizer(Stemmer(language))
-    summarizer.stop_words = get_stop_words(language)
-
-    return summarizer
-
-
-def build_lex_rank(parser, language):
-    summarizer = LexRankSummarizer(Stemmer(language))
-    summarizer.stop_words = get_stop_words(language)
-
-    return summarizer
-
-
-def build_sum_basic(parser, language):
-    summarizer = SumBasicSummarizer(Stemmer(language))
-    summarizer.stop_words = get_stop_words(language)
-
-    return summarizer
-
-
-def build_kl(parser, language):
-    summarizer = KLSummarizer(Stemmer(language))
-    summarizer.stop_words = get_stop_words(language)
-
-    return summarizer
 
 
 def evaluate_cosine_similarity(evaluated_sentences, reference_sentences):
@@ -132,17 +72,6 @@ def evaluate_unit_overlap(evaluated_sentences, reference_sentences):
 
     return unit_overlap(evaluated_model, reference_model)
 
-
-AVAILABLE_METHODS = {
-    "random": build_random,
-    "luhn": build_luhn,
-    "edmundson": build_edmundson,
-    "lsa": build_lsa,
-    "text-rank": build_text_rank,
-    "lex-rank": build_lex_rank,
-    "sum-basic": build_sum_basic,
-    "kl": build_kl,
-}
 
 AVAILABLE_EVALUATIONS = (
     ("Precision", False, precision),
@@ -178,39 +107,13 @@ def main(args=None):
     return 0
 
 
-def handle_arguments(args):
-    document_format = args["--format"]
-    if document_format is not None and document_format not in PARSERS:
-        raise ValueError("Unsupported format of input document. Possible values are: {}. Given: {}.".format(
-            ", ".join(PARSERS.keys()),
-            document_format,
-        ))
-
-    if args["--url"] is not None:
-        parser = PARSERS[document_format or "html"]
-        document_content = fetch_url(args["--url"])
-    elif args["--file"] is not None:
-        parser = PARSERS.get(document_format, PlaintextParser)
-        with open(args["--file"], "rb") as file:
-            document_content = file.read()
-    else:
-        parser = PARSERS["plaintext"]
-        document_content = sys.stdin.read()
-
-    summarizer_builder = AVAILABLE_METHODS["luhn"]
-    for method, builder in AVAILABLE_METHODS.items():
-        if args[method]:
-            summarizer_builder = builder
-            break
-
-    items_count = ItemsCount(args["--length"])
-
-    parser = parser(document_content, Tokenizer(args["--language"]))
+def handle_arguments(args, default_input_stream=sys.stdin):
+    summarizer, parser, items_count = sumy_main.handle_arguments(args, default_input_stream, AVAILABLE_METHODS)
 
     with open(args["<reference_summary>"], "rb") as file:
-        reference_summmary = file.read().decode("utf-8")
+        reference_summary = file.read().decode("utf-8")
 
-    return summarizer_builder(parser, args["--language"]), parser.document, items_count, reference_summmary
+    return summarizer, parser.document, items_count, reference_summary
 
 
 if __name__ == "__main__":
