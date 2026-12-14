@@ -4,12 +4,14 @@ from ..models.dom import Sentence
 
 
 def _get_ngrams(n, text):
-    ngram_set = set()
-    text_length = len(text)
-    max_index_ngram_start = text_length - n
-    for i in range(max_index_ngram_start + 1):
-        ngram_set.add(tuple(text[i:i + n]))
-    return ngram_set
+    """
+    Counts the n-grams of `text`, repeats included.
+
+    :param n: size of the n-gram
+    :param text: sequence of items to take the n-grams of
+    :returns Counter: the n-grams mapped to the number of their occurrences
+    """
+    return Counter(tuple(text[i:i + n]) for i in range(len(text) - n + 1))
 
 
 def _split_into_words(sentences):
@@ -22,10 +24,17 @@ def _split_into_words(sentences):
 
 
 def _get_word_ngrams(n, sentences):
+    """
+    Counts the n-grams of every sentence, repeats included.
+
+    :param n: size of the n-gram
+    :param sentences: the sentences to take the n-grams of
+    :returns Counter: the n-grams mapped to the number of their occurrences
+    """
     assert (len(sentences) > 0)
     assert (n > 0)
 
-    words = set()
+    words = Counter()
     for sentence in sentences:
         words.update(_get_ngrams(n, _split_into_words([sentence])))
 
@@ -121,7 +130,7 @@ def rouge_n(evaluated_sentences, reference_sentences, n=2):
 
     evaluated_ngrams = _get_word_ngrams(n, evaluated_sentences)
     reference_ngrams = _get_word_ngrams(n, reference_sentences)
-    reference_count = len(reference_ngrams)
+    reference_count = sum(reference_ngrams.values())
 
     # ROUGE-N is a recall metric, so only the reference is a denominator. A
     # reference shorter than n words holds no n-gram at all and there is nothing
@@ -129,9 +138,13 @@ def rouge_n(evaluated_sentences, reference_sentences, n=2):
     if reference_count <= 0:
         raise (ValueError(f"Reference sentences must contain at least 1 n-gram of size {n}."))
 
-    # Gets the overlapping ngrams between evaluated and reference
-    overlapping_ngrams = evaluated_ngrams.intersection(reference_ngrams)
-    overlapping_count = len(overlapping_ngrams)
+    # Gets the overlapping ngrams between evaluated and reference. An n-gram of
+    # the reference is covered only as often as the evaluated summary holds it,
+    # as ROUGE-1.5.5 does, otherwise a summary repeating an n-gram once would
+    # cover every repetition of it in the reference.
+    overlapping_count = sum(
+        min(count, evaluated_ngrams[ngram]) for ngram, count in reference_ngrams.items()
+    )
 
     return overlapping_count / reference_count
 

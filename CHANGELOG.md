@@ -2,6 +2,7 @@
 
 ## Unreleased
 - **INCOMPATIBILITY:** Removed Python 2 compatibility layer.
+- **INCOMPATIBILITY:** ROUGE-N scores count every n-gram of the reference and clip the overlap to the number of times the evaluated summary holds it, as the official `ROUGE-1.5.5.pl` does, like `Rouge-L` since 0.13.0. A reference repeating an n-gram no longer scores a summary that repeats it less often as a perfect match. See https://github.com/miso-belica/sumy/issues/278
 - **FIX:** Fixed the IDF of `LexRankSummarizer` to `log(N / n_w)` as defined in the paper http://tangra.si.umich.edu/~radev/lexrank/lexrank.pdf, so words in all sentences but one are no longer ignored.
 - **FEATURE:** Made `LexRankSummarizer` about 250x faster (2 000 sentences in 0.27s instead of 70s) by NumPy. See https://github.com/miso-belica/sumy/issues/109
 - **FIX:** Fixed the warnings of `LsaSummarizer` and the Czech `Stemmer` pointing at a line inside sumy instead of the code that called them.

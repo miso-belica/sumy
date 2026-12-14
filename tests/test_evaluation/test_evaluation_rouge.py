@@ -1,6 +1,8 @@
+from collections import Counter
+
 import pytest
 
-from sumy.evaluation import rouge_l_sentence_level, rouge_l_summary_level, rouge_n
+from sumy.evaluation import rouge_1, rouge_2, rouge_l_sentence_level, rouge_l_summary_level, rouge_n
 from sumy.evaluation.rouge import _get_ngrams, _get_word_ngrams, _len_lcs, _split_into_words, _union_lcs
 from sumy.models.dom import Sentence
 from sumy.nlp.tokenizers import Tokenizer
@@ -31,12 +33,19 @@ def test_get_word_ngrams():
     expected_ngrams = {("This", "is"), ("is", "a"), ("a", "test")}
     found_ngrams = _get_word_ngrams(2, sentences)
 
-    assert expected_ngrams == found_ngrams
+    assert Counter(expected_ngrams) == found_ngrams
 
 
 def test_ngrams_for_more_sentences_should_not_return_words_at_boundaries():
     sentences = PlaintextParser.from_string("This is a pencil.\nThis is a eraser.\nThis is a book.", Tokenizer("english")).document.sentences
-    expected_ngrams = {("This", "is"), ("is", "a"), ("a", "pencil"), ("a", "eraser"), ("a", "book")}
+    # "This is" and "is a" occur in all three sentences and are counted each time
+    expected_ngrams = Counter({
+        ("This", "is"): 3,
+        ("is", "a"): 3,
+        ("a", "pencil"): 1,
+        ("a", "eraser"): 1,
+        ("a", "book"): 1,
+    })
     found_ngrams = _get_word_ngrams(2, sentences)
 
     assert expected_ngrams == found_ngrams
@@ -106,6 +115,28 @@ def test_rouge_n_scores_candidate_without_any_ngram_as_zero():
     candidate = [Sentence("", Tokenizer("english"))]
 
     assert rouge_n(candidate, reference, 1) == pytest.approx(0)
+
+
+def test_rouge_n_counts_repeated_ngrams():
+    """
+    ROUGE-N counts every n-gram of the reference, not each distinct one once.
+
+    `ROUGE-1.5.5.pl` counts the n-grams and clips the overlap to the number of
+    times the evaluated summary holds them, so a reference that repeats an
+    n-gram raises the denominator and a summary missing some of those repeats
+    scores below 1. Counting the n-grams as a set scored a summary of two
+    thirds of the reference as a perfect match.
+    """
+    tokenizer = Tokenizer("english")
+    evaluated = [Sentence("the cat the cat.", tokenizer)]
+    reference = [Sentence("the cat the cat the cat.", tokenizer)]
+
+    # the reference holds 5 bigrams ("the cat" 3x, "cat the" 2x) and the
+    # summary covers 3 of them ("the cat" 2x, "cat the" 1x)
+    assert rouge_2(evaluated, reference) == pytest.approx(3 / 5)
+
+    # the reference holds 6 unigrams ("the" 3x, "cat" 3x), 4 of them covered
+    assert rouge_1(evaluated, reference) == pytest.approx(4 / 6)
 
 
 def test_rouge_l_sentence_level():
