@@ -1,3 +1,5 @@
+import time
+
 import numpy
 import pytest
 
@@ -82,6 +84,17 @@ def test_term_frequency_is_smoothed_by_the_max_frequency_of_each_sentence():
         [0.75, 1.0, 0.0],
         [0.5, 0.625, 0.0],
     ]
+
+
+def test_term_frequency_of_large_matrix_is_computed_fast():
+    # 2 000 words × 500 sentences, mostly zeroes like a real document
+    matrix = numpy.random.default_rng(0).poisson(0.01, size=(2000, 500)).astype(float)
+
+    start = time.perf_counter()
+    LsaSummarizer()._compute_term_frequency(matrix)
+    elapsed = time.perf_counter() - start
+
+    assert elapsed < 2.0
 
 
 def test_document():
