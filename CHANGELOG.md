@@ -27,6 +27,7 @@
 - **FIX:** Fixed `PlaintextParser` and `HtmlParser` giving Czech bonus and stigma words to `EdmundsonSummarizer` for a text in any language.
 - **INCOMPATIBILITY:** Removed the Czech `DocumentParser.SIGNIFICANT_WORDS` and `DocumentParser.STIGMA_WORDS`.
 - **FEATURE:** Added `--bonus-words` and `--stigma-words` to `sumy` and `sumy_eval` to give the cue method of Edmundson its words.
+- **INCOMPATIBILITY:** `sumy edmundson` and `sumy_eval edmundson` now need `--bonus-words` or `--stigma-words` for plain text without headings.
 - **FIX:** Fixed the location method of `EdmundsonSummarizer` not giving the only paragraph of a text, or the only sentence of a paragraph, the bonus of the last one.
 - **FIX:** Fixed `rouge_n` counting a repeated n-gram only once. See https://github.com/miso-belica/sumy/issues/278
 
