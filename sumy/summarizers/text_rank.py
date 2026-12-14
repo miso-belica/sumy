@@ -56,10 +56,15 @@ class TextRankSummarizer(AbstractSummarizer):
             for word in words:
                 sentences_of_word[word][row] += 1
 
+        # in blocks of rows no bigger than one matrix row, so a word in almost every sentence
+        # does not need a second matrix
         weights = numpy.zeros((sentences_count, sentences_count))
-        for counts in sentences_of_word.values():
-            rows, counts = numpy.array(list(counts.keys())), numpy.array(list(counts.values()), dtype=float)
-            weights[numpy.ix_(rows, rows)] += numpy.outer(counts, counts)
+        for word_counts in sentences_of_word.values():
+            rows, counts = numpy.array(list(word_counts.keys())), numpy.array(list(word_counts.values()), dtype=float)
+            block_size = max(1, sentences_count // len(rows))
+            for start in range(0, len(rows), block_size):
+                block = slice(start, start + block_size)
+                weights[numpy.ix_(rows[block], rows)] += numpy.outer(counts[block], counts)
 
         # math.log keeps the ratings of the old pairwise loop bit for bit
         log_lengths = numpy.array([math.log(len(words)) if words else 0.0 for words in sentences_as_words])
