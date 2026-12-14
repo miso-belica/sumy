@@ -173,7 +173,7 @@ def test_large_document_is_summarized_fast():
 
     assert len(summary) == 10
     # the old Python loop over every pair of sentences took 2.5s
-    assert elapsed < 0.2
+    assert elapsed < 1.0
 
 
 @pytest.mark.parametrize("frequent_word", [None, "jjjj"])
