@@ -12,6 +12,12 @@ on:
     # Weekly, so tests-newest notices a dependency release that breaks sumy.
     - cron: "0 6 * * 1"
 
+# A newer push to a pull request makes its older run worthless, so cancel it instead of letting
+# it hold runners. A run on main is never cancelled once it starts; a newer one waits for it.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 # Every job here only reads the checkout. Declared at the top level so a job added later
 # starts read-only rather than silently inheriting the repository default.
 permissions:
