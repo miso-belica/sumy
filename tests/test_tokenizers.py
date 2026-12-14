@@ -21,23 +21,6 @@ def test_missing_language_recommends_downloading_punkt_tab():
     assert "nltk.download('punkt_tab')" in advice
 
 
-def test_ensure_czech_tokenizer_available():
-    tokenizer = Tokenizer("czech")
-    assert tokenizer.language == "czech"
-
-    sentences = tokenizer.to_sentences("""
-        Měl jsem sen, že toto je sen. Bylo to také zvláštní.
-        Jakoby jsem plaval v moři rekurze.
-    """)
-
-    expected = (
-        "Měl jsem sen, že toto je sen.",
-        "Bylo to také zvláštní.",
-        "Jakoby jsem plaval v moři rekurze.",
-    )
-    assert expected == sentences
-
-
 def test_language_getter():
     tokenizer = Tokenizer("english")
     assert tokenizer.language == "english"
@@ -84,78 +67,120 @@ def test_tokenize_sentence_to_words(language, sentence, expected_words):
     assert tokenizer.language == language
 
 
-def test_tokenize_sentences_with_abbreviations():
-    tokenizer = Tokenizer("english")
-    sentences = tokenizer.to_sentences("There are people who are weird, e.g. normal people. These people know you.")
-
-    expected = ("There are people who are weird, e.g. normal people.", "These people know you.",)
-    assert expected == sentences
-
-
-def test_tokenize_sentences_with_capitalized_extra_abbreviation():
-    tokenizer = Tokenizer("german")
-    sentences = tokenizer.to_sentences("Die Firma Apple Inc. hat viel Geld.")
-
-    assert sentences == ("Die Firma Apple Inc. hat viel Geld.",)
-
-
-def test_tokenize_paragraph():
-    tokenizer = Tokenizer("english")
-    sentences = tokenizer.to_sentences("""
-        I am a very nice sentence with comma, but..
-        This is next sentence. "I'm bored", said Pepek.
-        Ou jee, duffman is here.
-    """)
-
-    expected = (
-        "I am a very nice sentence with comma, but..",
-        "This is next sentence.",
-        '"I\'m bored", said Pepek.',
-        "Ou jee, duffman is here.",
-    )
-    assert expected == sentences
-
-
-def test_slovak_alias_into_czech_tokenizer():
-    tokenizer = Tokenizer("slovak")
-    assert tokenizer.language == "slovak"
-
-    sentences = tokenizer.to_sentences("""
+@pytest.mark.parametrize(("language", "paragraph", "expected_sentences"), [
+    pytest.param(
+        "czech",
+        """
+        Měl jsem sen, že toto je sen. Bylo to také zvláštní.
+        Jakoby jsem plaval v moři rekurze.
+        """,
+        ("Měl jsem sen, že toto je sen.", "Bylo to také zvláštní.", "Jakoby jsem plaval v moři rekurze."),
+        id="czech",
+    ),
+    pytest.param(
+        "slovak",
+        """
         Je to veľmi fajn. Bodaj by nie.
         Ale na druhej strane čo je to oproti inému?
         To nechám na čitateľa.
-    """)
+        """,
+        ("Je to veľmi fajn.", "Bodaj by nie.", "Ale na druhej strane čo je to oproti inému?", "To nechám na čitateľa."),
+        id="slovak-alias-into-czech",
+    ),
+    pytest.param(
+        "english",
+        """
+        I am a very nice sentence with comma, but..
+        This is next sentence. "I'm bored", said Pepek.
+        Ou jee, duffman is here.
+        """,
+        (
+            "I am a very nice sentence with comma, but..",
+            "This is next sentence.",
+            '"I\'m bored", said Pepek.',
+            "Ou jee, duffman is here.",
+        ),
+        id="english",
+    ),
+    pytest.param(
+        "english",
+        "There are people who are weird, e.g. normal people. These people know you.",
+        ("There are people who are weird, e.g. normal people.", "These people know you."),
+        id="english-extra-abbreviation",
+    ),
+    pytest.param(
+        "german",
+        "Die Firma Apple Inc. hat viel Geld.",
+        ("Die Firma Apple Inc. hat viel Geld.",),
+        id="german-capitalized-extra-abbreviation",
+    ),
+    pytest.param(
+        "ukrainian",
+        "Ціна 3.5 грн. Це дешево! Чи ні?",
+        ("Ціна 3.5 грн.", "Це дешево!", "Чи ні?"),
+        id="ukrainian-numbers-and-punctuation",
+    ),
+    pytest.param(
+        "ukrainian",
+        "Вул. Шевченка, ім. Франка. Це центр.",
+        ("Вул. Шевченка, ім. Франка.", "Це центр."),
+        id="ukrainian-extra-abbreviations",
+    ),
+    pytest.param(
+        "greek",
+        "Ποιό είναι το κείμενο; Αυτό εδώ - και είναι έτοιμο! Τέλεια. Το στέλνω...",
+        ("Ποιό είναι το κείμενο;", "Αυτό εδώ - και είναι έτοιμο!", "Τέλεια.", "Το στέλνω..."),
+        id="greek",
+    ),
+    pytest.param(
+        "greek",
+        "Καλέστε στο τηλ. 2101234567 τώρα.",
+        ("Καλέστε στο τηλ. 2101234567 τώρα.",),
+        id="greek-extra-abbreviation",
+    ),
+    pytest.param(
+        "japanese",
+        "１つ目の文章です。その次は何が来ますか？　「２つ目の文章」です。",
+        ("１つ目の文章です。", "その次は何が来ますか？", "「２つ目の文章」です。"),
+        id="japanese",
+    ),
+    pytest.param(
+        "chinese",
+        "我正在为这个软件添加中文支持。这个软件是用于文档摘要！这个软件支持网页和文本两种输入格式？",
+        ("我正在为这个软件添加中文支持。", "这个软件是用于文档摘要！", "这个软件支持网页和文本两种输入格式？"),
+        id="chinese",
+    ),
+    pytest.param(
+        "japanese",
+        "一文目。見出し　二文目",
+        ("一文目。", "見出し", "二文目"),
+        id="japanese-sentence-without-terminator",
+    ),
+    pytest.param(
+        "chinese",
+        "一文目。見出し　二文目",
+        ("一文目。", "見出し", "二文目"),
+        id="chinese-sentence-without-terminator",
+    ),
+    pytest.param(
+        "korean",
+        "회사 동료 분들과 다녀왔는데 분위기도 좋고 음식도 맛있었어요 다만, 강남 토끼정이 강남 쉑쉑버거 골목길로 쭉 "
+        "올라가야 하는데 다들 쉑쉑버거의 유혹에 넘어갈 뻔 했답니다 강남역 맛집 토끼정의 외부 모습.",
+        (
+            "회사 동료 분들과 다녀왔는데 분위기도 좋고 음식도 맛있었어요",
+            "다만, 강남 토끼 정이 강남 쉑쉑 버거 골목길로 쭉 올라가야 하는데 다들 쉑쉑버거의 유혹에 넘어갈 뻔 했답니다",
+            "강남 역 맛 집 토끼정의 외부 모습.",
+        ),
+        id="korean",
+    ),
+])
+def test_tokenize_paragraph_to_sentences(language, paragraph, expected_sentences):
+    tokenizer = Tokenizer(language)
 
-    expected = (
-        "Je to veľmi fajn.",
-        "Bodaj by nie.",
-        "Ale na druhej strane čo je to oproti inému?",
-        "To nechám na čitateľa.",
-    )
-    assert expected == sentences
+    sentences = tokenizer.to_sentences(paragraph)
 
-
-def test_tokenize_japanese_paragraph():
-    tokenizer = Tokenizer('japanese')
-    expected = (
-        '１つ目の文章です。',
-        'その次は何が来ますか？',
-        '「２つ目の文章」です。'
-    )
-    paragraph = '１つ目の文章です。その次は何が来ますか？　「２つ目の文章」です。'
-    assert expected == tokenizer.to_sentences(paragraph)
-
-
-def test_tokenize_chinese_paragraph():
-    tokenizer = Tokenizer('chinese')
-    expected = (
-        '我正在为这个软件添加中文支持。',
-        '这个软件是用于文档摘要！',
-        '这个软件支持网页和文本两种输入格式？'
-    )
-
-    paragraph = '我正在为这个软件添加中文支持。这个软件是用于文档摘要！这个软件支持网页和文本两种输入格式？'
-    assert expected == tokenizer.to_sentences(paragraph)
+    assert sentences == expected_sentences
+    assert tokenizer.language == language
 
 
 @pytest.mark.parametrize("language", ["japanese", "chinese"])
@@ -164,35 +189,3 @@ def test_tokenize_long_cjk_paragraph_without_terminator_in_linear_time(language)
     paragraph = "a" * 200_000
 
     assert Tokenizer(language).to_sentences(paragraph) == (paragraph,)
-
-
-@pytest.mark.parametrize("language", ["japanese", "chinese"])
-def test_tokenize_cjk_paragraph_keeps_sentence_without_terminator(language):
-    tokenizer = Tokenizer(language)
-
-    assert tokenizer.to_sentences("一文目。見出し　二文目") == ("一文目。", "見出し", "二文目")
-
-
-def test_tokenize_korean_paragraph():
-    tokenizer = Tokenizer('korean')
-    expected = (
-        '회사 동료 분들과 다녀왔는데 분위기도 좋고 음식도 맛있었어요',
-        '다만, 강남 토끼 정이 강남 쉑쉑 버거 골목길로 쭉 올라가야 하는데 다들 쉑쉑버거의 유혹에 넘어갈 뻔 했답니다',
-        '강남 역 맛 집 토끼정의 외부 모습.'
-    )
-
-    paragraph = '회사 동료 분들과 다녀왔는데 분위기도 좋고 음식도 맛있었어요 다만, 강남 토끼정이 강남 쉑쉑버거 골목길로 쭉 올라가야 하는데 다들 쉑쉑버거의 유혹에 넘어갈 뻔 했답니다 강남역 맛집 토끼정의 외부 모습.'
-    assert expected == tokenizer.to_sentences(paragraph)
-
-
-def test_tokenize_greek_paragraph():
-    tokenizer = Tokenizer('greek')
-    expected = (
-        'Ποιό είναι το κείμενο;',
-        'Αυτό εδώ - και είναι έτοιμο!',
-        'Τέλεια.',
-        'Το στέλνω...'
-    )
-
-    paragraph = 'Ποιό είναι το κείμενο; Αυτό εδώ - και είναι έτοιμο! Τέλεια. Το στέλνω...'
-    assert expected == tokenizer.to_sentences(paragraph)

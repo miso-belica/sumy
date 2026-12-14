@@ -1,6 +1,7 @@
 import re
 import string
 import zipfile
+from functools import partial
 from typing import ClassVar
 
 import nltk
@@ -79,8 +80,8 @@ class KoreanWordTokenizer:
         return Kkma().nouns(text)
 
 
-class GreekSentencesTokenizer:
-    """Calls sent_tokenize for greek text, which doesn't split sentences
+class GreekSentencesTokenizer(nltk.tokenize.PunktTokenizer):
+    """Punkt tokenizer for greek text, which doesn't split sentences
     on the english semicolon ';' (U+003B - https://unicode-table.com/en/003B/)
     or the greek question mark ';' (U+037E - https://unicode-table.com/en/037E/).
     The regex below splits on both characters while retaining them in the sentence.
@@ -91,9 +92,11 @@ class GreekSentencesTokenizer:
         ) end of look-behind
         {escape}s+ -> match and remove a single whitespace character one or more times.
     """
-    @classmethod
-    def tokenize(cls, text):
-        sentences = nltk.sent_tokenize(text, language='greek')
+    def __init__(self):
+        super().__init__("greek")
+
+    def tokenize(self, text):
+        sentences = super().tokenize(text)
         sentences = (filter(None, re.split(r'(?<=[;;])\s+', sentence)) for sentence in sentences)
         return [sentence.strip() for sent_gen in sentences for sentence in sent_gen]
 
@@ -138,6 +141,10 @@ class ThaiSentencesTokenizer:
         return sent_tokenize(text)
 
 
+class UkrainianLanguageVars(nltk.tokenize.punkt.PunktLanguageVars):
+    sent_end_chars = (".", "?", "!", "…")
+
+
 class Tokenizer:
     """Language dependent tokenizer of text document."""
 
@@ -152,21 +159,25 @@ class Tokenizer:
     LANGUAGE_EXTRA_ABREVS: ClassVar[dict] = {
         "english": ["e.g", "al", "i.e"],
         "german": ["al", "z.B", "Inc", "engl", "z. B", "vgl", "lat", "bzw", "S"],
-        "ukrainian": ["ім.", "о.", "вул.", "просп.", "бул.", "пров.", "пл.", "г.", "р.", "див.", "п.", "с.", "м."],
+        "ukrainian": ["ім", "о", "вул", "просп", "бул", "пров", "пл", "г", "р", "див", "п", "с", "м"],
         "greek": ["π.χ", "κ.α", "Α.Ε", "Ο.Ε", "κ.λπ", "κ.τ.λ", "λ.χ", "χμ", "χλμ", "Υ.Γ", "τηλ", "π.Χ",
                   "μ.Χ", "π.μ", "μ.μ", "δηλ", "βλ", "κ.ο.κ", "σελ", "κεφ", "χιλ", "αρ"],
     }
 
+    _DEFAULT_TOKENIZER = nltk.tokenize.PunktTokenizer
+
+    # factories, so NLTK data is loaded only for the language in use
     SPECIAL_SENTENCE_TOKENIZERS: ClassVar[dict] = {
-        'ukrainian': nltk.RegexpTokenizer(r'[.!?…»]', gaps=True),
-        'hebrew': nltk.RegexpTokenizer(r'\.\s+', gaps=True),
+        # untrained Punkt, so LANGUAGE_EXTRA_ABREVS apply to it
+        'ukrainian': partial(nltk.tokenize.punkt.PunktSentenceTokenizer, lang_vars=UkrainianLanguageVars()),
+        'hebrew': partial(nltk.RegexpTokenizer, r'\.\s+', gaps=True),
         # optional terminator: a required one backtracks quadratically on text without it
-        'japanese': nltk.RegexpTokenizer('[^　！？。]+[！？。]?'),
-        'chinese': nltk.RegexpTokenizer('[^　！？。]+[！？。]?'),
-        'korean': KoreanSentencesTokenizer(),
-        'greek': GreekSentencesTokenizer(),
-        'arabic': ArabicSentencesTokenizer(),
-        'thai': ThaiSentencesTokenizer(),
+        'japanese': partial(nltk.RegexpTokenizer, '[^　！？。]+[！？。]?'),
+        'chinese': partial(nltk.RegexpTokenizer, '[^　！？。]+[！？。]?'),
+        'korean': KoreanSentencesTokenizer,
+        'greek': GreekSentencesTokenizer,
+        'arabic': ArabicSentencesTokenizer,
+        'thai': ThaiSentencesTokenizer,
     }
 
     SPECIAL_WORD_TOKENIZERS: ClassVar[dict] = {
@@ -195,10 +206,9 @@ class Tokenizer:
         return self._language
 
     def _get_sentence_tokenizer(self, language):
-        if language in self.SPECIAL_SENTENCE_TOKENIZERS:
-            return self.SPECIAL_SENTENCE_TOKENIZERS[language]
+        factory = self.SPECIAL_SENTENCE_TOKENIZERS.get(language, partial(self._DEFAULT_TOKENIZER, language))
         try:
-            return nltk.tokenize.PunktTokenizer(language)
+            return factory()
         except (LookupError, zipfile.BadZipfile) as e:
             raise LookupError(
                 "NLTK tokenizers are missing or the language is not supported.\n"
