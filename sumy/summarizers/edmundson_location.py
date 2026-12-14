@@ -45,7 +45,7 @@ class EdmundsonLocationMethod(AbstractSummarizer):
 
                 if sentence_order == 0:
                     rating += w_s1
-                elif sentence_order == len(sentences) - 1:
+                if sentence_order == len(sentences) - 1:
                     rating += w_s2
 
                 rated_sentences[sentence] = rating
