@@ -170,6 +170,7 @@ line-length = 120
 
 [tool.ruff.lint]
 extend-select = [
+    "W",  # pycodestyle warnings: trailing whitespace and missing newlines
     "I",  # isort
     "UP",  # pyupgrade: syntax of the oldest supported Python, which ruff reads from requires-python
 ]
