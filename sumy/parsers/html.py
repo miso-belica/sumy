@@ -71,11 +71,7 @@ class HtmlParser(DocumentParser):
         if sequence is None:
             return False
 
-        for item in args:
-            if item in sequence:
-                return True
-
-        return False
+        return any(item in sequence for item in args)
 
     @cached_property
     def document(self):

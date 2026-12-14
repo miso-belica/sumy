@@ -38,7 +38,7 @@ def test_args_none():
 def test_args_just_command():
     args = docopt(main_doc, ['lsa'], version=__version__)
 
-    assert DEFAULT_ARGS == args
+    assert args == DEFAULT_ARGS
 
 
 def test_args_two_commands():

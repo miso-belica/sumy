@@ -22,9 +22,9 @@ def test_get_ngrams():
 
 def test_split_into_words():
     sentences1 = PlaintextParser.from_string("One, two two. Two. Three.", Tokenizer("english")).document.sentences
-    assert ["One", "two", "two", "Two", "Three"] == _split_into_words(sentences1)
+    assert _split_into_words(sentences1) == ["One", "two", "two", "Two", "Three"]
     sentences2 = PlaintextParser.from_string("two two. Two. Three.", Tokenizer("english")).document.sentences
-    assert ["two", "two", "Two", "Three"] == _split_into_words(sentences2)
+    assert _split_into_words(sentences2) == ["two", "two", "Two", "Three"]
 
 
 def test_get_word_ngrams():

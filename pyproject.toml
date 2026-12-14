@@ -175,6 +175,7 @@ extend-select = [
     "UP",  # pyupgrade: syntax of the oldest supported Python, which ruff reads from requires-python
     "B",  # bugbear: likely bugs and design problems
     "C4",  # comprehensions
+    "SIM",  # simplify
 ]
 # Never enforce `E501` (line length violations).
 ignore = ["E501"]
