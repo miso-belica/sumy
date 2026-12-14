@@ -61,24 +61,24 @@ class EdmundsonSummarizer(AbstractSummarizer):
 
         if self._cue_weight > 0.0:
             method = self._build_cue_method_instance()
-            ratings = self._update_ratings(ratings, method.rate_sentences(document))
+            ratings = self._update_ratings(ratings, method.rate_sentences(document), self._cue_weight)
         if self._key_weight > 0.0:
             method = self._build_key_method_instance()
-            ratings = self._update_ratings(ratings, method.rate_sentences(document))
+            ratings = self._update_ratings(ratings, method.rate_sentences(document), self._key_weight)
         if self._title_weight > 0.0:
             method = self._build_title_method_instance()
-            ratings = self._update_ratings(ratings, method.rate_sentences(document))
+            ratings = self._update_ratings(ratings, method.rate_sentences(document), self._title_weight)
         if self._location_weight > 0.0:
             method = self._build_location_method_instance()
-            ratings = self._update_ratings(ratings, method.rate_sentences(document))
+            ratings = self._update_ratings(ratings, method.rate_sentences(document), self._location_weight)
 
         return self._get_best_sentences(document.sentences, sentences_count, ratings)
 
-    def _update_ratings(self, ratings, new_ratings):
+    def _update_ratings(self, ratings, new_ratings, weight):
         assert len(ratings) == 0 or len(ratings) == len(new_ratings)
 
         for sentence, rating in new_ratings.items():
-            ratings[sentence] += rating
+            ratings[sentence] += weight * rating
 
         return ratings
 

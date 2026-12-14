@@ -11,6 +11,7 @@
 - **FIX:** Fixed `HtmlParser.from_url` waiting forever. It now waits 3s to connect and 1 min to read.
 - **FIX:** Fixed `KLSummarizer` not lowercasing its `stop_words`, so a capitalized stop word was counted as a content word, unlike in the other summarizers.
 - **FIX:** Fixed `Stemmer("thai")` raising `LookupError`, so the CLI failed for Thai. Thai words are now kept as they are, like Chinese and Japanese ones.
+- **FIX:** Fixed `EdmundsonSummarizer` ignoring the values of its `cue_weight`, `key_weight`, `title_weight` and `location_weight`, which only turned the methods on or off.
 - **FIX:** Fixed `Tokenizer` splitting sentences after capitalized abbreviations like German `Inc.`
 
 ## 0.14.0 (2026-11-22)
