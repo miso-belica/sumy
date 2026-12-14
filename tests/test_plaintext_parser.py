@@ -96,3 +96,12 @@ def test_other_objects_are_converted_to_text():
     parser = PlaintextParser(UserString("Hello world. How are you?"), Tokenizer("english"))
 
     assert tuple(map(str, parser.document.sentences)) == ("Hello world.", "How are you?")
+
+
+def test_byte_order_mark_is_stripped_from_file(tmp_path):
+    path = tmp_path / "document.txt"
+    path.write_bytes("Čerešne sú zrelé.".encode("utf-8-sig"))
+
+    parser = PlaintextParser.from_file(path, Tokenizer("slovak"))
+
+    assert parser.document.words == ("Čerešne", "sú", "zrelé")
