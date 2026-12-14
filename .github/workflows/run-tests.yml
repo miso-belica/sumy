@@ -1,6 +1,10 @@
 name: Run tests
 on:
   workflow_dispatch:
+  # So the jobs skipped on pull requests still run once a change lands.
+  push:
+    branches:
+      - "main"
   pull_request:
     branches:
       - "main"
