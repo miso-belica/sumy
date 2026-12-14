@@ -86,6 +86,15 @@ def test_term_frequency_is_smoothed_by_the_max_frequency_of_each_sentence():
     ]
 
 
+def test_term_frequency_divides_by_the_max_frequency_before_smoothing():
+    # 1/7 is not exact in binary, so the order of the operations shows in the last bit
+    matrix = numpy.array([[1.0], [7.0]])
+
+    frequencies = LsaSummarizer()._compute_term_frequency(matrix)
+
+    assert frequencies[0, 0] == 0.4 + 0.6*(1/7)
+
+
 def test_term_frequency_of_large_matrix_is_computed_fast():
     # 2 000 words × 500 sentences, mostly zeroes like a real document
     matrix = numpy.random.default_rng(0).poisson(0.01, size=(2000, 500)).astype(float)
