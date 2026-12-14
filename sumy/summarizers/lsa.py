@@ -67,7 +67,7 @@ class LsaSummarizer(AbstractSummarizer):
                 "Number of words (%d) is lower than number of sentences (%d). "
                 "LSA algorithm may not work properly."
             )
-            warn(message % (words_count, sentences_count))
+            warn(message % (words_count, sentences_count), stacklevel=3)
 
         # create matrix |unique words|×|sentences| filled with zeroes
         matrix = numpy.zeros((words_count, sentences_count))

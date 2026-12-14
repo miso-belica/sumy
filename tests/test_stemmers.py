@@ -32,6 +32,15 @@ def test_czech_stemmer():
     assert "pěkn" == czech_stemmer("pěkný")
 
 
+def test_czech_stemmer_warns_at_the_caller_on_mixed_case():
+    czech_stemmer = Stemmer('czech')
+
+    with pytest.warns(UserWarning, match="mixed case") as warnings:
+        assert czech_stemmer("PěKný") == "PěKný"
+
+    assert warnings[0].filename == __file__
+
+
 def test_french_stemmer():
     french_stemmer = Stemmer('czech')
     assert "jol" == french_stemmer("jolies")
