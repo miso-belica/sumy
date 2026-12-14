@@ -69,7 +69,7 @@ def main(args=None):
     return 0
 
 
-def handle_arguments(args, default_input_stream=sys.stdin):
+def handle_arguments(args, default_input_stream=sys.stdin, available_methods=AVAILABLE_METHODS):
     document_format = args['--format']
     if document_format is not None and document_format not in PARSERS:
         raise ValueError("Unsupported format of input document. Possible values are: {}. Given: {}.".format(
@@ -99,7 +99,7 @@ def handle_arguments(args, default_input_stream=sys.stdin):
     parser = parser(document_content, Tokenizer(language))
     stemmer = Stemmer(language)
 
-    summarizer_class = next(cls for name, cls in AVAILABLE_METHODS.items() if args[name])
+    summarizer_class = next(cls for name, cls in available_methods.items() if args[name])
     summarizer = build_summarizer(summarizer_class, stop_words, stemmer, parser)
 
     return summarizer, parser, items_count
