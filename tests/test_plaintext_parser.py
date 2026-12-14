@@ -1,3 +1,5 @@
+from collections import UserString
+
 from sumy.nlp.tokenizers import Tokenizer
 from sumy.parsers.plaintext import PlaintextParser
 
@@ -88,3 +90,9 @@ def test_byte_order_mark_is_stripped_from_bytes():
     parser = PlaintextParser("Čerešne sú zrelé.".encode("utf-8-sig"), Tokenizer("slovak"))
 
     assert parser.document.words == ("Čerešne", "sú", "zrelé")
+
+
+def test_other_objects_are_converted_to_text():
+    parser = PlaintextParser(UserString("Hello world. How are you?"), Tokenizer("english"))
+
+    assert tuple(map(str, parser.document.sentences)) == ("Hello world.", "How are you?")

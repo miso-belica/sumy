@@ -6,7 +6,7 @@ from .parser import DocumentParser
 def _to_text(value):
     if isinstance(value, bytes):
         return value.decode("utf-8-sig")
-    return value
+    return str(value)
 
 
 class PlaintextParser(DocumentParser):
@@ -35,12 +35,8 @@ class PlaintextParser(DocumentParser):
             return cls(file.read(), tokenizer)
 
     def __init__(self, text, tokenizer):
-        text = _to_text(text)
-        if not isinstance(text, str):
-            raise TypeError(f"Text has to be 'str', not '{type(text).__name__}'.")
-
         super().__init__(tokenizer)
-        self._text = text.strip()
+        self._text = _to_text(text).strip()
 
     @cached_property
     def significant_words(self):
