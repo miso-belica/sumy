@@ -185,6 +185,9 @@ class Tokenizer:
 
         tokenizer_language = self.LANGUAGE_ALIASES.get(language, language)
         self._sentence_tokenizer = self._get_sentence_tokenizer(tokenizer_language)
+        if hasattr(self._sentence_tokenizer, '_params'):
+            extra_abbreviations = self.LANGUAGE_EXTRA_ABREVS.get(language, [])
+            self._sentence_tokenizer._params.abbrev_types.update(a.lower() for a in extra_abbreviations)
         self._word_tokenizer = self._get_word_tokenizer(tokenizer_language)
 
     @property
@@ -210,9 +213,6 @@ class Tokenizer:
             return DefaultWordTokenizer()
 
     def to_sentences(self, paragraph):
-        if hasattr(self._sentence_tokenizer, '_params'):
-            extra_abbreviations = self.LANGUAGE_EXTRA_ABREVS.get(self._language, [])
-            self._sentence_tokenizer._params.abbrev_types.update(a.lower() for a in extra_abbreviations)
         sentences = self._sentence_tokenizer.tokenize(paragraph)
         return tuple(map(str.strip, sentences))
 
