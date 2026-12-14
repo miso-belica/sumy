@@ -31,7 +31,7 @@ class PlaintextParser(DocumentParser):
 
     @classmethod
     def from_file(cls, file_path, tokenizer):
-        with open(file_path, encoding="utf-8") as file:
+        with open(file_path, encoding="utf-8-sig") as file:
             return cls(file.read(), tokenizer)
 
     def __init__(self, text, tokenizer):
