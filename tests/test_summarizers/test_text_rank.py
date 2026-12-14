@@ -13,7 +13,7 @@ def test_numpy_not_installed():
     numpy = text_rank_module.numpy
     text_rank_module.numpy = None
 
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="TextRank summarizer requires NumPy"):
         summarizer(build_document(), 10)
 
     text_rank_module.numpy = numpy

@@ -38,7 +38,7 @@ class TextRankSummarizer(AbstractSummarizer):
     @staticmethod
     def _ensure_dependencies_installed():
         if numpy is None:
-            raise ValueError("LexRank summarizer requires NumPy. Please, install it by command 'pip install numpy'.")
+            raise ValueError("TextRank summarizer requires NumPy. Please, install it by command 'pip install numpy'.")
 
     def rate_sentences(self, document):
         matrix = self._create_matrix(document)
