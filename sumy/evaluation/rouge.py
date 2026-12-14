@@ -32,10 +32,6 @@ def _get_word_ngrams(n, sentences):
     return words
 
 
-def _get_index_of_lcs(x, y):
-    return len(x), len(y)
-
-
 def _len_lcs(x, y):
     """
     Returns the length of the Longest Common Subsequence between sequences x
@@ -47,8 +43,7 @@ def _len_lcs(x, y):
     :returns integer: Length of LCS between x and y
     """
     table = _lcs(x, y)
-    n, m = _get_index_of_lcs(x, y)
-    return table[n, m]
+    return table[len(x), len(y)]
 
 
 def _lcs(x, y):
@@ -62,7 +57,7 @@ def _lcs(x, y):
     :param y: collection of words
     :returns table: dictionary of coord and len lcs
     """
-    n, m = _get_index_of_lcs(x, y)
+    n, m = len(x), len(y)
     table = {}
     for i in range(n + 1):
         for j in range(m + 1):
@@ -100,8 +95,7 @@ def _recon_lcs_with_positions(x, y):
         else:
             return _recon(i, j - 1)
 
-    i, j = _get_index_of_lcs(x, y)
-    return tuple(_recon(i, j))
+    return tuple(_recon(len(x), len(y)))
 
 
 def _recon_lcs(x, y):
