@@ -68,6 +68,22 @@ def test_mixed_cue_key():
     ]
 
 
+def test_weight_scales_rating_of_its_method():
+    document = build_document_from_string("""
+        # Cats
+        Cats sleep here
+        Super dogs run there
+    """)
+    summarizer = EdmundsonSummarizer(cue_weight=100, key_weight=0, title_weight=1, location_weight=0)
+    summarizer.bonus_words = ("super",)
+    summarizer.stigma_words = ("zzz",)
+    summarizer.null_words = ("here",)
+
+    sentences = summarizer(document, 1)
+
+    assert list(map(str, sentences)) == ["Super dogs run there"]
+
+
 def test_cue_with_no_words():
     summarizer = EdmundsonSummarizer()
 
