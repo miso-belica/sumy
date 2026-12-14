@@ -165,14 +165,12 @@ replace = """name = "sumy"
 version = "{new_version}"
 source = {{ editable = "." }}"""
 
-[tool.isort]
-multi_line_output = 5
-
 [tool.ruff]
 line-length = 120
 
 [tool.ruff.lint]
 extend-select = [
+    "I",  # isort
     "UP",  # pyupgrade: syntax of the oldest supported Python, which ruff reads from requires-python
 ]
 # Never enforce `E501` (line length violations).
