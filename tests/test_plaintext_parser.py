@@ -82,3 +82,9 @@ def test_utf8_bytes_are_decoded():
     parser = PlaintextParser("Čerešne sú zrelé. Jahody ešte nie.".encode(), Tokenizer("slovak"))
 
     assert tuple(map(str, parser.document.sentences)) == ("Čerešne sú zrelé.", "Jahody ešte nie.")
+
+
+def test_byte_order_mark_is_stripped_from_bytes():
+    parser = PlaintextParser("Čerešne sú zrelé.".encode("utf-8-sig"), Tokenizer("slovak"))
+
+    assert parser.document.words == ("Čerešne", "sú", "zrelé")

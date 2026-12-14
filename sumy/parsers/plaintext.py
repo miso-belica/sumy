@@ -5,7 +5,7 @@ from .parser import DocumentParser
 
 def _to_text(value):
     if isinstance(value, bytes):
-        return value.decode("utf-8")
+        return value.decode("utf-8-sig")
     return value
 
 
