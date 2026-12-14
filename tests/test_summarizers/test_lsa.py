@@ -94,7 +94,8 @@ def test_term_frequency_of_large_matrix_is_computed_fast():
     LsaSummarizer()._compute_term_frequency(matrix)
     elapsed = time.perf_counter() - start
 
-    assert elapsed < 2.0
+    # the old double loop over every cell took 0.7s
+    assert elapsed < 0.1
 
 
 def test_document():
