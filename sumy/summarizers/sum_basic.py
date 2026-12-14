@@ -97,7 +97,8 @@ class SumBasicSummarizer(AbstractSummarizer):
             best_sentence = sentences_list.pop(best_sentence_index)
 
             # value is the iteration in which it was removed multiplied by -1 so that the first sentences removed (the most important) have highest values
-            ratings[best_sentence] = -len(ratings)
+            # a repeated sentence keeps the rating of its first pick
+            ratings.setdefault(best_sentence, -len(ratings))
 
             # update probabilities
             best_sentence_words = sentences_as_words.pop(best_sentence_index)

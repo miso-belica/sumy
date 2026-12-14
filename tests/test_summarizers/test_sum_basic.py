@@ -34,6 +34,20 @@ def test_single_sentence():
     assert len(returned) == 1
 
 
+def test_repeated_sentence_keeps_rating_of_its_first_pick():
+    document = build_document((
+        "Cats eat fish daily.",
+        "Dogs chase cats daily.",
+        "Cats eat fish daily.",
+        "Birds sing songs loudly.",
+        "Trees grow tall slowly.",
+    ))
+    summarizer = _build_summarizer(EMPTY_STOP_WORDS)
+
+    returned = summarizer(document, 1)
+    assert list(map(str, returned)) == ["Cats eat fish daily."]
+
+
 def test_stemmer_does_not_cause_crash():
     """https://github.com/miso-belica/sumy/issues/165"""
     document = ObjectDocumentModel([Paragraph([Sentence("Was ist das längste deutsche Wort?", Tokenizer("german"))])])

@@ -67,6 +67,21 @@ def test_sentence_without_content_words(summarizer):
     assert [str(s) for s in summary] == ["The cat and the dog.", "And I the and."]
 
 
+def test_repeated_sentence_keeps_rating_of_its_first_pick(empty_stop_words):
+    document = build_document((
+        "Dogs chase cats daily.",
+        "Cats eat fish daily.",
+        "Cats eat fish daily.",
+        "Birds sing songs loudly.",
+        "Trees grow tall slowly.",
+    ))
+    summarizer = KLSummarizer()
+    summarizer.stop_words = empty_stop_words
+
+    returned = summarizer(document, 1)
+    assert list(map(str, returned)) == ["Cats eat fish daily."]
+
+
 def test_compute_word_freq(summarizer):
     words = ["one", "two", "three", "four"]
     freq = summarizer._compute_word_freq(words)
