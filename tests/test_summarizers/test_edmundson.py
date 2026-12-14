@@ -1,3 +1,6 @@
+import itertools
+import time
+
 import pytest
 
 from sumy.nlp.stemmers import null_stemmer
@@ -298,6 +301,21 @@ def test_key_3():
         "wa Wa Wa Wa wa",
         "x X x X",
     ]
+
+
+def test_key_rates_document_of_many_equally_frequent_words_fast():
+    vocabulary = ["".join(letters) for letters in itertools.product("abcdefghij", repeat=4)]
+    words = vocabulary * 2
+    document = build_document([" ".join(words[i:i + 10]) for i in range(0, len(words), 10)])
+    for sentence in document.sentences:
+        _ = sentence.words  # tokenize up front, so only the key method is measured
+
+    start = time.perf_counter()
+    sentences = EdmundsonSummarizer().key_method(document, 10)
+    elapsed = time.perf_counter() - start
+
+    assert len(sentences) == 10
+    assert elapsed < 0.3
 
 
 def test_title_method_with_empty_document():
