@@ -1,6 +1,7 @@
 import re
 import string
 import zipfile
+from functools import partial
 from typing import ClassVar
 
 import nltk
@@ -163,16 +164,18 @@ class Tokenizer:
                   "μ.Χ", "π.μ", "μ.μ", "δηλ", "βλ", "κ.ο.κ", "σελ", "κεφ", "χιλ", "αρ"],
     }
 
+    # factories, so NLTK data is loaded only for the language in use
     SPECIAL_SENTENCE_TOKENIZERS: ClassVar[dict] = {
         # untrained Punkt, so LANGUAGE_EXTRA_ABREVS apply to it
-        'ukrainian': nltk.tokenize.punkt.PunktSentenceTokenizer(lang_vars=UkrainianLanguageVars()),
-        'hebrew': nltk.RegexpTokenizer(r'\.\s+', gaps=True),
+        'ukrainian': partial(nltk.tokenize.punkt.PunktSentenceTokenizer, lang_vars=UkrainianLanguageVars()),
+        'hebrew': partial(nltk.RegexpTokenizer, r'\.\s+', gaps=True),
         # optional terminator: a required one backtracks quadratically on text without it
-        'japanese': nltk.RegexpTokenizer('[^　！？。]+[！？。]?'),
-        'chinese': nltk.RegexpTokenizer('[^　！？。]+[！？。]?'),
-        'korean': KoreanSentencesTokenizer(),
-        'arabic': ArabicSentencesTokenizer(),
-        'thai': ThaiSentencesTokenizer(),
+        'japanese': partial(nltk.RegexpTokenizer, '[^　！？。]+[！？。]?'),
+        'chinese': partial(nltk.RegexpTokenizer, '[^　！？。]+[！？。]?'),
+        'korean': KoreanSentencesTokenizer,
+        'greek': GreekSentencesTokenizer,
+        'arabic': ArabicSentencesTokenizer,
+        'thai': ThaiSentencesTokenizer,
     }
 
     SPECIAL_WORD_TOKENIZERS: ClassVar[dict] = {
@@ -201,12 +204,9 @@ class Tokenizer:
         return self._language
 
     def _get_sentence_tokenizer(self, language):
-        if language in self.SPECIAL_SENTENCE_TOKENIZERS:
-            return self.SPECIAL_SENTENCE_TOKENIZERS[language]
+        factory = self.SPECIAL_SENTENCE_TOKENIZERS.get(language, partial(nltk.tokenize.PunktTokenizer, language))
         try:
-            if language == "greek":
-                return GreekSentencesTokenizer()
-            return nltk.tokenize.PunktTokenizer(language)
+            return factory()
         except (LookupError, zipfile.BadZipfile) as e:
             raise LookupError(
                 "NLTK tokenizers are missing or the language is not supported.\n"
