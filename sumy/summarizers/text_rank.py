@@ -49,31 +49,8 @@ class TextRankSummarizer(AbstractSummarizer):
         sentences_as_words = [self._to_words_set(sent) for sent in document.sentences]
         sentences_count = len(sentences_as_words)
 
-        # the common words of two sentences, counting every repeat, are the dot product of their
-        # word counts, so every word adds to the pairs of its own sentences only
-        sentences_of_word = defaultdict(Counter)
-        for row, words in enumerate(sentences_as_words):
-            for word in words:
-                sentences_of_word[word][row] += 1
-
-        # in blocks of rows no bigger than one matrix row, so a word in almost every sentence
-        # does not need a second matrix
-        weights = numpy.zeros((sentences_count, sentences_count))
-        for word_counts in sentences_of_word.values():
-            rows, counts = numpy.array(list(word_counts.keys())), numpy.array(list(word_counts.values()), dtype=float)
-            block_size = max(1, sentences_count // len(rows))
-            for start in range(0, len(rows), block_size):
-                block = slice(start, start + block_size)
-                weights[numpy.ix_(rows[block], rows)] += numpy.outer(counts[block], counts)
-
-        # Python's math.log, so the ratings stay bit for bit those of earlier sumy versions
-        log_lengths = numpy.array([math.log(len(words)) if words else 0.0 for words in sentences_as_words])
-        # row by row, so the norms never take a second |sentences|×|sentences| matrix
-        for row, log_length in zip(weights, log_lengths):
-            norms = log_length + log_lengths
-            # two one-word sentences have norm 0 and keep their 1 common word as the rating
-            numpy.divide(row, norms, out=row, where=norms != 0)
-
+        weights = self._count_common_words(sentences_as_words)
+        self._divide_by_log_lengths(weights, sentences_as_words)
         weights /= (weights.sum(axis=1)[:, numpy.newaxis] + self._ZERO_DIVISION_PREVENTION)
 
         # In the original paper, the probability of randomly moving to any of the vertices
@@ -85,6 +62,41 @@ class TextRankSummarizer(AbstractSummarizer):
         weights *= self.damping
         weights += (1.-self.damping) / sentences_count
         return weights
+
+    @staticmethod
+    def _count_common_words(sentences_as_words):
+        """Count the words every two sentences share, every repeat included, into a
+        |sentences|×|sentences| matrix."""
+        # the common words of two sentences are the dot product of their word counts,
+        # so every word adds to the pairs of its own sentences only
+        sentences_of_word = defaultdict(Counter)
+        for row, words in enumerate(sentences_as_words):
+            for word in words:
+                sentences_of_word[word][row] += 1
+
+        # in blocks of rows no bigger than one matrix row, so a word in almost every sentence
+        # does not need a second matrix
+        sentences_count = len(sentences_as_words)
+        common_words = numpy.zeros((sentences_count, sentences_count))
+        for word_counts in sentences_of_word.values():
+            rows, counts = numpy.array(list(word_counts.keys())), numpy.array(list(word_counts.values()), dtype=float)
+            block_size = max(1, sentences_count // len(rows))
+            for start in range(0, len(rows), block_size):
+                block = slice(start, start + block_size)
+                common_words[numpy.ix_(rows[block], rows)] += numpy.outer(counts[block], counts)
+
+        return common_words
+
+    @staticmethod
+    def _divide_by_log_lengths(weights, sentences_as_words):
+        """Divide the weight of every two sentences by the sum of the logarithms of their lengths, in place."""
+        # Python's math.log, so the ratings stay bit for bit those of earlier sumy versions
+        log_lengths = numpy.array([math.log(len(words)) if words else 0.0 for words in sentences_as_words])
+        # row by row, so the norms never take a second |sentences|×|sentences| matrix
+        for row, log_length in zip(weights, log_lengths):
+            norms = log_length + log_lengths
+            # two one-word sentences have norm 0 and keep their 1 common word as the rating
+            numpy.divide(row, norms, out=row, where=norms != 0)
 
     def _to_words_set(self, sentence):
         words = map(self.normalize_word, sentence.words)
