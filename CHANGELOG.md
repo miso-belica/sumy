@@ -23,6 +23,7 @@
 - **INCOMPATIBILITY:** Removed the unused `sumy.utils.expand_resource_path`.
 - **INCOMPATIBILITY:** Removed `LexRankSummarizer.cosine_similarity`, unused since LexRank builds its matrix with NumPy.
 - **CHORE:** Dropped the direct `lxml-html-clean` dependency, which `breadability>=0.1.21` already requires.
+- **FIX:** Fixed `rouge_n` counting a repeated n-gram only once. See https://github.com/miso-belica/sumy/issues/278
 
 ## 0.14.0 (2026-11-22)
 - **SECURITY:** Fixed quadratic time of the Japanese and Chinese sentence tokenizer on text without `！？。`, where 80 000 characters took 95s. With NLTK 3.10.3+ it raised `TimeoutError` after 5s instead. See https://github.com/miso-belica/sumy/security/advisories/GHSA-3hvc-5j3w-jxvf
