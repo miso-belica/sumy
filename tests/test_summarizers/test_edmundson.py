@@ -1,6 +1,8 @@
 import pytest
 
+from sumy.nlp.stemmers import null_stemmer
 from sumy.summarizers.edmundson import EdmundsonSummarizer
+from sumy.summarizers.edmundson_location import EdmundsonLocationMethod
 
 from ..utils import build_document, build_document_from_string
 
@@ -420,6 +422,15 @@ def test_location_method_without_null_words():
 
     with pytest.raises(ValueError, match="null words is empty"):
         summarizer.location_method(build_document(), 10)
+
+
+def test_location_method_rates_only_paragraph_as_the_last_one_too():
+    document = build_document(("first", "middle", "last"))
+    method = EdmundsonLocationMethod(null_stemmer, frozenset())
+
+    ratings = method.rate_sentences(document, w_h=0, w_p1=0, w_p2=1, w_s1=0, w_s2=0)
+
+    assert list(ratings.values()) == [1, 1, 1]
 
 
 def test_location_method_1():
