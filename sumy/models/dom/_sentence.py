@@ -7,6 +7,9 @@ class Sentence:
     __slots__ = ("_cached_property_words", "_is_heading", "_text", "_tokenizer")
 
     def __init__(self, text, tokenizer, is_heading=False):
+        if not isinstance(text, str):
+            raise TypeError(f"Sentence text has to be 'str', not '{type(text).__name__}'.")
+
         self._text = text.strip()
         self._tokenizer = tokenizer
         self._is_heading = bool(is_heading)
