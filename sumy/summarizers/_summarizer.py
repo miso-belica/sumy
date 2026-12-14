@@ -28,7 +28,8 @@ class AbstractSummarizer:
     def _get_best_sentences(sentences, count, rating, *args, **kwargs):
         rate = rating
         if isinstance(rating, dict):
-            assert not args and not kwargs
+            assert not args
+            assert not kwargs
             def rate(s): return rating[s]
 
         infos = (SentenceInfo(s, o, rate(s, *args, **kwargs))

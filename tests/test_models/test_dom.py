@@ -65,7 +65,7 @@ def test_only_instances_of_sentence_allowed():
     """)
 
     with pytest.raises(TypeError):
-        Paragraph(list(document.sentences) + ["Last sentence"])
+        Paragraph([*document.sentences, "Last sentence"])
 
 
 def test_empty_sentences_equal():

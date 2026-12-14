@@ -5,7 +5,7 @@ from sumy.nlp.tokenizers import Tokenizer
 
 
 def test_no_tokenizer_with_string():
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="Tokenizer has to be given"):
         TfDocumentModel("text without tokenizer")
 
 
@@ -83,7 +83,7 @@ def test_most_frequent_terms_negative_count():
     tokenizer = Tokenizer("english")
     model = TfDocumentModel("text", tokenizer)
 
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="Only non-negative values"):
         model.most_frequent_terms(-1)
 
 

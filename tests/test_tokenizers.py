@@ -23,7 +23,7 @@ def test_missing_language_recommends_downloading_punkt_tab():
 
 def test_ensure_czech_tokenizer_available():
     tokenizer = Tokenizer("czech")
-    assert "czech" == tokenizer.language
+    assert tokenizer.language == "czech"
 
     sentences = tokenizer.to_sentences("""
         Měl jsem sen, že toto je sen. Bylo to také zvláštní.
@@ -40,10 +40,10 @@ def test_ensure_czech_tokenizer_available():
 
 def test_language_getter():
     tokenizer = Tokenizer("english")
-    assert "english" == tokenizer.language
+    assert tokenizer.language == "english"
 
 
-@pytest.mark.parametrize("language, sentence, expected_words", [
+@pytest.mark.parametrize(("language", "sentence", "expected_words"), [
     (
         "english",
         "I am a very nice sentence with comma, but..",

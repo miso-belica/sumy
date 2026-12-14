@@ -165,47 +165,42 @@ replace = """name = "sumy"
 version = "{new_version}"
 source = {{ editable = "." }}"""
 
-[tool.isort]
-multi_line_output = 5
-
 [tool.ruff]
-target-version = "py38"
 line-length = 120
 
-# Exclude a variety of commonly ignored directories.
-exclude = [
-    ".bzr",
-    ".direnv",
-    ".eggs",
-    ".git",
-    ".hg",
-    ".mypy_cache",
-    ".nox",
-    ".pants.d",
-    ".ruff_cache",
-    ".svn",
-    ".tox",
-    ".venv",
-    "__pypackages__",
-    "_build",
-    "buck-out",
-    "build",
-    "dist",
-    "node_modules",
-    "venv",
-]
-
 [tool.ruff.lint]
-# Never enforce `E501` (line length violations).
-ignore = ["E501"]
+extend-select = [
+    "W",  # pycodestyle warnings: trailing whitespace and missing newlines
+    "I",  # isort
+    "UP",  # pyupgrade: syntax of the oldest supported Python, which ruff reads from requires-python
+    "B",  # bugbear: likely bugs and design problems
+    "C4",  # comprehensions
+    "SIM",  # simplify
+    "RUF",  # ruff-specific rules
+    "PT",  # pytest style
+    "S",  # bandit security checks
+    # Clean already, enabled to stay that way
+    "PLE",  # pylint errors
+    "BLE",  # blind `except Exception`
+    "TRY",  # exception handling
+    "RSE",  # raise
+    "PIE",  # misc lints
+    "PGH",  # blanket `noqa` and `type: ignore`
+    "ISC",  # implicit string concatenation
+    "FLY",  # static `str.join` instead of f-string
+    "FURB",  # refurb: modern idioms
+    "YTT",  # misuses of `sys.version_info`
+    "T10",  # leftover debugger calls
+    "EXE",  # shebangs and executable bits
+]
+ignore = [
+    "E501",  # line length is left to the author
+    "TRY003",  # long messages in `raise X(...)` are fine
+    "S101",  # asserts check internal invariants, and pytest needs them
+    "RUF001", "RUF002", "RUF003",  # sumy handles Greek, Cyrillic, CJK, ... text, so the "ambiguous" letters are intended
+]
 
 # Ignore `F401` (unused imports) in all `__init__.py` files.
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["F401"]
-
-[tool.flake8]
-ignore = ["S001", "D100"]
-max-line-length = 160
-inline-quotes = "double"
-multiline-quotes = "double"
-docstring-quotes = "double"
+"tests/**" = ["S311"]  # random test data, not cryptography

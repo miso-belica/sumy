@@ -16,7 +16,7 @@ def test_numpy_not_installed():
     numpy = lsa_module.numpy
     lsa_module.numpy = None
 
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="LSA summarizer requires NumPy"):
         summarizer(build_document(), 10)
 
     lsa_module.numpy = numpy
@@ -54,6 +54,16 @@ def test_single_sentence():
     sentences = summarizer(document, 10)
     assert len(sentences) == 1
     assert str(sentences[0]) == "I am the sentence you like"
+
+
+def test_fewer_words_than_sentences_warns_at_the_caller():
+    document = build_document(("Hello.", "Hello."))
+    summarizer = LsaSummarizer()
+
+    with pytest.warns(UserWarning, match="lower than number of sentences") as warnings:
+        summarizer(document, 1)
+
+    assert warnings[0].filename == __file__
 
 
 def test_document():

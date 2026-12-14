@@ -43,7 +43,7 @@ class LuhnSummarizer(AbstractSummarizer):
         NONSIGNIFICANT_CHUNK = [0]*self.max_gap_size
 
         in_chunk = False
-        for order, word in enumerate(sentence.words):
+        for word in sentence.words:
             stem = self.stem_word(word)
             # new chunk
             if stem in significant_stems and not in_chunk:

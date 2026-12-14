@@ -68,8 +68,8 @@ def get_stop_words(language):
     language = normalize_language(language)
     try:
         stopwords_data = pkgutil.get_data("sumy", f"data/stopwords/{language}.txt")
-    except OSError:
-        raise LookupError(f"Stop-words are not available for language {language}.")
+    except OSError as e:
+        raise LookupError(f"Stop-words are not available for language {language}.") from e
     return parse_stop_words(stopwords_data.decode("utf-8"))
 
 

@@ -38,7 +38,7 @@ def test_args_none():
 def test_args_just_command():
     args = docopt(main_doc, ['lsa'], version=__version__)
 
-    assert DEFAULT_ARGS == args
+    assert args == DEFAULT_ARGS
 
 
 def test_args_two_commands():
@@ -64,5 +64,5 @@ def test_handle_wrong_format():
     wrong_args = DEFAULT_ARGS.copy()
     wrong_args.update({'--url': 'URL', '--format': 'text'})
 
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="Unsupported format of input document"):
         handle_arguments(wrong_args, default_input_stream=StringIO("Whatever."))

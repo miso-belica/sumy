@@ -36,8 +36,8 @@ class Stemmer:
         stemmer_classname = language.capitalize() + 'Stemmer'
         try:
             stemmer_class = getattr(nltk_stemmers_module, stemmer_classname)
-        except AttributeError:
-            raise LookupError(f"Stemmer is not available for language {language}.")
+        except AttributeError as e:
+            raise LookupError(f"Stemmer is not available for language {language}.") from e
         self._stemmer = stemmer_class().stem
 
     def __call__(self, word):

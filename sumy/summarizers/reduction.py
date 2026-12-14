@@ -46,6 +46,7 @@ class ReductionSummarizer(AbstractSummarizer):
         if rank == 0:
             return 0.0
 
-        assert len(words1) > 0 and len(words2) > 0
+        assert len(words1) > 0
+        assert len(words2) > 0
         norm = math.log(len(words1)) + math.log(len(words2))
         return 0.0 if norm == 0.0 else rank / norm

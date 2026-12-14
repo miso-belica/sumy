@@ -11,8 +11,10 @@ def test_ok_stop_words_language():
 
 
 def test_missing_stop_words_language():
-    with pytest.raises(LookupError):
+    with pytest.raises(LookupError) as e:
         get_stop_words("klingon")
+
+    assert isinstance(e.value.__cause__, OSError)
 
 
 def test_ok_custom_stopwords_file():
@@ -21,11 +23,11 @@ def test_ok_custom_stopwords_file():
 
 
 def test_custom_stop_words_file_not_found():
-    with pytest.raises(IOError):
+    with pytest.raises(FileNotFoundError):
         read_stop_words(expand_resource_path("stopwords/klingon.txt"))
 
 
-@pytest.mark.parametrize("amount, expected_result", [
+@pytest.mark.parametrize(("amount", "expected_result"), [
     ("0%", [0]),
     ("20%", [0, 1]),
     ("30%", [0, 1, 2]),
@@ -48,7 +50,7 @@ def test_supported_items_count(amount, expected_result):
 def test_unsupported_items_count():
     count = ItemsCount("Hacker")
 
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="invalid literal for int"):
         count([])
 
 
@@ -59,7 +61,7 @@ def test_items_count_with_unsupported_init_type():
         count([])
 
 
-@pytest.mark.parametrize("language, expected", [
+@pytest.mark.parametrize(("language", "expected"), [
     # ISO 639-1 codes
     ("fr", "french"),
     ("zh", "chinese"),

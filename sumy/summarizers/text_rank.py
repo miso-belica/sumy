@@ -38,12 +38,12 @@ class TextRankSummarizer(AbstractSummarizer):
     @staticmethod
     def _ensure_dependencies_installed():
         if numpy is None:
-            raise ValueError("LexRank summarizer requires NumPy. Please, install it by command 'pip install numpy'.")
+            raise ValueError("TextRank summarizer requires NumPy. Please, install it by command 'pip install numpy'.")
 
     def rate_sentences(self, document):
         matrix = self._create_matrix(document)
         ranks = self.power_method(matrix, self.epsilon)
-        return {sent: rank for sent, rank in zip(document.sentences, ranks)}
+        return dict(zip(document.sentences, ranks))
 
     def _create_matrix(self, document):
         """Create a stochastic matrix for TextRank.
@@ -85,7 +85,8 @@ class TextRankSummarizer(AbstractSummarizer):
         if rank == 0:
             return 0.0
 
-        assert len(words1) > 0 and len(words2) > 0
+        assert len(words1) > 0
+        assert len(words2) > 0
         norm = math.log(len(words1)) + math.log(len(words2))
         if numpy.isclose(norm, 0.):
             # This should only happen when words1 and words2 only have a single word.

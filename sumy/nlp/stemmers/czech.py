@@ -22,7 +22,7 @@ def stem_word(word, aggressive=False):
         return word
 
     if not word.islower() and not word.istitle() and not word.isupper():
-        warn("skipping word with mixed case: " + word)
+        warn("skipping word with mixed case: " + word, stacklevel=3)
         return word
 
     stem = word.lower()

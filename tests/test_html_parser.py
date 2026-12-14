@@ -28,8 +28,8 @@ def test_annotated_text():
 
 def test_no_whitespace_before_punctuation_characters():
     text = """
-    <p>In <a href="/wiki/Informatica" title="Informatica">informatica</a>, il <b>parsing</b>, 
-    <b>analisi sintattica</b> o <b>parsificazione</b> è un processo che analizza un flusso 
+    <p>In <a href="/wiki/Informatica" title="Informatica">informatica</a>, il <b>parsing</b>,
+    <b>analisi sintattica</b> o <b>parsificazione</b> è un processo che analizza un flusso
     continuo di dati in ingresso ..."""
     parser = HtmlParser.from_string(text, "https://it.wikipedia.org/wiki/Parsing", Tokenizer("italian"))
 

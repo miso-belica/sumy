@@ -7,8 +7,8 @@ def stem_word(word):
     if not hasattr(stem_word, '_stemmer'):
         try:
             from pystempel import Stemmer as PystempelStemmer
-        except ImportError:
-            raise ValueError("Polish stemmer requires pystempel. Please, install it by command 'pip install pystempel'.")
+        except ImportError as e:
+            raise ValueError("Polish stemmer requires pystempel. Please, install it by command 'pip install pystempel'.") from e
         stem_word._stemmer = PystempelStemmer.polimorf()
 
     stemmed_word = stem_word._stemmer(word)
