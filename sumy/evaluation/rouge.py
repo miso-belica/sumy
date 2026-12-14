@@ -4,13 +4,6 @@ from ..models.dom import Sentence
 
 
 def _get_ngrams(n, text):
-    """
-    Counts the n-grams of `text`, repeats included.
-
-    :param n: size of the n-gram
-    :param text: sequence of items to take the n-grams of
-    :returns Counter: the n-grams mapped to the number of their occurrences
-    """
     return Counter(tuple(text[i:i + n]) for i in range(len(text) - n + 1))
 
 
@@ -24,13 +17,6 @@ def _split_into_words(sentences):
 
 
 def _get_word_ngrams(n, sentences):
-    """
-    Counts the n-grams of every sentence, repeats included.
-
-    :param n: size of the n-gram
-    :param sentences: the sentences to take the n-grams of
-    :returns Counter: the n-grams mapped to the number of their occurrences
-    """
     assert (len(sentences) > 0)
     assert (n > 0)
 
