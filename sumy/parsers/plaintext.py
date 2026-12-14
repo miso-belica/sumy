@@ -31,6 +31,9 @@ class PlaintextParser(DocumentParser):
             return cls(file.read(), tokenizer)
 
     def __init__(self, text, tokenizer):
+        if not isinstance(text, str):
+            raise TypeError(f"Text has to be 'str', not '{type(text).__name__}'.")
+
         super().__init__(tokenizer)
         self._text = text.strip()
 
