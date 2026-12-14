@@ -7,16 +7,6 @@ class SumBasicSummarizer(AbstractSummarizer):
     sentences are extracted.
     Source: http://www.cis.upenn.edu/~nenkova/papers/ipm.pdf
     """
-    _stop_words = frozenset()
-
-    @property
-    def stop_words(self):
-        return self._stop_words
-
-    @stop_words.setter
-    def stop_words(self, words):
-        self._stop_words = frozenset(map(self.normalize_word, words))
-
     def __call__(self, document, sentences_count):
         sentences = document.sentences
         ratings = self._compute_ratings(sentences)

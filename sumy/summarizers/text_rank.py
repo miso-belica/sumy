@@ -17,16 +17,6 @@ class TextRankSummarizer(AbstractSummarizer):
     damping = 0.85
     # small number to prevent zero-division error, see https://github.com/miso-belica/sumy/issues/112
     _ZERO_DIVISION_PREVENTION = 1e-7
-    _stop_words = frozenset()
-
-    @property
-    def stop_words(self):
-        return self._stop_words
-
-    @stop_words.setter
-    def stop_words(self, words):
-        self._stop_words = frozenset(map(self.normalize_word, words))
-
     def __call__(self, document, sentences_count):
         self._ensure_dependencies_installed()
         if not document.sentences:
