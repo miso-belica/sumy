@@ -1,5 +1,3 @@
-import pytest
-
 from sumy.nlp.tokenizers import Tokenizer
 from sumy.parsers.plaintext import PlaintextParser
 
@@ -80,6 +78,7 @@ def test_parse_plaintext_long():
     assert len(document.paragraphs[4].sentences) == 1
 
 
-def test_bytes_raise_type_error():
-    with pytest.raises(TypeError):
-        PlaintextParser(b"I am a sentence.", Tokenizer("english"))
+def test_utf8_bytes_are_decoded():
+    parser = PlaintextParser("Čerešne sú zrelé. Jahody ešte nie.".encode(), Tokenizer("slovak"))
+
+    assert tuple(map(str, parser.document.sentences)) == ("Čerešne sú zrelé.", "Jahody ešte nie.")
