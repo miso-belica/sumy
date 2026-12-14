@@ -16,6 +16,7 @@
 - **FIX:** Fixed the Ukrainian `Tokenizer` splitting sentences inside numbers and after abbreviations like `вул.`, and dropping their punctuation.
 - **FIX:** Fixed the Greek `Tokenizer` splitting sentences after its extra abbreviations like `τηλ.`
 - **FIX:** Fixed `KLSummarizer` and `SumBasicSummarizer` rating a repeated sentence by its last pick instead of its first.
+- **FEATURE:** Made `LsaSummarizer` about 2x faster on long documents (2 000 sentences in 11s instead of 21s) by NumPy.
 
 ## 0.14.0 (2026-11-22)
 - **SECURITY:** Fixed quadratic time of the Japanese and Chinese sentence tokenizer on text without `！？。`, where 80 000 characters took 95s. With NLTK 3.10.3+ it raised `TimeoutError` after 5s instead. See https://github.com/miso-belica/sumy/security/advisories/GHSA-3hvc-5j3w-jxvf

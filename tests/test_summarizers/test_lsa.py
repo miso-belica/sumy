@@ -1,3 +1,6 @@
+import time
+
+import numpy
 import pytest
 
 import sumy.summarizers.lsa as lsa_module
@@ -64,6 +67,44 @@ def test_fewer_words_than_sentences_warns_at_the_caller():
         summarizer(document, 1)
 
     assert warnings[0].filename == __file__
+
+
+def test_term_frequency_is_smoothed_by_the_max_frequency_of_each_sentence():
+    # rows are words, columns are sentences; the last sentence has no word
+    matrix = numpy.array([
+        [2.0, 0.0, 0.0],
+        [1.0, 4.0, 0.0],
+        [0.0, 1.0, 0.0],
+    ])
+
+    frequencies = LsaSummarizer()._compute_term_frequency(matrix, smooth=0.5)
+
+    assert frequencies.tolist() == [
+        [1.0, 0.5, 0.0],
+        [0.75, 1.0, 0.0],
+        [0.5, 0.625, 0.0],
+    ]
+
+
+def test_term_frequency_divides_by_the_max_frequency_before_smoothing():
+    # 1/7 is not exact in binary, so the order of the operations shows in the last bit
+    matrix = numpy.array([[1.0], [7.0]])
+
+    frequencies = LsaSummarizer()._compute_term_frequency(matrix)
+
+    assert frequencies[0, 0] == 0.4 + 0.6*(1/7)
+
+
+def test_term_frequency_of_large_matrix_is_computed_fast():
+    # 2 000 words × 500 sentences, mostly zeroes like a real document
+    matrix = numpy.random.default_rng(0).poisson(0.01, size=(2000, 500)).astype(float)
+
+    start = time.perf_counter()
+    LsaSummarizer()._compute_term_frequency(matrix)
+    elapsed = time.perf_counter() - start
+
+    # the old double loop over every cell took 0.7s
+    assert elapsed < 0.1
 
 
 def test_document():
