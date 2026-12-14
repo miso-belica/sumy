@@ -1,5 +1,3 @@
-
-
 from os.path import abspath, dirname, join
 
 from sumy.models.dom import ObjectDocumentModel, Paragraph, Sentence

@@ -1,5 +1,3 @@
-
-
 from ..models.dom import ObjectDocumentModel, Paragraph, Sentence
 from ..utils import cached_property
 from .parser import DocumentParser

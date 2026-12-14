@@ -1,5 +1,3 @@
-
-
 import pytest
 
 import sumy.summarizers.text_rank as text_rank_module

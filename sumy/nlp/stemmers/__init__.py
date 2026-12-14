@@ -1,5 +1,3 @@
-
-
 from typing import ClassVar
 
 import nltk.stem.snowball as nltk_stemmers_module

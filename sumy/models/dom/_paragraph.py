@@ -1,5 +1,3 @@
-
-
 from itertools import chain
 
 from ...utils import cached_property

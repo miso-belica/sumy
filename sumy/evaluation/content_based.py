@@ -1,5 +1,3 @@
-
-
 from ..models import TfDocumentModel as TfModel
 
 

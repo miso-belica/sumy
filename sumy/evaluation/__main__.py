@@ -1,4 +1,3 @@
-
 """
 Sumy - evaluation of automatic text summary.
 

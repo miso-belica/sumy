@@ -1,5 +1,3 @@
-
-
 import pytest
 
 from sumy.summarizers.edmundson import EdmundsonSummarizer

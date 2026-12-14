@@ -1,4 +1,1 @@
-
-
-
 from .tf import TfDocumentModel

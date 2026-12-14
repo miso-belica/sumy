@@ -1,5 +1,3 @@
-
-
 import pkgutil
 import sys
 from contextlib import closing

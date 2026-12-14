@@ -1,6 +1,3 @@
-
-
-
 class DocumentParser:
     """Abstract parser of input format into DOM."""
 

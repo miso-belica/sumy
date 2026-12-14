@@ -1,5 +1,3 @@
-
-
 import pytest
 
 from sumy.models.dom import ObjectDocumentModel, Paragraph, Sentence

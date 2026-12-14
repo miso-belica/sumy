@@ -1,4 +1,3 @@
-
 """
 Sumy - automatic text summarizer.
 

@@ -1,6 +1,3 @@
-
-
-
 def stem_word(word):
     """
     Stemmer for Polish language using pystempel.

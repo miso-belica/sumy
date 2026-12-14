@@ -1,5 +1,3 @@
-
-
 from sumy.nlp.tokenizers import Tokenizer
 from sumy.parsers.html import HtmlParser
 

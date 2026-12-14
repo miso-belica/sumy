@@ -1,5 +1,3 @@
-
-
 from string import punctuation
 
 from breadability.readable import Article

@@ -1,5 +1,3 @@
-
-
 from sumy.nlp.stemmers import Stemmer
 from sumy.summarizers.reduction import ReductionSummarizer
 

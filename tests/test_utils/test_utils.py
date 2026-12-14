@@ -1,5 +1,3 @@
-
-
 import pytest
 
 from sumy.utils import ItemsCount, get_stop_words, normalize_language, read_stop_words

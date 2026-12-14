@@ -1,5 +1,3 @@
-
-
 from collections import defaultdict
 
 from ..nlp.stemmers import null_stemmer

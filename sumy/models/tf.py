@@ -1,5 +1,3 @@
-
-
 import math
 from collections import Counter
 from collections.abc import Sequence

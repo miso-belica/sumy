@@ -1,5 +1,3 @@
-
-
 import pytest
 
 from sumy.nlp.tokenizers import Tokenizer

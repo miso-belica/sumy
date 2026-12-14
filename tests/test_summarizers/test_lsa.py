@@ -1,5 +1,3 @@
-
-
 import pytest
 
 import sumy.summarizers.lsa as lsa_module
