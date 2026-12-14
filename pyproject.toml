@@ -107,7 +107,6 @@ dev = [
     # pytest 4.0.x cannot be installed at all alongside a current attrs.
     "pytest>=4.6.11",
     "pytest-cov>=2.6.1",
-    "codecov>=2.1.13",
     "invoke>=2.0.0",
     # Requires Python>=3.9; only used interactively/in CI on a current interpreter (see
     # publish-to-pypi.yml), so it stays out of the resolution for the Python 3.8 environment.
