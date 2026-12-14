@@ -38,7 +38,6 @@ def test_get_word_ngrams():
 
 def test_ngrams_for_more_sentences_should_not_return_words_at_boundaries():
     sentences = PlaintextParser.from_string("This is a pencil.\nThis is a eraser.\nThis is a book.", Tokenizer("english")).document.sentences
-    # "This is" and "is a" occur in all three sentences and are counted each time
     expected_ngrams = Counter({
         ("This", "is"): 3,
         ("is", "a"): 3,
