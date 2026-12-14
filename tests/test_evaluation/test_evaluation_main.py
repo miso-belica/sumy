@@ -50,6 +50,16 @@ def test_handle_text(tmp_path):
     assert tuple(map(str, document.sentences)) == ("Cherries are ripe.", "Strawberries are not.")
 
 
+def test_handle_random_in_language_without_stop_words(tmp_path):
+    reference = tmp_path / "reference.txt"
+    reference.write_bytes(b"Kersen zijn rijp.")
+    args = docopt(main_doc, ["random", str(reference), "--language=dutch", "--text=Kersen zijn rijp. Aardbeien niet."])
+
+    _, document, _, _ = handle_arguments(args)
+
+    assert tuple(map(str, document.sentences)) == ("Kersen zijn rijp.", "Aardbeien niet.")
+
+
 def test_handle_plaintext_url(monkeypatch, tmp_path):
     monkeypatch.setattr("sumy.__main__.fetch_url", lambda url: b"Cherries are ripe. Strawberries are not.")
     reference = tmp_path / "reference.txt"
