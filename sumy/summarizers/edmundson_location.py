@@ -1,9 +1,6 @@
-
-
-from itertools import chain
+from itertools import chain, filterfalse
 from operator import attrgetter
 
-from .._compat import ffilter
 from ._summarizer import AbstractSummarizer
 
 
@@ -24,7 +21,7 @@ class EdmundsonLocationMethod(AbstractSummarizer):
 
         significant_words = chain(*map(attrgetter("words"), headings))
         significant_words = map(self.stem_word, significant_words)
-        significant_words = ffilter(self._is_null_word, significant_words)
+        significant_words = filterfalse(self._is_null_word, significant_words)
 
         return frozenset(significant_words)
 

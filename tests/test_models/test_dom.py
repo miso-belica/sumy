@@ -1,8 +1,5 @@
-
-
 import pytest
 
-from sumy._compat import to_unicode
 from sumy.models.dom import Paragraph, Sentence
 from sumy.nlp.tokenizers import Tokenizer
 
@@ -39,7 +36,7 @@ def test_headings():
         Už už abych taky šel
     """)
 
-    assert list(map(to_unicode, document.headings)) == ["Nová myšlenka"]
+    assert list(map(str, document.headings)) == ["Nová myšlenka"]
 
 
 def test_sentences():
@@ -51,7 +48,7 @@ def test_sentences():
         Už už abych taky šel
     """)
 
-    assert list(map(to_unicode, document.sentences)) == [
+    assert list(map(str, document.sentences)) == [
         "Nějaký muž šel kolem naší zahrady",
         "Nějaký jiný muž šel kolem vaší zahrady",
         "Už už abych taky šel",
@@ -90,3 +87,8 @@ def test_sentences_with_same_words_in_different_order_are_different():
     sentence2 = Sentence("another word", Tokenizer("czech"))
 
     assert sentence1 != sentence2
+
+
+def test_sentence_from_bytes_raises_type_error():
+    with pytest.raises(TypeError):
+        Sentence(b"I am a sentence.", Tokenizer("english"))

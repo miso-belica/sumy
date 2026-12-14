@@ -1,8 +1,6 @@
-
-
 import pytest
 
-from sumy.models.dom._sentence import Sentence
+from sumy.models.dom import ObjectDocumentModel, Paragraph, Sentence
 from sumy.nlp.stemmers import Stemmer
 from sumy.nlp.tokenizers import Tokenizer
 from sumy.summarizers.sum_basic import SumBasicSummarizer
@@ -29,7 +27,7 @@ def test_empty_document():
 
 def test_single_sentence():
     s = Sentence("I am one slightly longer sentence.", Tokenizer("english"))
-    document = build_document([s])
+    document = ObjectDocumentModel([Paragraph([s])])
     summarizer = _build_summarizer(EMPTY_STOP_WORDS)
 
     returned = summarizer(document, 10)
@@ -38,7 +36,7 @@ def test_single_sentence():
 
 def test_stemmer_does_not_cause_crash():
     """https://github.com/miso-belica/sumy/issues/165"""
-    document = build_document([Sentence("Was ist das längste deutsche Wort?", Tokenizer("german"))])
+    document = ObjectDocumentModel([Paragraph([Sentence("Was ist das längste deutsche Wort?", Tokenizer("german"))])])
     summarizer = _build_summarizer(EMPTY_STOP_WORDS, Stemmer("german"))
 
     returned = summarizer(document, 10)
@@ -59,10 +57,10 @@ def test_key_error_when_stemmed_word_matches_stop_word(stop_word, sentence_with_
     table but kept in a sentence's word list, causing a KeyError lookup.
     """
     summarizer = _build_summarizer([stop_word], Stemmer("english"))
-    document = build_document([
+    document = ObjectDocumentModel([Paragraph([
         Sentence(sentence_with_colliding_word, Tokenizer("english")),
         Sentence("He drives to the store.", Tokenizer("english")),
-    ])
+    ])])
 
     returned = summarizer(document, 2)
     assert len(returned) == 2
@@ -116,7 +114,7 @@ def test_get_all_content_words_in_doc():
     summarizer = _build_summarizer(EMPTY_STOP_WORDS)
     s0 = Sentence("One two three.", Tokenizer("english"))
     s1 = Sentence("One two three.", Tokenizer("english"))
-    document = build_document([s0, s1])
+    document = ObjectDocumentModel([Paragraph([s0, s1])])
 
     content_words = summarizer._get_all_content_words_in_doc(document.sentences)
     content_words_freq = {}
@@ -130,7 +128,7 @@ def test_compute_tf():
     summarizer = _build_summarizer(EMPTY_STOP_WORDS)
     s0 = Sentence("kicking soccer balls.", Tokenizer("english"))
     s1 = Sentence("eating chicken dumplings.", Tokenizer("english"))
-    document = build_document([s0, s1])
+    document = ObjectDocumentModel([Paragraph([s0, s1])])
     freq = summarizer._compute_tf(document.sentences)
     assert freq["kicking"] == 1/6
     assert freq["soccer"] == 1/6
@@ -139,7 +137,7 @@ def test_compute_tf():
     assert freq["chicken"] == 1/6
     assert freq["dumplings"] == 1/6
 
-    document = build_document([s0, s0, s1])
+    document = ObjectDocumentModel([Paragraph([s0, s0, s1])])
     freq = summarizer._compute_tf(document.sentences)
     assert freq["kicking"] == 2/9
     assert freq["soccer"] == 2/9
@@ -170,7 +168,7 @@ def test_compute_ratings():
     s0 = Sentence("Dog cat fish.", Tokenizer("english"))
     s1 = Sentence("Dog cat camel.", Tokenizer("english"))
     s2 = Sentence("Fish frog horse.", Tokenizer("english"))
-    document = build_document([s0, s1, s2])
+    document = ObjectDocumentModel([Paragraph([s0, s1, s2])])
 
     ratings = summarizer._compute_ratings(document.sentences)
     assert ratings[s0] == 0
@@ -183,7 +181,7 @@ def test_compute_ratings():
     s0 = Sentence("one two three", Tokenizer("english"))
     s1 = Sentence("one two four", Tokenizer("english"))
     s2 = Sentence("three five six", Tokenizer("english"))
-    document = build_document([s0, s1, s2])
+    document = ObjectDocumentModel([Paragraph([s0, s1, s2])])
 
     ratings = summarizer._compute_ratings(document.sentences)
     assert ratings[s0] == 0

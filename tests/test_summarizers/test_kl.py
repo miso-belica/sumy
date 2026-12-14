@@ -1,5 +1,3 @@
-
-
 import numpy
 import pytest
 
@@ -49,8 +47,7 @@ def test_empty_document(summarizer):
 
 
 def test_single_sentence(summarizer):
-    s = Sentence("I am one slightly longer sentence.", Tokenizer("english"))
-    document = build_document([s])
+    document = build_document(["I am one slightly longer sentence."])
 
     returned = summarizer(document, 10)
 

@@ -1,4 +1,3 @@
-
 """
 Sumy - automatic text summarizer.
 
@@ -31,7 +30,6 @@ import sys
 from docopt import docopt
 
 from . import __version__
-from ._compat import to_string, to_unicode
 from .nlp.stemmers import Stemmer
 from .nlp.tokenizers import Tokenizer
 from .parsers.html import HtmlParser
@@ -62,11 +60,11 @@ AVAILABLE_METHODS = {
 
 
 def main(args=None):
-    args = docopt(to_string(__doc__), args, version=__version__)
+    args = docopt(__doc__, args, version=__version__)
     summarizer, parser, items_count = handle_arguments(args)
 
     for sentence in summarizer(parser.document, items_count):
-        print(to_unicode(sentence))
+        print(sentence)
 
     return 0
 

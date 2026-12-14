@@ -1,13 +1,9 @@
-
-
 from itertools import chain
 
-from ..._compat import unicode_compatible
 from ...utils import cached_property
 from ._sentence import Sentence
 
 
-@unicode_compatible
 class Paragraph:
     __slots__ = (
         "_cached_property_headings",
@@ -36,7 +32,7 @@ class Paragraph:
     def words(self):
         return tuple(chain(*(s.words for s in self._sentences)))
 
-    def __unicode__(self):
+    def __str__(self):
         return f"<Paragraph with {len(self.headings):d} headings & {len(self.sentences):d} sentences>"
 
     def __repr__(self):

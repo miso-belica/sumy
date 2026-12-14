@@ -1,5 +1,3 @@
-
-
 import pkgutil
 import sys
 from contextlib import closing
@@ -8,8 +6,6 @@ from os.path import abspath, dirname, join
 
 import requests
 from pycountry import languages
-
-from ._compat import string_types, to_string, to_unicode
 
 _HTTP_HEADERS = {
     "User-Agent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/109.0",
@@ -65,7 +61,7 @@ def cached_property(getter):
 def expand_resource_path(path):
     directory = dirname(sys.modules["sumy"].__file__)
     directory = abspath(directory)
-    return join(directory, to_string("data"), to_string(path))
+    return join(directory, "data", path)
 
 
 def get_stop_words(language):
@@ -74,16 +70,16 @@ def get_stop_words(language):
         stopwords_data = pkgutil.get_data("sumy", f"data/stopwords/{language}.txt")
     except OSError:
         raise LookupError(f"Stop-words are not available for language {language}.")
-    return parse_stop_words(stopwords_data)
+    return parse_stop_words(stopwords_data.decode("utf-8"))
 
 
 def read_stop_words(filename):
-    with open(filename, "rb") as open_file:
+    with open(filename, encoding="utf-8") as open_file:
         return parse_stop_words(open_file.read())
 
 
 def parse_stop_words(data):
-    return frozenset(w.rstrip() for w in to_unicode(data).splitlines() if w)
+    return frozenset(w.rstrip() for w in data.splitlines() if w)
 
 
 class ItemsCount:
@@ -91,7 +87,7 @@ class ItemsCount:
         self._value = value
 
     def __call__(self, sequence):
-        if isinstance(self._value, string_types):
+        if isinstance(self._value, str):
             if self._value.endswith("%"):
                 total_count = len(sequence)
                 percentage = int(self._value[:-1])
@@ -106,4 +102,4 @@ class ItemsCount:
             raise TypeError(f"Unsuported value of items count '{self._value}'.")
 
     def __repr__(self):
-        return to_string(f"<ItemsCount: {self._value!r}>")
+        return f"<ItemsCount: {self._value!r}>"

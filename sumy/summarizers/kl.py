@@ -1,5 +1,3 @@
-
-
 try:
     import numpy
 except ImportError:

@@ -1,15 +1,14 @@
-
-
-from ..._compat import to_string, to_unicode, unicode_compatible
 from ...utils import cached_property
 
 
-@unicode_compatible
 class Sentence:
     __slots__ = ("_cached_property_words", "_is_heading", "_text", "_tokenizer")
 
     def __init__(self, text, tokenizer, is_heading=False):
-        self._text = to_unicode(text).strip()
+        if not isinstance(text, str):
+            raise TypeError(f"Sentence text has to be 'str', not '{type(text).__name__}'.")
+
+        self._text = text.strip()
         self._tokenizer = tokenizer
         self._is_heading = bool(is_heading)
 
@@ -31,11 +30,8 @@ class Sentence:
     def __hash__(self):
         return hash((self._is_heading, self._text))
 
-    def __unicode__(self):
+    def __str__(self):
         return self._text
 
     def __repr__(self):
-        return to_string("<%s: %s>") % (
-            "Heading" if self._is_heading else "Sentence",
-            self.__str__()
-        )
+        return f"<{'Heading' if self._is_heading else 'Sentence'}: {self._text}>"

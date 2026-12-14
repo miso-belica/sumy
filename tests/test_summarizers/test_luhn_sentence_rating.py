@@ -1,5 +1,3 @@
-
-
 import pytest
 
 from sumy.summarizers.luhn import LuhnSummarizer

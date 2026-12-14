@@ -1,8 +1,5 @@
-
-
 import pytest
 
-from sumy._compat import to_unicode
 from sumy.summarizers.edmundson import EdmundsonSummarizer
 
 from ..utils import build_document, build_document_from_string
@@ -65,7 +62,7 @@ def test_mixed_cue_key():
 
     sentences = summarizer(document, 2)
 
-    assert list(map(to_unicode, sentences)) == [
+    assert list(map(str, sentences)) == [
         "Because I am sentence I like words",
         "Here is the winner because contains words like cool and heading",
     ]
@@ -101,7 +98,7 @@ def test_cue_empty():
 
     sentences = summarizer.cue_method(build_document(), 10)
 
-    assert list(map(to_unicode, sentences)) == []
+    assert list(map(str, sentences)) == []
 
 
 def test_cue_letters_case():
@@ -116,7 +113,7 @@ def test_cue_letters_case():
 
     sentences = summarizer.cue_method(document, 2)
 
-    assert list(map(to_unicode, sentences)) == [
+    assert list(map(str, sentences)) == [
         "x x x x",
         "W W W W",
     ]
@@ -148,14 +145,14 @@ def test_cue_2():
 
     sentences = summarizer.cue_method(document, 10)
 
-    assert list(map(to_unicode, sentences)) == [
+    assert list(map(str, sentences)) == [
         "ba bb bc bb unknown ľščťžýáíé sb sc sb",
         "Pepek likes spinach",
     ]
 
     sentences = summarizer.cue_method(document, 1)
 
-    assert list(map(to_unicode, sentences)) == [
+    assert list(map(str, sentences)) == [
         "ba bb bc bb unknown ľščťžýáíé sb sc sb",
     ]
 
@@ -181,7 +178,7 @@ def test_cue_3():
 
     sentences = summarizer.cue_method(document, 5)
 
-    assert list(map(to_unicode, sentences)) == [
+    assert list(map(str, sentences)) == [
         ("ba "*10).strip(),
         ("bb "*10).strip(),
         "bb bc ba",
@@ -196,7 +193,7 @@ def test_key_empty():
 
     sentences = summarizer.key_method(build_document(), 10)
 
-    assert list(map(to_unicode, sentences)) == []
+    assert list(map(str, sentences)) == []
 
 
 def test_key_without_bonus_words():
@@ -216,7 +213,7 @@ def test_key_no_bonus_words_in_document():
 
     sentences = summarizer.key_method(document, 10)
 
-    assert list(map(to_unicode, sentences)) == [
+    assert list(map(str, sentences)) == [
         "wa wb wc wd",
         "I like music",
         "This is test sentence with some extra words",
@@ -233,7 +230,7 @@ def test_key_1():
 
     sentences = summarizer.key_method(document, 1)
 
-    assert list(map(to_unicode, sentences)) == [
+    assert list(map(str, sentences)) == [
         "This is test sentence with some extra words and bonus",
     ]
 
@@ -248,7 +245,7 @@ def test_key_2():
 
     sentences = summarizer.key_method(document, 2)
 
-    assert list(map(to_unicode, sentences)) == [
+    assert list(map(str, sentences)) == [
         "Om nom nom nom nom",
         "This is bonus test sentence with some extra words and bonus",
     ]
@@ -263,14 +260,14 @@ def test_key_3():
     summarizer.bonus_words = ("wa", "X",)
 
     sentences = summarizer.key_method(document, 3)
-    assert list(map(to_unicode, sentences)) == [
+    assert list(map(str, sentences)) == [
         "wa wa wa",
         "wa wa wa wa",
         "wa Wa Wa Wa wa",
     ]
 
     sentences = summarizer.key_method(document, 3, weight=0)
-    assert list(map(to_unicode, sentences)) == [
+    assert list(map(str, sentences)) == [
         "wa wa wa wa",
         "wa Wa Wa Wa wa",
         "x X x X",
@@ -282,7 +279,7 @@ def test_title_method_with_empty_document():
     summarizer.null_words = ("ba", "bb", "bc",)
 
     sentences = summarizer.title_method(build_document(), 10)
-    assert list(map(to_unicode, sentences)) == []
+    assert list(map(str, sentences)) == []
 
 
 def test_title_method_without_null_words():
@@ -302,7 +299,7 @@ def test_title_method_without_title():
     summarizer.null_words = ("this", "is", "some", "and",)
 
     sentences = summarizer.title_method(document, 10)
-    assert list(map(to_unicode, sentences)) == [
+    assert list(map(str, sentences)) == [
         "This is sentence",
         "This is another one",
         "And some next sentence but no heading",
@@ -325,7 +322,7 @@ def test_title_method_1():
 
     sentences = summarizer.title_method(document, 1)
 
-    assert list(map(to_unicode, sentences)) == [
+    assert list(map(str, sentences)) == [
         "Here is the winner because contains words like cool and heading",
     ]
 
@@ -346,7 +343,7 @@ def test_title_method_2():
 
     sentences = summarizer.title_method(document, 2)
 
-    assert list(map(to_unicode, sentences)) == [
+    assert list(map(str, sentences)) == [
         "This is next paragraph because of blank line above",
         "Here is the winner because contains words like cool and heading",
     ]
@@ -368,7 +365,7 @@ def test_title_method_3():
 
     sentences = summarizer.title_method(document, 3)
 
-    assert list(map(to_unicode, sentences)) == [
+    assert list(map(str, sentences)) == [
         "Because I am sentence I like words",
         "This is next paragraph because of blank line above",
         "Here is the winner because contains words like cool and heading",
@@ -381,7 +378,7 @@ def test_location_method_with_empty_document():
 
     sentences = summarizer.location_method(build_document(), 10)
 
-    assert list(map(to_unicode, sentences)) == []
+    assert list(map(str, sentences)) == []
 
 
 def test_location_method_without_null_words():
@@ -411,7 +408,7 @@ def test_location_method_1():
 
     sentences = summarizer.location_method(document, 4)
 
-    assert list(map(to_unicode, sentences)) == [
+    assert list(map(str, sentences)) == [
         "ha = 1 + 1 + 1 = 3",
         "ha hb = 2 + 1 + 1 = 4",
         "hb hc hd = 3 + 1 + 1 = 5",
@@ -440,7 +437,7 @@ def test_location_method_2():
 
     sentences = summarizer.location_method(document, 4, w_p1=0, w_p2=0)
 
-    assert list(map(to_unicode, sentences)) == [
+    assert list(map(str, sentences)) == [
         "ha hb = 2 + 1 + 0 = 3",
         "ha hb ha = 3",
         "hb hc hd = 3 + 1 + 0 = 4",

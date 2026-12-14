@@ -1,4 +1,4 @@
-
+import pytest
 
 from sumy.nlp.tokenizers import Tokenizer
 from sumy.parsers.plaintext import PlaintextParser
@@ -78,3 +78,8 @@ def test_parse_plaintext_long():
 
     assert len(document.paragraphs[4].headings) == 0
     assert len(document.paragraphs[4].sentences) == 1
+
+
+def test_bytes_raise_type_error():
+    with pytest.raises(TypeError):
+        PlaintextParser(b"I am a sentence.", Tokenizer("english"))

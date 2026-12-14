@@ -1,5 +1,3 @@
-
-
 import random
 
 from ._summarizer import AbstractSummarizer

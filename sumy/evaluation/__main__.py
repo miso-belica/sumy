@@ -1,4 +1,3 @@
-
 """
 Sumy - evaluation of automatic text summary.
 
@@ -29,7 +28,6 @@ from itertools import chain
 from docopt import docopt
 
 from .. import __version__
-from .._compat import to_string
 from ..models import TfDocumentModel
 from ..nlp.stemmers import Stemmer
 from ..nlp.tokenizers import Tokenizer
@@ -162,7 +160,7 @@ AVAILABLE_EVALUATIONS = (
 
 
 def main(args=None):
-    args = docopt(to_string(__doc__), args, version=__version__)
+    args = docopt(__doc__, args, version=__version__)
     summarizer, document, items_count, reference_summary = handle_arguments(args)
 
     evaluated_sentences = summarizer(document, items_count)

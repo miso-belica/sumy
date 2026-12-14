@@ -1,10 +1,6 @@
-
-
-
 from collections import namedtuple
 from operator import attrgetter
 
-from .._compat import to_unicode
 from ..nlp.stemmers import null_stemmer
 from ..utils import ItemsCount
 
@@ -26,7 +22,7 @@ class AbstractSummarizer:
 
     @staticmethod
     def normalize_word(word):
-        return to_unicode(word).lower()
+        return word.lower()
 
     @staticmethod
     def _get_best_sentences(sentences, count, rating, *args, **kwargs):
