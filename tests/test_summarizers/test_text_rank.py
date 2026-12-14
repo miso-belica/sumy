@@ -1,3 +1,8 @@
+import itertools
+import random
+import time
+import tracemalloc
+
 import pytest
 
 import sumy.summarizers.text_rank as text_rank_module
@@ -116,3 +121,72 @@ def test_rating_with_zero_or_single_words_in_sentences(sentences, expected_ratin
         document.sentences[0]: pytest.approx(expected_ratings[0]),
         document.sentences[1]: pytest.approx(expected_ratings[1]),
     }
+
+
+def test_repeated_word_counts_every_repeat():
+    document = build_document([
+        "a a b",
+        "a c",
+        "d",
+    ])
+    summarizer = TextRankSummarizer()
+
+    ratings = summarizer.rate_sentences(document)
+
+    assert ratings == {
+        document.sentences[0]: pytest.approx(0.3712343836743128),
+        document.sentences[1]: pytest.approx(0.2954321709180913),
+        document.sentences[2]: pytest.approx(0.3333332077719007),
+    }
+
+
+def test_common_words_count_every_repeat():
+    common_words = TextRankSummarizer._count_common_words([["a", "a", "b"], ["a", "c"], []])
+
+    assert common_words.tolist() == [
+        [5.0, 2.0, 0.0],
+        [2.0, 2.0, 0.0],
+        [0.0, 0.0, 0.0],
+    ]
+
+
+def _build_large_document(frequent_word=None):
+    rnd = random.Random(0)
+    # the tokenizer drops words with digits, so spell the 2 000 words in letters only
+    vocabulary = ["".join(letters) for letters in itertools.product("abcdefghij", repeat=4)][:2000]
+    sentences = [" ".join(rnd.choice(vocabulary) for _ in range(15)) + "." for _ in range(500)]
+    if frequent_word:
+        sentences = [frequent_word + " " + s for s in sentences]
+    document = build_document(sentences)
+    for sentence in document.sentences:
+        _ = sentence.words  # tokenize up front, so only TextRank is measured
+
+    return document
+
+
+def test_large_document_is_summarized_fast():
+    document = _build_large_document()
+
+    start = time.perf_counter()
+    summary = TextRankSummarizer()(document, 10)
+    elapsed = time.perf_counter() - start
+
+    assert len(summary) == 10
+    # the old Python loop over every pair of sentences took 2.5s
+    assert elapsed < 1.0
+
+
+@pytest.mark.parametrize("frequent_word", [None, "jjjj"])
+def test_large_document_is_summarized_in_little_memory(frequent_word):
+    document = _build_large_document(frequent_word)
+
+    tracemalloc.start()
+    try:
+        summary = TextRankSummarizer()(document, 10)
+        _, peak = tracemalloc.get_traced_memory()
+    finally:
+        tracemalloc.stop()
+
+    assert len(summary) == 10
+    # damping into new matrices peaked at 8 MiB
+    assert peak < 4 * 2**20
