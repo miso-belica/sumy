@@ -176,9 +176,24 @@ extend-select = [
     "B",  # bugbear: likely bugs and design problems
     "C4",  # comprehensions
     "SIM",  # simplify
+    # Clean already, enabled to stay that way
+    "PLE",  # pylint errors
+    "BLE",  # blind `except Exception`
+    "TRY",  # exception handling
+    "RSE",  # raise
+    "PIE",  # misc lints
+    "PGH",  # blanket `noqa` and `type: ignore`
+    "ISC",  # implicit string concatenation
+    "FLY",  # static `str.join` instead of f-string
+    "FURB",  # refurb: modern idioms
+    "YTT",  # misuses of `sys.version_info`
+    "T10",  # leftover debugger calls
+    "EXE",  # shebangs and executable bits
 ]
-# Never enforce `E501` (line length violations).
-ignore = ["E501"]
+ignore = [
+    "E501",  # line length is left to the author
+    "TRY003",  # long messages in `raise X(...)` are fine
+]
 
 # Ignore `F401` (unused imports) in all `__init__.py` files.
 [tool.ruff.lint.per-file-ignores]
