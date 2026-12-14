@@ -433,6 +433,15 @@ def test_location_method_rates_only_paragraph_as_the_last_one_too():
     assert list(ratings.values()) == [1, 1, 1]
 
 
+def test_location_method_rates_only_sentence_as_the_last_one_too():
+    document = build_document(("first",), ("middle",), ("last",))
+    method = EdmundsonLocationMethod(null_stemmer, frozenset())
+
+    ratings = method.rate_sentences(document, w_h=0, w_p1=0, w_p2=0, w_s1=0, w_s2=1)
+
+    assert list(ratings.values()) == [1, 1, 1]
+
+
 def test_location_method_1():
     document = build_document_from_string("""
         # na nb nc ha hb
