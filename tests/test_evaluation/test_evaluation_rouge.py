@@ -120,12 +120,6 @@ def test_rouge_n_scores_candidate_without_any_ngram_as_zero():
 def test_rouge_n_counts_repeated_ngrams():
     """
     ROUGE-N counts every n-gram of the reference, not each distinct one once.
-
-    `ROUGE-1.5.5.pl` counts the n-grams and clips the overlap to the number of
-    times the evaluated summary holds them, so a reference that repeats an
-    n-gram raises the denominator and a summary missing some of those repeats
-    scores below 1. Counting the n-grams as a set scored a summary of two
-    thirds of the reference as a perfect match.
     """
     tokenizer = Tokenizer("english")
     evaluated = [Sentence("the cat the cat.", tokenizer)]
