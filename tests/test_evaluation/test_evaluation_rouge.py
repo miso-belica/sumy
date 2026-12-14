@@ -1,7 +1,7 @@
 import pytest
 
 from sumy.evaluation import rouge_l_sentence_level, rouge_l_summary_level, rouge_n
-from sumy.evaluation.rouge import _get_ngrams, _get_word_ngrams, _len_lcs, _recon_lcs, _split_into_words, _union_lcs
+from sumy.evaluation.rouge import _get_ngrams, _get_word_ngrams, _len_lcs, _split_into_words, _union_lcs
 from sumy.models.dom import Sentence
 from sumy.nlp.tokenizers import Tokenizer
 from sumy.parsers.plaintext import PlaintextParser
@@ -45,11 +45,6 @@ def test_ngrams_for_more_sentences_should_not_return_words_at_boundaries():
 def test_len_lcs():
     assert _len_lcs("1234", "1224533324") == 4
     assert _len_lcs("thisisatest", "testing123testing") == 7
-
-
-def test_recon_lcs():
-    assert _recon_lcs("1234", "1224533324") == ("1", "2", "3", "4")
-    assert _recon_lcs("thisisatest", "testing123testing") == ("t", "s", "i", "t", "e", "s", "t")
 
 
 def test_rouge_n():

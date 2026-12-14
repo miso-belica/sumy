@@ -98,17 +98,6 @@ def _recon_lcs_with_positions(x, y):
     return tuple(_recon(len(x), len(y)))
 
 
-def _recon_lcs(x, y):
-    """
-    Returns the Longest Subsequence between x and y.
-
-    :param x: sequence of words
-    :param y: sequence of words
-    :returns sequence: LCS of x and y
-    """
-    return tuple(word for word, _position in _recon_lcs_with_positions(x, y))
-
-
 def rouge_n(evaluated_sentences, reference_sentences, n=2):
     """
     Computes ROUGE-N of two text collections of sentences.
