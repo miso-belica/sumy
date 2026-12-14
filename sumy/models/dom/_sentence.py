@@ -25,9 +25,6 @@ class Sentence:
             return NotImplemented
         return self._is_heading is sentence._is_heading and self._text == sentence._text
 
-    def __ne__(self, sentence):
-        return not self.__eq__(sentence)
-
     def __hash__(self):
         return hash((self._is_heading, self._text))
 

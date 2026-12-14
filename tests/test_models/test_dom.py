@@ -95,6 +95,12 @@ def test_sentence_is_not_equal_to_its_text():
     assert (sentence == "I am a sentence.") is False
 
 
+def test_sentence_is_different_from_its_text():
+    sentence = Sentence("I am a sentence.", Tokenizer("english"))
+
+    assert (sentence != "I am a sentence.") is True
+
+
 def test_sentence_from_bytes_raises_type_error():
     with pytest.raises(TypeError):
         Sentence(b"I am a sentence.", Tokenizer("english"))
