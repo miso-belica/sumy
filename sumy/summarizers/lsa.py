@@ -80,8 +80,9 @@ class LsaSummarizer(AbstractSummarizer):
 
         max_word_frequencies = numpy.max(matrix, axis=0)
         # sentences without any word stay all zeroes
-        cols = max_word_frequencies != 0
-        matrix[:, cols] = smooth + (1.0 - smooth)*(matrix[:, cols]/max_word_frequencies[cols])
+        has_words = max_word_frequencies != 0
+        frequencies = matrix[:, has_words]/max_word_frequencies[has_words]
+        matrix[:, has_words] = smooth + (1.0 - smooth)*frequencies
 
         return matrix
 
