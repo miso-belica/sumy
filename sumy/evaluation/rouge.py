@@ -34,11 +34,11 @@ def _get_word_ngrams(n, sentences):
     assert (len(sentences) > 0)
     assert (n > 0)
 
-    words = Counter()
+    ngrams = Counter()
     for sentence in sentences:
-        words.update(_get_ngrams(n, _split_into_words([sentence])))
+        ngrams.update(_get_ngrams(n, _split_into_words([sentence])))
 
-    return words
+    return ngrams
 
 
 def _len_lcs(x, y):
