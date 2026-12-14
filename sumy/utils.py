@@ -34,7 +34,10 @@ def normalize_language(language):
     return _LANGUAGE_ALIASES.get(language, language)
 
 
-def fetch_url(url, timeout=(3.05, 30)):
+_FETCH_TIMEOUT = (3, 60)
+
+
+def fetch_url(url, timeout=_FETCH_TIMEOUT):
     with closing(requests.get(url, headers=_HTTP_HEADERS, timeout=timeout)) as response:
         response.raise_for_status()
         return response.content
