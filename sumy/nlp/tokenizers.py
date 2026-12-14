@@ -158,7 +158,7 @@ class Tokenizer:
     }
 
     SPECIAL_SENTENCE_TOKENIZERS: ClassVar[dict] = {
-        'ukrainian': nltk.RegexpTokenizer(r'[.!?…»]', gaps=True),
+        'ukrainian': nltk.RegexpTokenizer(r'(?<=[.!?…»])\s+', gaps=True),
         'hebrew': nltk.RegexpTokenizer(r'\.\s+', gaps=True),
         # optional terminator: a required one backtracks quadratically on text without it
         'japanese': nltk.RegexpTokenizer('[^　！？。]+[！？。]?'),

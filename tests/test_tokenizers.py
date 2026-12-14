@@ -185,6 +185,14 @@ def test_tokenize_korean_paragraph():
     assert expected == tokenizer.to_sentences(paragraph)
 
 
+def test_tokenize_ukrainian_paragraph_keeps_numbers_and_punctuation():
+    tokenizer = Tokenizer("ukrainian")
+
+    sentences = tokenizer.to_sentences("Ціна 3.5 грн. Це дешево! Чи ні?")
+
+    assert sentences == ("Ціна 3.5 грн.", "Це дешево!", "Чи ні?")
+
+
 def test_tokenize_greek_paragraph():
     tokenizer = Tokenizer('greek')
     expected = (
