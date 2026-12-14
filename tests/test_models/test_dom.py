@@ -89,6 +89,12 @@ def test_sentences_with_same_words_in_different_order_are_different():
     assert sentence1 != sentence2
 
 
+def test_sentence_is_not_equal_to_its_text():
+    sentence = Sentence("I am a sentence.", Tokenizer("english"))
+
+    assert (sentence == "I am a sentence.") is False
+
+
 def test_sentence_from_bytes_raises_type_error():
     with pytest.raises(TypeError):
         Sentence(b"I am a sentence.", Tokenizer("english"))

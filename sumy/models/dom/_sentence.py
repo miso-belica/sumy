@@ -21,7 +21,8 @@ class Sentence:
         return self._is_heading
 
     def __eq__(self, sentence):
-        assert isinstance(sentence, Sentence)
+        if not isinstance(sentence, Sentence):
+            return NotImplemented
         return self._is_heading is sentence._is_heading and self._text == sentence._text
 
     def __ne__(self, sentence):
