@@ -185,28 +185,17 @@ def test_tokenize_korean_paragraph():
     assert expected == tokenizer.to_sentences(paragraph)
 
 
-def test_tokenize_ukrainian_paragraph_keeps_numbers_and_punctuation():
-    tokenizer = Tokenizer("ukrainian")
+@pytest.mark.parametrize(("language", "paragraph", "expected_sentences"), [
+    ("ukrainian", "Ціна 3.5 грн. Це дешево! Чи ні?", ("Ціна 3.5 грн.", "Це дешево!", "Чи ні?")),
+    ("ukrainian", "Вул. Шевченка, ім. Франка. Це центр.", ("Вул. Шевченка, ім. Франка.", "Це центр.")),
+    ("greek", "Καλέστε στο τηλ. 2101234567 τώρα.", ("Καλέστε στο τηλ. 2101234567 τώρα.",)),
+], ids=["ukrainian-numbers-and-punctuation", "ukrainian-abbreviations", "greek-extra-abbreviation"])
+def test_tokenize_sentences_keeps_numbers_and_abbreviations(language, paragraph, expected_sentences):
+    tokenizer = Tokenizer(language)
 
-    sentences = tokenizer.to_sentences("Ціна 3.5 грн. Це дешево! Чи ні?")
+    sentences = tokenizer.to_sentences(paragraph)
 
-    assert sentences == ("Ціна 3.5 грн.", "Це дешево!", "Чи ні?")
-
-
-def test_tokenize_ukrainian_sentences_with_abbreviations():
-    tokenizer = Tokenizer("ukrainian")
-
-    sentences = tokenizer.to_sentences("Вул. Шевченка, ім. Франка. Це центр.")
-
-    assert sentences == ("Вул. Шевченка, ім. Франка.", "Це центр.")
-
-
-def test_tokenize_greek_sentences_with_extra_abbreviation():
-    tokenizer = Tokenizer("greek")
-
-    sentences = tokenizer.to_sentences("Καλέστε στο τηλ. 2101234567 τώρα.")
-
-    assert sentences == ("Καλέστε στο τηλ. 2101234567 τώρα.",)
+    assert sentences == expected_sentences
 
 
 def test_tokenize_greek_paragraph():
