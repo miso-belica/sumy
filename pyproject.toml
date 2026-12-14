@@ -178,6 +178,7 @@ extend-select = [
     "SIM",  # simplify
     "RUF",  # ruff-specific rules
     "PT",  # pytest style
+    "S",  # bandit security checks
     # Clean already, enabled to stay that way
     "PLE",  # pylint errors
     "BLE",  # blind `except Exception`
@@ -195,9 +196,11 @@ extend-select = [
 ignore = [
     "E501",  # line length is left to the author
     "TRY003",  # long messages in `raise X(...)` are fine
+    "S101",  # asserts check internal invariants, and pytest needs them
     "RUF001", "RUF002", "RUF003",  # sumy handles Greek, Cyrillic, CJK, ... text, so the "ambiguous" letters are intended
 ]
 
 # Ignore `F401` (unused imports) in all `__init__.py` files.
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["F401"]
+"tests/**" = ["S311"]  # random test data, not cryptography
