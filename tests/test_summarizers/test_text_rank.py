@@ -1,6 +1,7 @@
 import itertools
 import random
 import time
+import tracemalloc
 
 import pytest
 
@@ -139,13 +140,19 @@ def test_repeated_words_count_once_per_occurrence():
     }
 
 
-def test_large_document_is_summarized_fast():
+def _build_large_document():
     rnd = random.Random(0)
     # the tokenizer drops words with digits, so spell the 2 000 words in letters only
     vocabulary = ["".join(letters) for letters in itertools.product("abcdefghij", repeat=4)][:2000]
     document = build_document([" ".join(rnd.choice(vocabulary) for _ in range(15)) + "." for _ in range(500)])
     for sentence in document.sentences:
         _ = sentence.words  # tokenize up front, so only TextRank is measured
+
+    return document
+
+
+def test_large_document_is_summarized_fast():
+    document = _build_large_document()
 
     start = time.perf_counter()
     summary = TextRankSummarizer()(document, 10)
@@ -154,3 +161,18 @@ def test_large_document_is_summarized_fast():
     assert len(summary) == 10
     # rating every pair of sentences in a Python loop takes 2.5s
     assert elapsed < 5.0
+
+
+def test_large_document_is_summarized_in_little_memory():
+    document = _build_large_document()
+
+    tracemalloc.start()
+    try:
+        summary = TextRankSummarizer()(document, 10)
+        _, peak = tracemalloc.get_traced_memory()
+    finally:
+        tracemalloc.stop()
+
+    assert len(summary) == 10
+    # damping into new matrices peaked at 8 MiB
+    assert peak < 4 * 2**20

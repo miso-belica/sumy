@@ -62,8 +62,10 @@ class TextRankSummarizer(AbstractSummarizer):
         # method works; without this division, the stationary probability blows up. This
         # should not affect the ranking of the vertices so we can use the resulting stationary
         # probability as is without any postprocessing.
-        return numpy.full((sentences_count, sentences_count), (1.-self.damping) / sentences_count) \
-            + self.damping * weights
+        # in place, so no other |sentences|×|sentences| matrix is allocated
+        weights *= self.damping
+        weights += (1.-self.damping) / sentences_count
+        return weights
 
     def _to_words_set(self, sentence):
         words = map(self.normalize_word, sentence.words)
