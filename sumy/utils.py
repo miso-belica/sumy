@@ -1,8 +1,6 @@
 import pkgutil
-import sys
 from contextlib import closing
 from functools import wraps
-from os.path import abspath, dirname, join
 
 import requests
 from pycountry import languages
@@ -59,12 +57,6 @@ def cached_property(getter):
         return getattr(self, key)
 
     return property(decorator)
-
-
-def expand_resource_path(path):
-    directory = dirname(sys.modules["sumy"].__file__)
-    directory = abspath(directory)
-    return join(directory, "data", path)
 
 
 def get_stop_words(language):
