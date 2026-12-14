@@ -43,7 +43,7 @@ class TextRankSummarizer(AbstractSummarizer):
     def rate_sentences(self, document):
         matrix = self._create_matrix(document)
         ranks = self.power_method(matrix, self.epsilon)
-        return {sent: rank for sent, rank in zip(document.sentences, ranks)}
+        return dict(zip(document.sentences, ranks))
 
     def _create_matrix(self, document):
         """Create a stochastic matrix for TextRank.
