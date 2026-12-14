@@ -79,8 +79,8 @@ class KoreanWordTokenizer:
         return Kkma().nouns(text)
 
 
-class GreekSentencesTokenizer:
-    """Calls sent_tokenize for greek text, which doesn't split sentences
+class GreekSentencesTokenizer(nltk.tokenize.PunktTokenizer):
+    """Punkt tokenizer for greek text, which doesn't split sentences
     on the english semicolon ';' (U+003B - https://unicode-table.com/en/003B/)
     or the greek question mark ';' (U+037E - https://unicode-table.com/en/037E/).
     The regex below splits on both characters while retaining them in the sentence.
@@ -91,9 +91,11 @@ class GreekSentencesTokenizer:
         ) end of look-behind
         {escape}s+ -> match and remove a single whitespace character one or more times.
     """
-    @classmethod
-    def tokenize(cls, text):
-        sentences = nltk.sent_tokenize(text, language='greek')
+    def __init__(self):
+        super().__init__("greek")
+
+    def tokenize(self, text):
+        sentences = super().tokenize(text)
         sentences = (filter(None, re.split(r'(?<=[;;])\s+', sentence)) for sentence in sentences)
         return [sentence.strip() for sent_gen in sentences for sentence in sent_gen]
 
@@ -169,7 +171,6 @@ class Tokenizer:
         'japanese': nltk.RegexpTokenizer('[^　！？。]+[！？。]?'),
         'chinese': nltk.RegexpTokenizer('[^　！？。]+[！？。]?'),
         'korean': KoreanSentencesTokenizer(),
-        'greek': GreekSentencesTokenizer(),
         'arabic': ArabicSentencesTokenizer(),
         'thai': ThaiSentencesTokenizer(),
     }
@@ -203,6 +204,8 @@ class Tokenizer:
         if language in self.SPECIAL_SENTENCE_TOKENIZERS:
             return self.SPECIAL_SENTENCE_TOKENIZERS[language]
         try:
+            if language == "greek":
+                return GreekSentencesTokenizer()
             return nltk.tokenize.PunktTokenizer(language)
         except (LookupError, zipfile.BadZipfile) as e:
             raise LookupError(

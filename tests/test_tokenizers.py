@@ -201,6 +201,14 @@ def test_tokenize_ukrainian_sentences_with_abbreviations():
     assert sentences == ("Вул. Шевченка, ім. Франка.", "Це центр.")
 
 
+def test_tokenize_greek_sentences_with_extra_abbreviation():
+    tokenizer = Tokenizer("greek")
+
+    sentences = tokenizer.to_sentences("Καλέστε στο τηλ. 2101234567 τώρα.")
+
+    assert sentences == ("Καλέστε στο τηλ. 2101234567 τώρα.",)
+
+
 def test_tokenize_greek_paragraph():
     tokenizer = Tokenizer('greek')
     expected = (
