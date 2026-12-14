@@ -80,6 +80,13 @@ def test_parse_plaintext_long():
     assert len(document.paragraphs[4].sentences) == 1
 
 
+def test_text_without_headings_has_no_cue_words():
+    parser = PlaintextParser("The cats sleep.\nThe dogs run.", Tokenizer("english"))
+
+    assert parser.significant_words == ()
+    assert parser.stigma_words == ()
+
+
 def test_utf8_bytes_are_decoded():
     parser = PlaintextParser("Čerešne sú zrelé. Jahody ešte nie.".encode(), Tokenizer("slovak"))
 

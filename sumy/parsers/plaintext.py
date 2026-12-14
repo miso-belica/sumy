@@ -45,14 +45,11 @@ class PlaintextParser(DocumentParser):
             for heading in paragraph.headings:
                 words.extend(heading.words)
 
-        if words:
-            return tuple(words)
-        else:
-            return self.SIGNIFICANT_WORDS
+        return tuple(words)
 
     @cached_property
     def stigma_words(self):
-        return self.STIGMA_WORDS
+        return ()
 
     @cached_property
     def document(self):
