@@ -13,6 +13,7 @@
 - **FIX:** Fixed `Stemmer("thai")` raising `LookupError`, so the CLI failed for Thai. Thai words are now kept as they are, like Chinese and Japanese ones.
 - **FIX:** Fixed `EdmundsonSummarizer` ignoring the values of its `cue_weight`, `key_weight`, `title_weight` and `location_weight`, which only turned the methods on or off.
 - **FIX:** Fixed `Tokenizer` splitting sentences after capitalized abbreviations like German `Inc.`
+- **FIX:** Fixed `SumBasicSummarizer` rating a repeated sentence by its last pick instead of its first.
 
 ## 0.14.0 (2026-11-22)
 - **SECURITY:** Fixed quadratic time of the Japanese and Chinese sentence tokenizer on text without `！？。`, where 80 000 characters took 95s. With NLTK 3.10.3+ it raised `TimeoutError` after 5s instead. See https://github.com/miso-belica/sumy/security/advisories/GHSA-3hvc-5j3w-jxvf
