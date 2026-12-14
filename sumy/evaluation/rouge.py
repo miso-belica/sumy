@@ -138,10 +138,7 @@ def rouge_n(evaluated_sentences, reference_sentences, n=2):
     if reference_count <= 0:
         raise (ValueError(f"Reference sentences must contain at least 1 n-gram of size {n}."))
 
-    # Gets the overlapping ngrams between evaluated and reference. An n-gram of
-    # the reference is covered only as often as the evaluated summary holds it,
-    # as ROUGE-1.5.5 does, otherwise a summary repeating an n-gram once would
-    # cover every repetition of it in the reference.
+    # clipped to the evaluated counts, as ROUGE-1.5.5 does
     overlapping_count = sum((evaluated_ngrams & reference_ngrams).values())
 
     return overlapping_count / reference_count
