@@ -232,14 +232,21 @@ def test_key_empty():
     assert list(map(str, sentences)) == []
 
 
-def test_key_without_bonus_words():
+def test_key_rates_frequent_words_that_are_not_cue_words():
+    document = build_document(
+        ("super super super the the the", "bad bad bad bad", "cats dogs cats"),
+    )
     summarizer = EdmundsonSummarizer()
+    summarizer.bonus_words = ("super",)
+    summarizer.stigma_words = ("bad",)
+    summarizer.null_words = ("the",)
 
-    with pytest.raises(ValueError, match="bonus words is empty"):
-        summarizer.key_method(build_document(), 10)
+    sentences = summarizer.key_method(document, 1)
+
+    assert list(map(str, sentences)) == ["cats dogs cats"]
 
 
-def test_key_no_bonus_words_in_document():
+def test_key_without_cue_words_in_document():
     document = build_document(
         ("wa wb wc wd", "I like music",),
         ("This is test sentence with some extra words",)
@@ -271,29 +278,12 @@ def test_key_1():
     ]
 
 
-def test_key_2():
-    document = build_document(
-        ("Om nom nom nom nom", "Sure I summarize it, with bonus",),
-        ("This is bonus test sentence with some extra words and bonus",)
-    )
-    summarizer = EdmundsonSummarizer()
-    summarizer.bonus_words = ("nom", "bonus",)
-
-    sentences = summarizer.key_method(document, 2)
-
-    assert list(map(str, sentences)) == [
-        "Om nom nom nom nom",
-        "This is bonus test sentence with some extra words and bonus",
-    ]
-
-
 def test_key_3():
     document = build_document(
         ("wa", "wa wa", "wa wa wa", "wa wa wa wa", "wa Wa Wa Wa wa",),
         ("x X x X",)
     )
     summarizer = EdmundsonSummarizer()
-    summarizer.bonus_words = ("wa", "X",)
 
     sentences = summarizer.key_method(document, 3)
     assert list(map(str, sentences)) == [
