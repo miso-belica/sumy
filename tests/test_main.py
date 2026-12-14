@@ -43,6 +43,12 @@ def test_args_just_command():
     assert args == DEFAULT_ARGS
 
 
+def test_args_long_option_prefix():
+    args = docopt(main_doc, ['lsa', '--stop=FILE'], version=__version__)
+
+    assert args['--stopwords'] == 'FILE'
+
+
 def test_args_two_commands():
     with pytest.raises(DocoptExit):
         docopt(main_doc, ['lsa', 'luhn'], version=__version__)
