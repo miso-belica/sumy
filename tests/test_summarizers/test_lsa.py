@@ -1,3 +1,4 @@
+import numpy
 import pytest
 
 import sumy.summarizers.lsa as lsa_module
@@ -64,6 +65,23 @@ def test_fewer_words_than_sentences_warns_at_the_caller():
         summarizer(document, 1)
 
     assert warnings[0].filename == __file__
+
+
+def test_term_frequency_is_smoothed_by_the_max_frequency_of_each_sentence():
+    # rows are words, columns are sentences; the last sentence has no word
+    matrix = numpy.array([
+        [2.0, 0.0, 0.0],
+        [1.0, 4.0, 0.0],
+        [0.0, 1.0, 0.0],
+    ])
+
+    frequencies = LsaSummarizer()._compute_term_frequency(matrix, smooth=0.5)
+
+    assert frequencies.tolist() == [
+        [1.0, 0.5, 0.0],
+        [0.75, 1.0, 0.0],
+        [0.5, 0.625, 0.0],
+    ]
 
 
 def test_document():
