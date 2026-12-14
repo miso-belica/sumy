@@ -20,6 +20,7 @@
 - **FEATURE:** Made `TextRankSummarizer` about 75x faster (2 000 sentences in 0.36s instead of 27s) by NumPy, using 3x less memory.
 - **FIX:** Fixed `sumy_eval` refusing `--format` with `--url` and always parsing the page as HTML.
 - **FEATURE:** Added the input options of `sumy` to `sumy_eval`: `--text`, `--stopwords`, and `--file` without `--format`.
+- **CHORE:** Dropped the direct `lxml-html-clean` dependency, which `breadability>=0.1.21` already requires.
 
 ## 0.14.0 (2026-11-22)
 - **SECURITY:** Fixed quadratic time of the Japanese and Chinese sentence tokenizer on text without `！？。`, where 80 000 characters took 95s. With NLTK 3.10.3+ it raised `TimeoutError` after 5s instead. See https://github.com/miso-belica/sumy/security/advisories/GHSA-3hvc-5j3w-jxvf

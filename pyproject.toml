@@ -69,7 +69,6 @@ classifiers = [
 dependencies = [
     "docopt-ng>=0.6.3",  # 0.6.1 was docopt's first release, docopt-ng's is 0.6.3
     "breadability>=0.1.21",  # 0.1.20 imports pkg_resources, which setuptools v82 deleted
-    "lxml-html-clean>=0.1.0",  # Required by breadability (lxml.html.clean was moved to separate package)
     # 2.32.4 is the release that fixes GHSA-9hjg-9r4m-mvj7, where a malicious redirect leaks
     # .netrc credentials. It is also the newest requests that still supports Python 3.8, as
     # 2.33.0 requires 3.10.

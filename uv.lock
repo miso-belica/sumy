@@ -1818,7 +1818,6 @@ source = { editable = "." }
 dependencies = [
     { name = "breadability" },
     { name = "docopt-ng" },
-    { name = "lxml-html-clean" },
     { name = "nltk" },
     { name = "pycountry" },
     { name = "requests" },
@@ -1881,7 +1880,6 @@ requires-dist = [
     { name = "hebrew-tokenizer", marker = "extra == 'hebrew'", specifier = ">=2.3.0" },
     { name = "jieba", marker = "extra == 'chinese'", specifier = ">=0.39" },
     { name = "konlpy", marker = "extra == 'korean'", specifier = ">=0.6.0" },
-    { name = "lxml-html-clean", specifier = ">=0.1.0" },
     { name = "nltk", specifier = ">=3.9.1,!=3.10.1" },
     { name = "numpy", marker = "extra == 'kl'", specifier = ">=1.17.3" },
     { name = "numpy", marker = "extra == 'lexrank'", specifier = ">=1.17.3" },
