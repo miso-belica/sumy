@@ -140,6 +140,16 @@ def test_repeated_word_counts_every_repeat():
     }
 
 
+def test_common_words_count_every_repeat():
+    common_words = TextRankSummarizer._count_common_words([["a", "a", "b"], ["a", "c"], []])
+
+    assert common_words.tolist() == [
+        [5.0, 2.0, 0.0],
+        [2.0, 2.0, 0.0],
+        [0.0, 0.0, 0.0],
+    ]
+
+
 def _build_large_document(frequent_word=None):
     rnd = random.Random(0)
     # the tokenizer drops words with digits, so spell the 2 000 words in letters only
