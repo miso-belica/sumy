@@ -13,6 +13,7 @@ DEFAULT_ARGS = {
     '--language': 'english',
     '--length': '20%',
     '--stopwords': None,
+    '--bonus-words': None,
     '--url': None,
     '--text': None,
     '--version': False,
@@ -79,6 +80,16 @@ def test_handle_plaintext_url_in_utf8(monkeypatch):
     _, parser, _ = handle_arguments(args)
 
     assert tuple(map(str, parser.document.sentences)) == ("Čerešne sú zrelé.", "Jahody ešte nie.")
+
+
+def test_edmundson_reads_bonus_words_from_file(tmp_path):
+    path = tmp_path / "bonus.txt"
+    path.write_text("cat\ndog\n", encoding="utf-8")
+    args = docopt(main_doc, ['edmundson', f'--bonus-words={path}', '--text=Cats sleep.'], version=__version__)
+
+    summarizer, _, _ = handle_arguments(args)
+
+    assert summarizer.bonus_words == frozenset(("cat", "dog"))
 
 
 def test_handle_wrong_format():

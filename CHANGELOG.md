@@ -26,6 +26,7 @@
 - **FIX:** Fixed `EdmundsonSummarizer` raising `ValueError` when only bonus or only stigma words are set.
 - **FIX:** Fixed `PlaintextParser` and `HtmlParser` giving Czech bonus and stigma words to `EdmundsonSummarizer` for a text in any language.
 - **INCOMPATIBILITY:** Removed the Czech `DocumentParser.SIGNIFICANT_WORDS` and `DocumentParser.STIGMA_WORDS`.
+- **FEATURE:** Added `--bonus-words` to `sumy` and `sumy_eval` to give the cue method of Edmundson its bonus words.
 - **FIX:** Fixed `rouge_n` counting a repeated n-gram only once. See https://github.com/miso-belica/sumy/issues/278
 
 ## 0.14.0 (2026-11-22)
