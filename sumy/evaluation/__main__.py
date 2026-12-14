@@ -3,7 +3,7 @@ Sumy - evaluation of automatic text summary.
 
 Usage:
     sumy_eval (random | luhn | edmundson | lsa | text-rank | lex-rank | sum-basic | kl) <reference_summary> [--length=<length>] [--language=<lang>]
-    sumy_eval (random | luhn | edmundson | lsa | text-rank | lex-rank | sum-basic | kl) <reference_summary> [--length=<length>] [--language=<lang>] --url=<url>
+    sumy_eval (random | luhn | edmundson | lsa | text-rank | lex-rank | sum-basic | kl) <reference_summary> [--length=<length>] [--language=<lang>] [--format=<format>] --url=<url>
     sumy_eval (random | luhn | edmundson | lsa | text-rank | lex-rank | sum-basic | kl) <reference_summary> [--length=<length>] [--language=<lang>] --file=<file_path> --format=<file_format>
     sumy_eval --version
     sumy_eval --help
@@ -12,7 +12,7 @@ Options:
     <reference_summary>  Path to the file with reference summary.
     --url=<url>          URL address of summarized message.
     --file=<file>        Path to file with summarized text.
-    --format=<format>    Format of input file. [default: plaintext]
+    --format=<format>    Format of input document. Possible values: html, plaintext
     --length=<length>    Length of summarized text. It may be count of sentences
                          or percentage of input text. [default: 20%]
     --language=<lang>    Natural language of summarized text. [default: english]
@@ -187,7 +187,7 @@ def handle_arguments(args):
         ))
 
     if args["--url"] is not None:
-        parser = PARSERS["html"]
+        parser = PARSERS[document_format or "html"]
         document_content = fetch_url(args["--url"])
     elif args["--file"] is not None:
         parser = PARSERS.get(document_format, PlaintextParser)
