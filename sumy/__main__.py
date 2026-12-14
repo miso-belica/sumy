@@ -39,6 +39,7 @@ from .summarizers.kl import KLSummarizer
 from .summarizers.lex_rank import LexRankSummarizer
 from .summarizers.lsa import LsaSummarizer
 from .summarizers.luhn import LuhnSummarizer
+from .summarizers.random import RandomSummarizer
 from .summarizers.sum_basic import SumBasicSummarizer
 from .summarizers.text_rank import TextRankSummarizer
 from .utils import ItemsCount, fetch_url, get_stop_words, read_stop_words
@@ -94,13 +95,18 @@ def handle_arguments(args, default_input_stream=sys.stdin, available_methods=AVA
     items_count = ItemsCount(args["--length"])
 
     language = args["--language"]
-    stop_words = read_stop_words(args["--stopwords"]) if args["--stopwords"] else get_stop_words(language)
+    summarizer_class = next(cls for name, cls in available_methods.items() if args[name])
+    if args["--stopwords"]:
+        stop_words = read_stop_words(args["--stopwords"])
+    elif summarizer_class is RandomSummarizer:
+        stop_words = ()  # it ignores them, so it works for languages without a stop-word list
+    else:
+        stop_words = get_stop_words(language)
 
     parser = parser(document_content, Tokenizer(language))
     stemmer = Stemmer(language)
 
-    summarizer_class = next(cls for name, cls in available_methods.items() if args[name])
-    summarizer = build_summarizer(summarizer_class, stop_words, stemmer, parser)
+    summarizer =build_summarizer(summarizer_class, stop_words, stemmer, parser)
 
     return summarizer, parser, items_count
 
