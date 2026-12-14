@@ -66,7 +66,7 @@ class TextRankSummarizer(AbstractSummarizer):
                 block = slice(start, start + block_size)
                 weights[numpy.ix_(rows[block], rows)] += numpy.outer(counts[block], counts)
 
-        # math.log keeps the ratings of the old pairwise loop bit for bit
+        # Python's math.log, so the ratings stay bit for bit those of earlier sumy versions
         log_lengths = numpy.array([math.log(len(words)) if words else 0.0 for words in sentences_as_words])
         # row by row, so the norms never take a second |sentences|×|sentences| matrix
         for row, log_length in zip(weights, log_lengths):

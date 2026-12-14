@@ -123,7 +123,7 @@ def test_rating_with_zero_or_single_words_in_sentences(sentences, expected_ratin
     }
 
 
-def test_repeated_words_count_once_per_occurrence():
+def test_repeated_word_counts_every_repeat():
     document = build_document([
         "a a b",
         "a c",
