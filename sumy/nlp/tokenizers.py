@@ -138,6 +138,10 @@ class ThaiSentencesTokenizer:
         return sent_tokenize(text)
 
 
+class UkrainianLanguageVars(nltk.tokenize.punkt.PunktLanguageVars):
+    sent_end_chars = (".", "?", "!", "…")
+
+
 class Tokenizer:
     """Language dependent tokenizer of text document."""
 
@@ -152,13 +156,14 @@ class Tokenizer:
     LANGUAGE_EXTRA_ABREVS: ClassVar[dict] = {
         "english": ["e.g", "al", "i.e"],
         "german": ["al", "z.B", "Inc", "engl", "z. B", "vgl", "lat", "bzw", "S"],
-        "ukrainian": ["ім.", "о.", "вул.", "просп.", "бул.", "пров.", "пл.", "г.", "р.", "див.", "п.", "с.", "м."],
+        "ukrainian": ["ім", "о", "вул", "просп", "бул", "пров", "пл", "г", "р", "див", "п", "с", "м"],
         "greek": ["π.χ", "κ.α", "Α.Ε", "Ο.Ε", "κ.λπ", "κ.τ.λ", "λ.χ", "χμ", "χλμ", "Υ.Γ", "τηλ", "π.Χ",
                   "μ.Χ", "π.μ", "μ.μ", "δηλ", "βλ", "κ.ο.κ", "σελ", "κεφ", "χιλ", "αρ"],
     }
 
     SPECIAL_SENTENCE_TOKENIZERS: ClassVar[dict] = {
-        'ukrainian': nltk.RegexpTokenizer(r'(?<=[.!?…»])\s+', gaps=True),
+        # untrained Punkt, so LANGUAGE_EXTRA_ABREVS apply to it
+        'ukrainian': nltk.tokenize.punkt.PunktSentenceTokenizer(lang_vars=UkrainianLanguageVars()),
         'hebrew': nltk.RegexpTokenizer(r'\.\s+', gaps=True),
         # optional terminator: a required one backtracks quadratically on text without it
         'japanese': nltk.RegexpTokenizer('[^　！？。]+[！？。]?'),

@@ -193,6 +193,14 @@ def test_tokenize_ukrainian_paragraph_keeps_numbers_and_punctuation():
     assert sentences == ("Ціна 3.5 грн.", "Це дешево!", "Чи ні?")
 
 
+def test_tokenize_ukrainian_sentences_with_abbreviations():
+    tokenizer = Tokenizer("ukrainian")
+
+    sentences = tokenizer.to_sentences("Вул. Шевченка, ім. Франка. Це центр.")
+
+    assert sentences == ("Вул. Шевченка, ім. Франка.", "Це центр.")
+
+
 def test_tokenize_greek_paragraph():
     tokenizer = Tokenizer('greek')
     expected = (

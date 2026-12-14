@@ -13,7 +13,7 @@
 - **FIX:** Fixed `Stemmer("thai")` raising `LookupError`, so the CLI failed for Thai. Thai words are now kept as they are, like Chinese and Japanese ones.
 - **FIX:** Fixed `EdmundsonSummarizer` ignoring the values of its `cue_weight`, `key_weight`, `title_weight` and `location_weight`, which only turned the methods on or off.
 - **FIX:** Fixed `Tokenizer` splitting sentences after capitalized abbreviations like German `Inc.`
-- **FIX:** Fixed the Ukrainian `Tokenizer` splitting sentences inside numbers and dropping their punctuation.
+- **FIX:** Fixed the Ukrainian `Tokenizer` splitting sentences inside numbers and after abbreviations like `вул.`, and dropping their punctuation.
 - **FIX:** Fixed `KLSummarizer` and `SumBasicSummarizer` rating a repeated sentence by its last pick instead of its first.
 
 ## 0.14.0 (2026-11-22)
