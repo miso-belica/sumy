@@ -22,6 +22,7 @@ class Stemmer:
         'chinese': null_stemmer,
         'japanese': null_stemmer,
         'korean': null_stemmer,
+        'thai': null_stemmer,
         'ukrainian': ukrainian_stemmer,
         'greek': greek_stemmer,
         'polish': polish_stemmer,

@@ -19,6 +19,11 @@ def test_null_stemmer():
     assert null_stemmer("ľŠčŤžÝáÍé") == "ľščťžýáíé"
 
 
+def test_thai_stemmer_keeps_the_word():
+    thai_stemmer = Stemmer('thai')
+    assert thai_stemmer("ภาษาไทย") == "ภาษาไทย"
+
+
 def test_english_stemmer():
     english_stemmer = Stemmer('english')
     assert english_stemmer("beautiful") == "beauti"
