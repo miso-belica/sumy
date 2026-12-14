@@ -116,3 +116,20 @@ def test_rating_with_zero_or_single_words_in_sentences(sentences, expected_ratin
         document.sentences[0]: pytest.approx(expected_ratings[0]),
         document.sentences[1]: pytest.approx(expected_ratings[1]),
     }
+
+
+def test_repeated_words_count_once_per_occurrence():
+    document = build_document([
+        "a a b",
+        "a c",
+        "d",
+    ])
+    summarizer = TextRankSummarizer()
+
+    ratings = summarizer.rate_sentences(document)
+
+    assert ratings == {
+        document.sentences[0]: pytest.approx(0.3712343836743128),
+        document.sentences[1]: pytest.approx(0.2954321709180913),
+        document.sentences[2]: pytest.approx(0.3333332077719007),
+    }
