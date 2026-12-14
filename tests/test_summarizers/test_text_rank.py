@@ -1,3 +1,7 @@
+import itertools
+import random
+import time
+
 import pytest
 
 import sumy.summarizers.text_rank as text_rank_module
@@ -133,3 +137,20 @@ def test_repeated_words_count_once_per_occurrence():
         document.sentences[1]: pytest.approx(0.2954321709180913),
         document.sentences[2]: pytest.approx(0.3333332077719007),
     }
+
+
+def test_large_document_is_summarized_fast():
+    rnd = random.Random(0)
+    # the tokenizer drops words with digits, so spell the 2 000 words in letters only
+    vocabulary = ["".join(letters) for letters in itertools.product("abcdefghij", repeat=4)][:2000]
+    document = build_document([" ".join(rnd.choice(vocabulary) for _ in range(15)) + "." for _ in range(500)])
+    for sentence in document.sentences:
+        _ = sentence.words  # tokenize up front, so only TextRank is measured
+
+    start = time.perf_counter()
+    summary = TextRankSummarizer()(document, 10)
+    elapsed = time.perf_counter() - start
+
+    assert len(summary) == 10
+    # rating every pair of sentences in a Python loop takes 2.5s
+    assert elapsed < 5.0
