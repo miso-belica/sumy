@@ -14,6 +14,7 @@ DEFAULT_ARGS = {
     '--length': '20%',
     '--stopwords': None,
     '--bonus-words': None,
+    '--stigma-words': None,
     '--url': None,
     '--text': None,
     '--version': False,
@@ -92,9 +93,27 @@ def test_edmundson_reads_bonus_words_from_file(tmp_path):
     assert summarizer.bonus_words == frozenset(("cat", "dog"))
 
 
+def test_edmundson_reads_stigma_words_from_file(tmp_path):
+    path = tmp_path / "stigma.txt"
+    path.write_text("bad\nworst\n", encoding="utf-8")
+    args = docopt(main_doc, ['edmundson', f'--stigma-words={path}', '--text=Cats sleep.'], version=__version__)
+
+    summarizer, _, _ = handle_arguments(args)
+
+    assert summarizer.stigma_words == frozenset(("bad", "worst"))
+
+
 def test_handle_wrong_format():
     wrong_args = DEFAULT_ARGS.copy()
     wrong_args.update({'--url': 'URL', '--format': 'text'})
 
     with pytest.raises(ValueError, match="Unsupported format of input document"):
         handle_arguments(wrong_args, default_input_stream=StringIO("Whatever."))
+
+
+@pytest.mark.parametrize("option", ["--bonus-words", "--stigma-words"])
+def test_cue_word_options_are_refused_for_other_methods(option):
+    args = docopt(main_doc, ['luhn', f'{option}=words.txt', '--text=Cats sleep.'], version=__version__)
+
+    with pytest.raises(ValueError, match="only for edmundson"):
+        handle_arguments(args)

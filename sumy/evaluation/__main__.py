@@ -2,10 +2,10 @@
 Sumy - evaluation of automatic text summary.
 
 Usage:
-    sumy_eval (random | luhn | edmundson | lsa | text-rank | lex-rank | sum-basic | kl) <reference_summary> [--length=<length>] [--language=<lang>] [--stopwords=<file_path>] [--bonus-words=<file_path>] [--format=<format>]
-    sumy_eval (random | luhn | edmundson | lsa | text-rank | lex-rank | sum-basic | kl) <reference_summary> [--length=<length>] [--language=<lang>] [--stopwords=<file_path>] [--bonus-words=<file_path>] [--format=<format>] --url=<url>
-    sumy_eval (random | luhn | edmundson | lsa | text-rank | lex-rank | sum-basic | kl) <reference_summary> [--length=<length>] [--language=<lang>] [--stopwords=<file_path>] [--bonus-words=<file_path>] [--format=<format>] --file=<file_path>
-    sumy_eval (random | luhn | edmundson | lsa | text-rank | lex-rank | sum-basic | kl) <reference_summary> [--length=<length>] [--language=<lang>] [--stopwords=<file_path>] [--bonus-words=<file_path>] [--format=<format>] --text=<text>
+    sumy_eval (random | luhn | edmundson | lsa | text-rank | lex-rank | sum-basic | kl) <reference_summary> [--length=<length>] [--language=<lang>] [--stopwords=<file_path>] [--bonus-words=<file_path>] [--stigma-words=<file_path>] [--format=<format>]
+    sumy_eval (random | luhn | edmundson | lsa | text-rank | lex-rank | sum-basic | kl) <reference_summary> [--length=<length>] [--language=<lang>] [--stopwords=<file_path>] [--bonus-words=<file_path>] [--stigma-words=<file_path>] [--format=<format>] --url=<url>
+    sumy_eval (random | luhn | edmundson | lsa | text-rank | lex-rank | sum-basic | kl) <reference_summary> [--length=<length>] [--language=<lang>] [--stopwords=<file_path>] [--bonus-words=<file_path>] [--stigma-words=<file_path>] [--format=<format>] --file=<file_path>
+    sumy_eval (random | luhn | edmundson | lsa | text-rank | lex-rank | sum-basic | kl) <reference_summary> [--length=<length>] [--language=<lang>] [--stopwords=<file_path>] [--bonus-words=<file_path>] [--stigma-words=<file_path>] [--format=<format>] --text=<text>
     sumy_eval --version
     sumy_eval --help
 
@@ -18,6 +18,8 @@ Options:
                              If it's not provided default list of stop-words is used according to chosen language.
     --bonus-words=<file_path>  Path to a file with bonus words for the cue method of Edmundson, in the format of
                              --stopwords. If it's not provided the words are taken from headings or emphasis.
+    --stigma-words=<file_path>  Path to a file with stigma words for the cue method of Edmundson, in the format of
+                             --stopwords. If it's not provided the words are taken from links or struck text.
     --format=<format>        Format of input document. Possible values: html, plaintext
     --url=<url>              URL address of the web page to summarize.
     --file=<file_path>       Path to the text file to summarize.
