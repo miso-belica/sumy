@@ -2,10 +2,10 @@
 Sumy - automatic text summarizer.
 
 Usage:
-    sumy (luhn | edmundson | lsa | text-rank | lex-rank | sum-basic | kl) [--length=<length>] [--language=<lang>] [--stopwords=<file_path>] [--bonus-words=<file_path>] [--format=<format>]
-    sumy (luhn | edmundson | lsa | text-rank | lex-rank | sum-basic | kl) [--length=<length>] [--language=<lang>] [--stopwords=<file_path>] [--bonus-words=<file_path>] [--format=<format>] --url=<url>
-    sumy (luhn | edmundson | lsa | text-rank | lex-rank | sum-basic | kl) [--length=<length>] [--language=<lang>] [--stopwords=<file_path>] [--bonus-words=<file_path>] [--format=<format>] --file=<file_path>
-    sumy (luhn | edmundson | lsa | text-rank | lex-rank | sum-basic | kl) [--length=<length>] [--language=<lang>] [--stopwords=<file_path>] [--bonus-words=<file_path>] [--format=<format>] --text=<text>
+    sumy (luhn | edmundson | lsa | text-rank | lex-rank | sum-basic | kl) [--length=<length>] [--language=<lang>] [--stopwords=<file_path>] [--bonus-words=<file_path>] [--stigma-words=<file_path>] [--format=<format>]
+    sumy (luhn | edmundson | lsa | text-rank | lex-rank | sum-basic | kl) [--length=<length>] [--language=<lang>] [--stopwords=<file_path>] [--bonus-words=<file_path>] [--stigma-words=<file_path>] [--format=<format>] --url=<url>
+    sumy (luhn | edmundson | lsa | text-rank | lex-rank | sum-basic | kl) [--length=<length>] [--language=<lang>] [--stopwords=<file_path>] [--bonus-words=<file_path>] [--stigma-words=<file_path>] [--format=<format>] --file=<file_path>
+    sumy (luhn | edmundson | lsa | text-rank | lex-rank | sum-basic | kl) [--length=<length>] [--language=<lang>] [--stopwords=<file_path>] [--bonus-words=<file_path>] [--stigma-words=<file_path>] [--format=<format>] --text=<text>
     sumy --version
     sumy --help
 
@@ -17,6 +17,8 @@ Options:
                              If it's not provided default list of stop-words is used according to chosen language.
     --bonus-words=<file_path>  Path to a file with bonus words for the cue method of Edmundson, in the format of
                              --stopwords. If it's not provided the words are taken from headings or emphasis.
+    --stigma-words=<file_path>  Path to a file with stigma words for the cue method of Edmundson, in the format of
+                             --stopwords. If it's not provided the words are taken from links or struck text.
     --format=<format>        Format of input document. Possible values: html, plaintext
     --url=<url>              URL address of the web page to summarize.
     --file=<file_path>       Path to the text file to summarize.
@@ -98,6 +100,8 @@ def handle_arguments(args, default_input_stream=sys.stdin, available_methods=AVA
 
     language = args["--language"]
     summarizer_class = next(cls for name, cls in available_methods.items() if args[name])
+    if summarizer_class is not EdmundsonSummarizer and (args["--bonus-words"] or args["--stigma-words"]):
+        raise ValueError("--bonus-words and --stigma-words are only for edmundson.")
     if args["--stopwords"]:
         stop_words = read_stop_words(args["--stopwords"])
     elif summarizer_class is RandomSummarizer:
@@ -111,6 +115,8 @@ def handle_arguments(args, default_input_stream=sys.stdin, available_methods=AVA
     summarizer =build_summarizer(summarizer_class, stop_words, stemmer, parser)
     if summarizer_class is EdmundsonSummarizer and args["--bonus-words"]:
         summarizer.bonus_words = read_stop_words(args["--bonus-words"])
+    if summarizer_class is EdmundsonSummarizer and args["--stigma-words"]:
+        summarizer.stigma_words = read_stop_words(args["--stigma-words"])
 
     return summarizer, parser, items_count
 
