@@ -26,6 +26,14 @@ def test_annotated_text():
     assert str(document.paragraphs[1].sentences[1]) == "Aj súbory majú predsa city."
 
 
+def test_page_without_emphasis_or_links_has_no_cue_words():
+    html = "<html><body><p>The cats sleep here. The dogs run there.</p></body></html>"
+    parser = HtmlParser.from_string(html, None, Tokenizer("english"))
+
+    assert parser.significant_words == ()
+    assert parser.stigma_words == ()
+
+
 def test_no_whitespace_before_punctuation_characters():
     text = """
     <p>In <a href="/wiki/Informatica" title="Informatica">informatica</a>, il <b>parsing</b>,
