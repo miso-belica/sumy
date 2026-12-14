@@ -212,7 +212,7 @@ class Tokenizer:
     def to_sentences(self, paragraph):
         if hasattr(self._sentence_tokenizer, '_params'):
             extra_abbreviations = self.LANGUAGE_EXTRA_ABREVS.get(self._language, [])
-            self._sentence_tokenizer._params.abbrev_types.update(extra_abbreviations)
+            self._sentence_tokenizer._params.abbrev_types.update(a.lower() for a in extra_abbreviations)
         sentences = self._sentence_tokenizer.tokenize(paragraph)
         return tuple(map(str.strip, sentences))
 
