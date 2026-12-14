@@ -164,6 +164,8 @@ class Tokenizer:
                   "μ.Χ", "π.μ", "μ.μ", "δηλ", "βλ", "κ.ο.κ", "σελ", "κεφ", "χιλ", "αρ"],
     }
 
+    _DEFAULT_TOKENIZER = nltk.tokenize.PunktTokenizer
+
     # factories, so NLTK data is loaded only for the language in use
     SPECIAL_SENTENCE_TOKENIZERS: ClassVar[dict] = {
         # untrained Punkt, so LANGUAGE_EXTRA_ABREVS apply to it
@@ -204,7 +206,7 @@ class Tokenizer:
         return self._language
 
     def _get_sentence_tokenizer(self, language):
-        factory = self.SPECIAL_SENTENCE_TOKENIZERS.get(language, partial(nltk.tokenize.PunktTokenizer, language))
+        factory = self.SPECIAL_SENTENCE_TOKENIZERS.get(language, partial(self._DEFAULT_TOKENIZER, language))
         try:
             return factory()
         except (LookupError, zipfile.BadZipfile) as e:
