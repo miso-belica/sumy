@@ -40,7 +40,7 @@ class EdmundsonLocationMethod(AbstractSummarizer):
 
                 if paragraph_order == 0:
                     rating += w_p1
-                elif paragraph_order == len(paragraphs) - 1:
+                if paragraph_order == len(paragraphs) - 1:
                     rating += w_p2
 
                 if sentence_order == 0:
