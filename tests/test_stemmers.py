@@ -9,8 +9,10 @@ from sumy.nlp.stemmers import Stemmer, null_stemmer
 
 
 def test_missing_stemmer_language():
-    with pytest.raises(LookupError):
+    with pytest.raises(LookupError) as e:
         Stemmer("klingon")
+
+    assert isinstance(e.value.__cause__, AttributeError)
 
 
 def test_null_stemmer():

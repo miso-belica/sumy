@@ -11,8 +11,10 @@ def test_ok_stop_words_language():
 
 
 def test_missing_stop_words_language():
-    with pytest.raises(LookupError):
+    with pytest.raises(LookupError) as e:
         get_stop_words("klingon")
+
+    assert isinstance(e.value.__cause__, OSError)
 
 
 def test_ok_custom_stopwords_file():

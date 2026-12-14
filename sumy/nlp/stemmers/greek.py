@@ -20,8 +20,8 @@ def stem_word(word):
     """
     try:
         from greek_stemmer import stemmer as gr_stemmer
-    except ImportError:
-        raise ValueError("Greek stemmer requires greek_stemmer. Please, install it by command 'pip install greek-stemmer-pos'.")
+    except ImportError as e:
+        raise ValueError("Greek stemmer requires greek_stemmer. Please, install it by command 'pip install greek-stemmer-pos'.") from e
 
     stem_candidates = set()
 

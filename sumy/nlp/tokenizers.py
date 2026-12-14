@@ -24,11 +24,11 @@ class HebrewWordTokenizer:
         try:
             from hebrew_tokenizer import tokenize
             from hebrew_tokenizer.groups import Groups
-        except ImportError:
+        except ImportError as e:
             raise ValueError(
                 "Hebrew tokenizer requires hebrew_tokenizer. "
                 "Please, install it by command 'pip install hebrew_tokenizer'."
-            )
+            ) from e
 
         text = text.translate(cls._TRANSLATOR)
         return [
@@ -42,10 +42,10 @@ class JapaneseWordTokenizer:
     def tokenize(text):
         try:
             import tinysegmenter
-        except ImportError:
+        except ImportError as e:
             raise ValueError(
                 "Japanese tokenizer requires tinysegmenter. Please, install it by command 'pip install tinysegmenter'."
-            )
+            ) from e
         return tinysegmenter.TinySegmenter().tokenize(text)
 
 
@@ -54,8 +54,8 @@ class ChineseWordTokenizer:
     def tokenize(text):
         try:
             import jieba
-        except ImportError:
-            raise ValueError("Chinese tokenizer requires jieba. Please, install it by command 'pip install jieba'.")
+        except ImportError as e:
+            raise ValueError("Chinese tokenizer requires jieba. Please, install it by command 'pip install jieba'.") from e
         return jieba.cut(text)
 
 
@@ -64,8 +64,8 @@ class KoreanSentencesTokenizer:
     def tokenize(text):
         try:
             from konlpy.tag import Kkma
-        except ImportError:
-            raise ValueError("Korean tokenizer requires konlpy. Please, install it by command 'pip install konlpy'.")
+        except ImportError as e:
+            raise ValueError("Korean tokenizer requires konlpy. Please, install it by command 'pip install konlpy'.") from e
         return Kkma().sentences(text)
 
 
@@ -74,8 +74,8 @@ class KoreanWordTokenizer:
     def tokenize(text):
         try:
             from konlpy.tag import Kkma
-        except ImportError:
-            raise ValueError("Korean tokenizer requires konlpy. Please, install it by command 'pip install konlpy'.")
+        except ImportError as e:
+            raise ValueError("Korean tokenizer requires konlpy. Please, install it by command 'pip install konlpy'.") from e
         return Kkma().nouns(text)
 
 
@@ -103,8 +103,8 @@ class ArabicWordTokenizer:
     def tokenize(text):
         try:
             from pyarabic.araby import tokenize
-        except ImportError:
-            raise ValueError("Arabic tokenizer requires pyarabic. Please, install it with 'pip install pyarabic'.")
+        except ImportError as e:
+            raise ValueError("Arabic tokenizer requires pyarabic. Please, install it with 'pip install pyarabic'.") from e
         return tokenize(text)
 
 
@@ -113,8 +113,8 @@ class ArabicSentencesTokenizer:
     def tokenize(text):
         try:
             from pyarabic.araby import sentence_tokenize
-        except ImportError:
-            raise ValueError("Arabic tokenizer requires pyarabic. Please, install it with 'pip install pyarabic'.")
+        except ImportError as e:
+            raise ValueError("Arabic tokenizer requires pyarabic. Please, install it with 'pip install pyarabic'.") from e
         return sentence_tokenize(text)
 
 
@@ -123,8 +123,8 @@ class ThaiWordTokenizer:
     def tokenize(text):
         try:
             from pythainlp.tokenize import word_tokenize
-        except ImportError:
-            raise ValueError("Thai tokenizer requires pythainlp. Please, install it with 'pip install pythainlp'.")
+        except ImportError as e:
+            raise ValueError("Thai tokenizer requires pythainlp. Please, install it with 'pip install pythainlp'.") from e
         return word_tokenize(text)
 
 
@@ -133,8 +133,8 @@ class ThaiSentencesTokenizer:
     def tokenize(text):
         try:
             from pythainlp.tokenize import sent_tokenize
-        except ImportError:
-            raise ValueError("Thai tokenizer requires pythainlp. Please, install it with 'pip install pythainlp'.")
+        except ImportError as e:
+            raise ValueError("Thai tokenizer requires pythainlp. Please, install it with 'pip install pythainlp'.") from e
         return sent_tokenize(text)
 
 
@@ -201,7 +201,7 @@ class Tokenizer:
                 "NLTK tokenizers are missing or the language is not supported.\n"
                 """Download them by following command: python -c "import nltk; nltk.download('punkt_tab')"\n"""
                 "Original error was:\n" + str(e)
-            )
+            ) from e
 
     def _get_word_tokenizer(self, language):
         if language in self.SPECIAL_WORD_TOKENIZERS:
