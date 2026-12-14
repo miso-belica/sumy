@@ -94,7 +94,7 @@ def test_sentences_rating():
     assert pytest.approx(sum(ratings.values())) == 1
 
 
-@pytest.mark.parametrize("sentences, expected_ratings", [
+@pytest.mark.parametrize(("sentences", "expected_ratings"), [
     (["", ""], [5.6953125e-06, 5.6953125e-06]),
     (["a", ""], [0.0013040590093013854, 0.00011418189740613421]),
     (["", "a"], [0.00011418189740613433, 0.0013040590093013854]),

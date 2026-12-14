@@ -27,7 +27,7 @@ def test_custom_stop_words_file_not_found():
         read_stop_words(expand_resource_path("stopwords/klingon.txt"))
 
 
-@pytest.mark.parametrize("amount, expected_result", [
+@pytest.mark.parametrize(("amount", "expected_result"), [
     ("0%", [0]),
     ("20%", [0, 1]),
     ("30%", [0, 1, 2]),
@@ -61,7 +61,7 @@ def test_items_count_with_unsupported_init_type():
         count([])
 
 
-@pytest.mark.parametrize("language, expected", [
+@pytest.mark.parametrize(("language", "expected"), [
     # ISO 639-1 codes
     ("fr", "french"),
     ("zh", "chinese"),

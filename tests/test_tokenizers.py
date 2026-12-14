@@ -43,7 +43,7 @@ def test_language_getter():
     assert tokenizer.language == "english"
 
 
-@pytest.mark.parametrize("language, sentence, expected_words", [
+@pytest.mark.parametrize(("language", "sentence", "expected_words"), [
     (
         "english",
         "I am a very nice sentence with comma, but..",

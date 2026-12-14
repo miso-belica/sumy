@@ -43,7 +43,7 @@ def test_stemmer_does_not_cause_crash():
     assert len(returned) == 1
 
 
-@pytest.mark.parametrize("stop_word, sentence_with_colliding_word", [
+@pytest.mark.parametrize(("stop_word", "sentence_with_colliding_word"), [
     ("own", "He is owning a car."),
     ("look", "She looked at the map."),
 ])

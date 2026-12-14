@@ -1,5 +1,4 @@
 import pytest
-from pytest import approx
 
 from sumy.evaluation import cosine_similarity, unit_overlap
 from sumy.models import TfDocumentModel
@@ -35,7 +34,7 @@ def test_cosine_exact_match():
     text = "Toto je moja veta, to sa nedá poprieť."
     model = TfDocumentModel(text, Tokenizer("czech"))
 
-    assert cosine_similarity(model, model) == approx(1.0)
+    assert cosine_similarity(model, model) == pytest.approx(1.0)
 
 
 def test_cosine_no_match():
@@ -43,7 +42,7 @@ def test_cosine_no_match():
     model1 = TfDocumentModel("Toto je moja veta. To sa nedá poprieť!", tokenizer)
     model2 = TfDocumentModel("Hento bolo jeho slovo, ale možno klame.", tokenizer)
 
-    assert cosine_similarity(model1, model2) == approx(0.0)
+    assert cosine_similarity(model1, model2) == pytest.approx(0.0)
 
 
 def test_cosine_half_match():
@@ -51,7 +50,7 @@ def test_cosine_half_match():
     model1 = TfDocumentModel("Veta aká sa tu len veľmi ťažko hľadá", tokenizer)
     model2 = TfDocumentModel("Teta ktorá sa tu iba veľmi zle hľadá", tokenizer)
 
-    assert cosine_similarity(model1, model2) == approx(0.5)
+    assert cosine_similarity(model1, model2) == pytest.approx(0.5)
 
 
 def test_unit_overlap_empty():
@@ -78,7 +77,7 @@ def test_unit_overlap_exact_match():
     tokenizer = Tokenizer("czech")
     model = TfDocumentModel("Veta aká sa len veľmi ťažko hľadá.", tokenizer)
 
-    assert unit_overlap(model, model) == approx(1.0)
+    assert unit_overlap(model, model) == pytest.approx(1.0)
 
 
 def test_unit_overlap_no_match():
@@ -86,7 +85,7 @@ def test_unit_overlap_no_match():
     model1 = TfDocumentModel("Toto je moja veta. To sa nedá poprieť!", tokenizer)
     model2 = TfDocumentModel("Hento bolo jeho slovo, ale možno klame.", tokenizer)
 
-    assert unit_overlap(model1, model2) == approx(0.0)
+    assert unit_overlap(model1, model2) == pytest.approx(0.0)
 
 
 def test_unit_overlap_half_match():
@@ -94,4 +93,4 @@ def test_unit_overlap_half_match():
     model1 = TfDocumentModel("Veta aká sa tu len veľmi ťažko hľadá", tokenizer)
     model2 = TfDocumentModel("Teta ktorá sa tu iba veľmi zle hľadá", tokenizer)
 
-    assert unit_overlap(model1, model2) == approx(1/3)
+    assert unit_overlap(model1, model2) == pytest.approx(1/3)

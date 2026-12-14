@@ -85,7 +85,8 @@ class TextRankSummarizer(AbstractSummarizer):
         if rank == 0:
             return 0.0
 
-        assert len(words1) > 0 and len(words2) > 0
+        assert len(words1) > 0
+        assert len(words2) > 0
         norm = math.log(len(words1)) + math.log(len(words2))
         if numpy.isclose(norm, 0.):
             # This should only happen when words1 and words2 only have a single word.

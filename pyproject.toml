@@ -177,6 +177,7 @@ extend-select = [
     "C4",  # comprehensions
     "SIM",  # simplify
     "RUF",  # ruff-specific rules
+    "PT",  # pytest style
     # Clean already, enabled to stay that way
     "PLE",  # pylint errors
     "BLE",  # blind `except Exception`

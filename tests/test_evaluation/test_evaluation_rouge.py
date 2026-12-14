@@ -1,5 +1,4 @@
 import pytest
-from pytest import approx
 
 from sumy.evaluation import rouge_l_sentence_level, rouge_l_summary_level, rouge_n
 from sumy.evaluation.rouge import _get_ngrams, _get_word_ngrams, _len_lcs, _recon_lcs, _split_into_words, _union_lcs
@@ -64,23 +63,23 @@ def test_rouge_n():
 
     reference2 = PlaintextParser.from_string(reference2_text, Tokenizer("english")).document.sentences
 
-    assert rouge_n(candidate, reference1, 1) == approx(4/10)
-    assert rouge_n(candidate, reference2, 1) == approx(1/10)
+    assert rouge_n(candidate, reference1, 1) == pytest.approx(4/10)
+    assert rouge_n(candidate, reference2, 1) == pytest.approx(1/10)
 
-    assert rouge_n(candidate, reference1, 2) == approx(3/9)
-    assert rouge_n(candidate, reference2, 2) == approx(0/9)
+    assert rouge_n(candidate, reference1, 2) == pytest.approx(3/9)
+    assert rouge_n(candidate, reference2, 2) == pytest.approx(0/9)
 
-    assert rouge_n(candidate, reference1, 3) == approx(2/8)
-    assert rouge_n(candidate, reference2, 3) == approx(0/8)
+    assert rouge_n(candidate, reference1, 3) == pytest.approx(2/8)
+    assert rouge_n(candidate, reference2, 3) == pytest.approx(0/8)
 
-    assert rouge_n(candidate, reference1, 4) == approx(1/7)
-    assert rouge_n(candidate, reference2, 4) == approx(0/7)
+    assert rouge_n(candidate, reference1, 4) == pytest.approx(1/7)
+    assert rouge_n(candidate, reference2, 4) == pytest.approx(0/7)
 
     # These tests will apply when multiple reference summaries can be input
-    # assert rouge_n(candidate, [reference1, reference2], 1) == approx(5/20)
-    # assert rouge_n(candidate, [reference1, reference2], 2) == approx(3/18)
-    # assert rouge_n(candidate, [reference1, reference2], 3) == approx(2/16)
-    # assert rouge_n(candidate, [reference1, reference2], 4) == approx(1/14)
+    # assert rouge_n(candidate, [reference1, reference2], 1) == pytest.approx(5/20)
+    # assert rouge_n(candidate, [reference1, reference2], 2) == pytest.approx(3/18)
+    # assert rouge_n(candidate, [reference1, reference2], 3) == pytest.approx(2/16)
+    # assert rouge_n(candidate, [reference1, reference2], 4) == pytest.approx(1/14)
 
 
 def test_rouge_n_rejects_reference_too_short_for_the_ngram_size():
@@ -96,7 +95,7 @@ def test_rouge_n_rejects_reference_too_short_for_the_ngram_size():
     reference = PlaintextParser("hello", Tokenizer("english")).document.sentences
     candidate = PlaintextParser("hello there", Tokenizer("english")).document.sentences
 
-    assert rouge_n(candidate, reference, 1) == approx(1)
+    assert rouge_n(candidate, reference, 1) == pytest.approx(1)
     with pytest.raises(ValueError, match="at least 1 n-gram"):
         rouge_n(candidate, reference, 2)
 
@@ -111,7 +110,7 @@ def test_rouge_n_scores_candidate_without_any_ngram_as_zero():
     reference = PlaintextParser("police killed the gunman", Tokenizer("english")).document.sentences
     candidate = [Sentence("", Tokenizer("english"))]
 
-    assert rouge_n(candidate, reference, 1) == approx(0)
+    assert rouge_n(candidate, reference, 1) == pytest.approx(0)
 
 
 def test_rouge_l_sentence_level():
@@ -127,9 +126,9 @@ def test_rouge_l_sentence_level():
     candidate3_text = "the gunman police killed"
     candidate3 = PlaintextParser(candidate3_text, Tokenizer("english")).document.sentences
 
-    assert rouge_l_sentence_level(candidate1, reference) == approx(3/4)
-    assert rouge_l_sentence_level(candidate2, reference) == approx(2/4)
-    assert rouge_l_sentence_level(candidate3, reference) == approx(2/4)
+    assert rouge_l_sentence_level(candidate1, reference) == pytest.approx(3/4)
+    assert rouge_l_sentence_level(candidate2, reference) == pytest.approx(2/4)
+    assert rouge_l_sentence_level(candidate3, reference) == pytest.approx(2/4)
 
 
 def test_rouge_l_sentence_level_without_any_common_word():
@@ -149,7 +148,7 @@ def test_rouge_l_sentence_level_without_any_common_word():
     reference = PlaintextParser("the museum opened last spring", Tokenizer("english")).document.sentences
     candidate = PlaintextParser("penguins waddle across frozen beaches", Tokenizer("english")).document.sentences
 
-    assert rouge_l_sentence_level(candidate, reference) == approx(0)
+    assert rouge_l_sentence_level(candidate, reference) == pytest.approx(0)
 
 
 def test_union_lcs():
@@ -213,7 +212,7 @@ def test_rouge_l_summary_level_scores_identical_summary_as_one():
     reference = PlaintextParser(text, Tokenizer("english")).document.sentences
     candidates = PlaintextParser(text, Tokenizer("english")).document.sentences
 
-    assert rouge_l_summary_level(candidates, reference) == approx(1)
+    assert rouge_l_summary_level(candidates, reference) == pytest.approx(1)
 
 
 def test_rouge_l_summary_level_does_not_count_a_candidate_word_more_than_once():
@@ -239,7 +238,7 @@ def test_rouge_l_summary_level_does_not_count_a_candidate_word_more_than_once():
     score = rouge_l_summary_level(candidates, reference)
 
     assert score <= 1
-    assert score == approx(5/9)
+    assert score == pytest.approx(5/9)
 
 
 def test_rouge_l_summary_level_for_reference_sentence_without_any_common_word():
@@ -258,11 +257,11 @@ def test_rouge_l_summary_level_for_reference_sentence_without_any_common_word():
     reference = PlaintextParser("one two three four five.", Tokenizer("english")).document.sentences
     candidates = PlaintextParser("alpha beta gamma delta.", Tokenizer("english")).document.sentences
 
-    assert rouge_l_summary_level(candidates, reference) == approx(0)
+    assert rouge_l_summary_level(candidates, reference) == pytest.approx(0)
 
 
 @pytest.mark.parametrize("rouge_l", [rouge_l_sentence_level, rouge_l_summary_level])
-@pytest.mark.parametrize("candidate_text, reference_text", [
+@pytest.mark.parametrize(("candidate_text", "reference_text"), [
     ("", ""),
     ("", "police killed the gunman"),
     ("police killed the gunman", ""),
@@ -300,7 +299,8 @@ def test_rouge_l_rejects_word_less_sentences_from_the_parser(rouge_l):
     """
     reference = PlaintextParser("... !!! ???", Tokenizer("english")).document.sentences
     candidate = PlaintextParser("--- ;;; ...", Tokenizer("english")).document.sentences
-    assert len(reference) > 0 and len(candidate) > 0, "the parser should return sentences"
+    assert len(reference) > 0, "the parser should return sentences"
+    assert len(candidate) > 0, "the parser should return sentences"
 
     with pytest.raises(ValueError, match="at least 1 word"):
         rouge_l(candidate, reference)

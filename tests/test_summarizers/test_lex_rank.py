@@ -161,7 +161,7 @@ def test_article_example():
     assert len(sentences) == 20
 
 
-@pytest.mark.parametrize("sentences_count, expected_indexes", [
+@pytest.mark.parametrize(("sentences_count", "expected_indexes"), [
     (5, [2, 7, 17, 32, 43]),
     # the 16th best sentence ties with 14 others, so stop before it
     (15, [0, 2, 7, 17, 19, 22, 23, 26, 28, 29, 32, 34, 36, 40, 43]),
