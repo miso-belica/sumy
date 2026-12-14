@@ -92,6 +92,13 @@ def test_tokenize_sentences_with_abbreviations():
     assert expected == sentences
 
 
+def test_tokenize_sentences_with_capitalized_extra_abbreviation():
+    tokenizer = Tokenizer("german")
+    sentences = tokenizer.to_sentences("Die Firma Apple Inc. hat viel Geld.")
+
+    assert sentences == ("Die Firma Apple Inc. hat viel Geld.",)
+
+
 def test_tokenize_paragraph():
     tokenizer = Tokenizer("english")
     sentences = tokenizer.to_sentences("""
