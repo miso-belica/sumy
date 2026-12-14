@@ -172,6 +172,9 @@ multi_line_output = 5
 line-length = 120
 
 [tool.ruff.lint]
+extend-select = [
+    "UP",  # pyupgrade: syntax of the oldest supported Python, which ruff reads from requires-python
+]
 # Never enforce `E501` (line length violations).
 ignore = ["E501"]
 
