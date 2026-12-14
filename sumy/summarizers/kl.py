@@ -163,6 +163,7 @@ class KLSummarizer(AbstractSummarizer):
 
             # value is the iteration in which it was removed multiplied by -1 so that
             # the first sentences removed (the most important) have highest values
-            ratings[best_sentence] = -1 * len(ratings)
+            # a repeated sentence keeps the rating of its first pick
+            ratings.setdefault(best_sentence, -len(ratings))
 
         return ratings
