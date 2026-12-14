@@ -99,9 +99,8 @@ class EdmundsonSummarizer(AbstractSummarizer):
         return summarization_method(document, sentences_count, weight)
 
     def _build_key_method_instance(self):
-        self.__check_bonus_words()
-
-        return  EdmundsonKeyMethod(self._stemmer, self._bonus_words)
+        cue_words = self._bonus_words | self._stigma_words | self._null_words
+        return EdmundsonKeyMethod(self._stemmer, cue_words)
 
     def title_method(self, document, sentences_count):
         summarization_method = self._build_title_method_instance()
@@ -120,10 +119,6 @@ class EdmundsonSummarizer(AbstractSummarizer):
         self.__check_null_words()
 
         return EdmundsonLocationMethod(self._stemmer, self._null_words)
-
-    def __check_bonus_words(self):
-        if not self._bonus_words:
-            raise ValueError("Set of bonus words is empty. Please set attribute 'bonus_words' with collection of words.")
 
     def __check_null_words(self):
         if not self._null_words:

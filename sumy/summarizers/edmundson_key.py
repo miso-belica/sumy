@@ -1,12 +1,13 @@
 from collections import Counter
+from itertools import filterfalse
 
 from ._summarizer import AbstractSummarizer
 
 
 class EdmundsonKeyMethod(AbstractSummarizer):
-    def __init__(self, stemmer, bonus_words):
+    def __init__(self, stemmer, cue_words):
         super().__init__(stemmer)
-        self._bonus_words = bonus_words
+        self._cue_words = cue_words
 
     def __call__(self, document, sentences_count, weight):
         significant_words = self._compute_significant_words(document, weight)
@@ -15,11 +16,11 @@ class EdmundsonKeyMethod(AbstractSummarizer):
             sentences_count, self._rate_sentence, significant_words)
 
     def _compute_significant_words(self, document, weight):
-        # keep only stems contained in bonus words
+        # keep only stems that are not cue words, as the Key glossary of Edmundson's paper
         words = map(self.stem_word, document.words)
-        words = filter(self._is_bonus_word, words)
+        words = filterfalse(self._is_cue_word, words)
 
-        # compute frequencies of bonus words in document
+        # compute frequencies of the remaining words in document
         word_counts = Counter(words)
         word_frequencies = word_counts.values()
 
@@ -32,8 +33,8 @@ class EdmundsonKeyMethod(AbstractSummarizer):
         return tuple(word for word, frequency in word_counts.items()
             if frequency/max_word_frequency > weight)
 
-    def _is_bonus_word(self, word):
-        return word in self._bonus_words
+    def _is_cue_word(self, word):
+        return word in self._cue_words
 
     def _rate_sentence(self, sentence, significant_words):
         words = map(self.stem_word, sentence.words)
