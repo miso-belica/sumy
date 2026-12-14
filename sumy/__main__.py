@@ -15,10 +15,10 @@ Options:
     --language=<lang>        Natural language of summarized text. [default: english]
     --stopwords=<file_path>  Path to a file containing a list of stopwords. One word per line in UTF-8 encoding.
                              If it's not provided default list of stop-words is used according to chosen language.
-    --bonus-words=<file_path>  Path to a file with bonus words for the cue method of Edmundson, in the format of
-                             --stopwords. If it's not provided the words are taken from headings or emphasis.
-    --stigma-words=<file_path>  Path to a file with stigma words for the cue method of Edmundson, in the format of
-                             --stopwords. If it's not provided the words are taken from links or struck text.
+    --bonus-words=<file_path>  Path to a file with bonus words for the cue method of Edmundson. Same format as
+                             stop-words. If it's not provided the words are taken from headings, and from emphasis in HTML.
+    --stigma-words=<file_path>  Path to a file with stigma words for the cue method of Edmundson. Same format as
+                             stop-words. If it's not provided the words are taken from links or struck text in HTML.
     --format=<format>        Format of input document. Possible values: html, plaintext
     --url=<url>              URL address of the web page to summarize.
     --file=<file_path>       Path to the text file to summarize.
