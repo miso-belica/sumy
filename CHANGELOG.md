@@ -8,6 +8,7 @@
 - **FIX:** Fixed errors for a missing optional dependency, an unknown language or missing NLTK data showing the original error as raised during their handling instead of as their `__cause__`.
 - **FIX:** Fixed `TextRankSummarizer` naming `LexRankSummarizer` in its error about missing NumPy.
 - **FIX:** Fixed `Sentence` raising `AssertionError` when compared with an object that is not a `Sentence`, so `x in sentences` works for any `x`.
+- **FIX:** Fixed `HtmlParser.from_url` waiting forever. It now waits 3s to connect and 1 min to read.
 - **FIX:** Fixed `KLSummarizer` not lowercasing its `stop_words`, so a capitalized stop word was counted as a content word, unlike in the other summarizers.
 
 ## 0.14.0 (2026-11-22)
