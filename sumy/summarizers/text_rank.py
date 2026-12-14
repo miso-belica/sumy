@@ -1,4 +1,5 @@
 import math
+from collections import Counter, defaultdict
 
 try:
     import numpy
@@ -47,13 +48,26 @@ class TextRankSummarizer(AbstractSummarizer):
         """
         sentences_as_words = [self._to_words_set(sent) for sent in document.sentences]
         sentences_count = len(sentences_as_words)
-        weights = numpy.zeros((sentences_count, sentences_count))
 
-        for i, words_i in enumerate(sentences_as_words):
-            for j in range(i, sentences_count):
-                rating = self._rate_sentences_edge(words_i, sentences_as_words[j])
-                weights[i, j] = rating
-                weights[j, i] = rating
+        # the common words of two sentences, counting every repeat, are the dot product of their
+        # word counts, so every word adds to the pairs of its own sentences only
+        sentences_of_word = defaultdict(Counter)
+        for row, words in enumerate(sentences_as_words):
+            for word in words:
+                sentences_of_word[word][row] += 1
+
+        weights = numpy.zeros((sentences_count, sentences_count))
+        for counts in sentences_of_word.values():
+            rows, counts = numpy.array(list(counts.keys())), numpy.array(list(counts.values()), dtype=float)
+            weights[numpy.ix_(rows, rows)] += numpy.outer(counts, counts)
+
+        # math.log keeps the ratings of the old pairwise loop bit for bit
+        log_lengths = numpy.array([math.log(len(words)) if words else 0.0 for words in sentences_as_words])
+        # row by row, so the norms never take a second |sentences|×|sentences| matrix
+        for row, log_length in zip(weights, log_lengths):
+            norms = log_length + log_lengths
+            # two one-word sentences have norm 0 and keep their 1 common word as the rating
+            numpy.divide(row, norms, out=row, where=norms != 0)
 
         weights /= (weights.sum(axis=1)[:, numpy.newaxis] + self._ZERO_DIVISION_PREVENTION)
 
@@ -70,23 +84,6 @@ class TextRankSummarizer(AbstractSummarizer):
     def _to_words_set(self, sentence):
         words = map(self.normalize_word, sentence.words)
         return [self.stem_word(w) for w in words if w not in self._stop_words]
-
-    @staticmethod
-    def _rate_sentences_edge(words1, words2):
-        rank = sum(words2.count(w) for w in words1)
-        if rank == 0:
-            return 0.0
-
-        assert len(words1) > 0
-        assert len(words2) > 0
-        norm = math.log(len(words1)) + math.log(len(words2))
-        if numpy.isclose(norm, 0.):
-            # This should only happen when words1 and words2 only have a single word.
-            # Thus, rank can only be 0 or 1.
-            assert rank in (0, 1)
-            return float(rank)
-        else:
-            return rank / norm
 
     @staticmethod
     def power_method(matrix, epsilon):

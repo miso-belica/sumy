@@ -159,8 +159,8 @@ def test_large_document_is_summarized_fast():
     elapsed = time.perf_counter() - start
 
     assert len(summary) == 10
-    # rating every pair of sentences in a Python loop takes 2.5s
-    assert elapsed < 5.0
+    # the old Python loop over every pair of sentences took 2.5s
+    assert elapsed < 0.2
 
 
 def test_large_document_is_summarized_in_little_memory():
