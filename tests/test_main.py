@@ -60,6 +60,27 @@ def test_handle_default_arguments():
     handle_arguments(DEFAULT_ARGS, default_input_stream=StringIO("Whatever."))
 
 
+def test_handle_plaintext_file_in_utf8(tmp_path):
+    path = tmp_path / "document.txt"
+    path.write_bytes("Čerešne sú zrelé. Jahody ešte nie.".encode())
+    args = DEFAULT_ARGS.copy()
+    args.update({'--file': str(path)})
+
+    _, parser, _ = handle_arguments(args)
+
+    assert tuple(map(str, parser.document.sentences)) == ("Čerešne sú zrelé.", "Jahody ešte nie.")
+
+
+def test_handle_plaintext_url_in_utf8(monkeypatch):
+    monkeypatch.setattr("sumy.__main__.fetch_url", lambda url: "Čerešne sú zrelé. Jahody ešte nie.".encode())
+    args = DEFAULT_ARGS.copy()
+    args.update({'--url': 'https://example.com/document.txt', '--format': 'plaintext'})
+
+    _, parser, _ = handle_arguments(args)
+
+    assert tuple(map(str, parser.document.sentences)) == ("Čerešne sú zrelé.", "Jahody ešte nie.")
+
+
 def test_handle_wrong_format():
     wrong_args = DEFAULT_ARGS.copy()
     wrong_args.update({'--url': 'URL', '--format': 'text'})
