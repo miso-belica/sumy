@@ -97,7 +97,7 @@ def test_rouge_n_rejects_reference_too_short_for_the_ngram_size():
     candidate = PlaintextParser("hello there", Tokenizer("english")).document.sentences
 
     assert rouge_n(candidate, reference, 1) == approx(1)
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="at least 1 n-gram"):
         rouge_n(candidate, reference, 2)
 
 
@@ -285,7 +285,7 @@ def test_rouge_l_rejects_sentences_without_any_word(rouge_l, candidate_text, ref
     reference = [Sentence(reference_text, Tokenizer("english"))]
     candidate = [Sentence(candidate_text, Tokenizer("english"))]
 
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="at least 1 word"):
         rouge_l(candidate, reference)
 
 
@@ -302,5 +302,5 @@ def test_rouge_l_rejects_word_less_sentences_from_the_parser(rouge_l):
     candidate = PlaintextParser("--- ;;; ...", Tokenizer("english")).document.sentences
     assert len(reference) > 0 and len(candidate) > 0, "the parser should return sentences"
 
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="at least 1 word"):
         rouge_l(candidate, reference)

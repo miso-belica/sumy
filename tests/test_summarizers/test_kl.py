@@ -33,7 +33,7 @@ def test_numpy_not_installed():
     kl_module.numpy = None
 
     try:
-        with pytest.raises(ValueError):
+        with pytest.raises(ValueError, match="KL summarizer requires NumPy"):
             summarizer(build_document(), 10)
     finally:
         kl_module.numpy = numpy

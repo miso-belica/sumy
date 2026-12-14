@@ -16,7 +16,7 @@ def test_numpy_not_installed():
     numpy = lsa_module.numpy
     lsa_module.numpy = None
 
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="LSA summarizer requires NumPy"):
         summarizer(build_document(), 10)
 
     lsa_module.numpy = numpy

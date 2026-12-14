@@ -23,7 +23,7 @@ def test_ok_custom_stopwords_file():
 
 
 def test_custom_stop_words_file_not_found():
-    with pytest.raises(IOError):
+    with pytest.raises(FileNotFoundError):
         read_stop_words(expand_resource_path("stopwords/klingon.txt"))
 
 
@@ -50,7 +50,7 @@ def test_supported_items_count(amount, expected_result):
 def test_unsupported_items_count():
     count = ItemsCount("Hacker")
 
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="invalid literal for int"):
         count([])
 
 

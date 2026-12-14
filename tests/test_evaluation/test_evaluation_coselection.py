@@ -5,12 +5,12 @@ from sumy.evaluation import f_score, precision, recall
 
 
 def test_precision_empty_evaluated():
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="at least 1 sentence"):
         precision((), ("s1", "s2", "s3", "s4", "s5"))
 
 
 def test_precision_empty_reference():
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="at least 1 sentence"):
         precision(("s1", "s2", "s3", "s4", "s5"), ())
 
 
@@ -40,12 +40,12 @@ def test_precision_equals():
 
 
 def test_recall_empty_evaluated():
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="at least 1 sentence"):
         recall((), ("s1", "s2", "s3", "s4", "s5"))
 
 
 def test_recall_empty_reference():
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="at least 1 sentence"):
         recall(("s1", "s2", "s3", "s4", "s5"), ())
 
 
@@ -75,12 +75,12 @@ def test_recall_equals():
 
 
 def test_basic_f_score_empty_evaluated():
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="at least 1 sentence"):
         f_score((), ("s1", "s2", "s3", "s4", "s5"))
 
 
 def test_basic_f_score_empty_reference():
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="at least 1 sentence"):
         f_score(("s1", "s2", "s3", "s4", "s5"), ())
 
 

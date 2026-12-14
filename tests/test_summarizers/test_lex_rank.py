@@ -23,7 +23,7 @@ def test_numpy_not_installed():
     numpy = lex_rank_module.numpy
     lex_rank_module.numpy = None
 
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="LexRank summarizer requires NumPy"):
         summarizer(build_document(), 10)
 
     lex_rank_module.numpy = numpy

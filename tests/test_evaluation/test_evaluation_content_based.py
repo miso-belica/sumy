@@ -23,11 +23,11 @@ def test_empty_model():
     model = TfDocumentModel(text, Tokenizer("czech"))
     empty_model = TfDocumentModel([])
 
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="can't be empty"):
         cosine_similarity(empty_model, empty_model)
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="can't be empty"):
         cosine_similarity(empty_model, model)
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="can't be empty"):
         cosine_similarity(model, empty_model)
 
 
@@ -58,7 +58,7 @@ def test_unit_overlap_empty():
     tokenizer = Tokenizer("english")
     model = TfDocumentModel("", tokenizer)
 
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="can't be empty"):
         unit_overlap(model, model)
 
 

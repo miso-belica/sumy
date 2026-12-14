@@ -64,5 +64,5 @@ def test_handle_wrong_format():
     wrong_args = DEFAULT_ARGS.copy()
     wrong_args.update({'--url': 'URL', '--format': 'text'})
 
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="Unsupported format of input document"):
         handle_arguments(wrong_args, default_input_stream=StringIO("Whatever."))

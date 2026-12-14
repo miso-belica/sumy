@@ -71,7 +71,7 @@ def test_mixed_cue_key():
 def test_cue_with_no_words():
     summarizer = EdmundsonSummarizer()
 
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="bonus words is empty"):
         summarizer.cue_method(build_document(), 10)
 
 
@@ -79,7 +79,7 @@ def test_cue_with_no_stigma_words():
     summarizer = EdmundsonSummarizer()
     summarizer.bonus_words = ("great", "very", "beautiful",)
 
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="stigma words is empty"):
         summarizer.cue_method(build_document(), 10)
 
 
@@ -87,7 +87,7 @@ def test_cue_with_no_bonus_words():
     summarizer = EdmundsonSummarizer()
     summarizer.stigma_words = ("useless", "bad", "spinach",)
 
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="bonus words is empty"):
         summarizer.cue_method(build_document(), 10)
 
 
@@ -199,7 +199,7 @@ def test_key_empty():
 def test_key_without_bonus_words():
     summarizer = EdmundsonSummarizer()
 
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="bonus words is empty"):
         summarizer.key_method(build_document(), 10)
 
 
@@ -285,7 +285,7 @@ def test_title_method_with_empty_document():
 def test_title_method_without_null_words():
     summarizer = EdmundsonSummarizer()
 
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="null words is empty"):
         summarizer.title_method(build_document(), 10)
 
 
@@ -384,7 +384,7 @@ def test_location_method_with_empty_document():
 def test_location_method_without_null_words():
     summarizer = EdmundsonSummarizer()
 
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="null words is empty"):
         summarizer.location_method(build_document(), 10)
 
 
