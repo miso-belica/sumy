@@ -13,8 +13,6 @@ class KLSummarizer(AbstractSummarizer):
     Source: http://www.aclweb.org/anthology/N09-1041
     """
 
-    stop_words = frozenset()
-
     def __call__(self, document, sentences_count):
         self._ensure_dependencies_installed()
 

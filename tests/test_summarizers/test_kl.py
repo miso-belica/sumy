@@ -177,6 +177,16 @@ def test_stop_words_are_matched_against_normalized_words(summarizer):
     assert frequencies == {"cat": 0.5, "sleep": 0.5}
 
 
+def test_capitalized_stop_words_are_normalized():
+    summarizer = KLSummarizer()
+    summarizer.stop_words = ["The", "AND", "I"]
+    sentence = Sentence("The cat and I sleep.", Tokenizer("english"))
+
+    frequencies = summarizer.compute_tf([sentence])
+
+    assert frequencies == {"cat": 0.5, "sleep": 0.5}
+
+
 def test_summarization_should_not_depend_on_letter_case(summarizer):
     """Words are normalized, so shouting the document must not change the summary."""
     sentences = [
