@@ -49,10 +49,7 @@ class HtmlParser(DocumentParser):
                 if self._contains_any(annotations, *self.SIGNIFICANT_TAGS):
                     words.extend(self.tokenize_words(text))
 
-        if words:
-            return tuple(words)
-        else:
-            return self.SIGNIFICANT_WORDS
+        return tuple(words)
 
     @cached_property
     def stigma_words(self):
@@ -62,10 +59,7 @@ class HtmlParser(DocumentParser):
                 if self._contains_any(annotations, "a", "strike", "s"):
                     words.extend(self.tokenize_words(text))
 
-        if words:
-            return tuple(words)
-        else:
-            return self.STIGMA_WORDS
+        return tuple(words)
 
     def _contains_any(self, sequence, *args):
         if sequence is None:
