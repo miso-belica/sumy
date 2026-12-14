@@ -178,10 +178,3 @@ ignore = ["E501"]
 # Ignore `F401` (unused imports) in all `__init__.py` files.
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["F401"]
-
-[tool.flake8]
-ignore = ["S001", "D100"]
-max-line-length = 160
-inline-quotes = "double"
-multiline-quotes = "double"
-docstring-quotes = "double"
