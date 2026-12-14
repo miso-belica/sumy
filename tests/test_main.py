@@ -109,6 +109,13 @@ def test_edmundson_reads_stigma_words_from_file(tmp_path):
     assert summarizer.stigma_words == frozenset(("bad", "worst"))
 
 
+def test_edmundson_without_cue_words_names_their_options():
+    args = docopt(main_doc, ['edmundson', '--text=Cats sleep.'], version=__version__)
+
+    with pytest.raises(ValueError, match="--bonus-words or --stigma-words"):
+        handle_arguments(args)
+
+
 def test_handle_wrong_format():
     wrong_args = DEFAULT_ARGS.copy()
     wrong_args.update({'--url': 'URL', '--format': 'text'})

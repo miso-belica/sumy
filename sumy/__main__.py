@@ -117,6 +117,9 @@ def handle_arguments(args, default_input_stream=sys.stdin, available_methods=AVA
         summarizer.bonus_words = read_stop_words(args["--bonus-words"])
     if summarizer_class is EdmundsonSummarizer and args["--stigma-words"]:
         summarizer.stigma_words = read_stop_words(args["--stigma-words"])
+    if summarizer_class is EdmundsonSummarizer and not (summarizer.bonus_words or summarizer.stigma_words):
+        raise ValueError("The document has no bonus or stigma words for the cue method of Edmundson. "
+            "Please give them with --bonus-words or --stigma-words.")
 
     return summarizer, parser, items_count
 
