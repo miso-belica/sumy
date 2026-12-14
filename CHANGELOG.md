@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.15.0 (2026-12-14)
 - **INCOMPATIBILITY:** Removed Python 2 compatibility layer.
 - **FIX:** Fixed the IDF of `LexRankSummarizer` to `log(N / n_w)` as defined in the paper http://tangra.si.umich.edu/~radev/lexrank/lexrank.pdf, so words in all sentences but one are no longer ignored.
 - **FEATURE:** Made `LexRankSummarizer` about 250x faster (2 000 sentences in 0.27s instead of 70s) by NumPy. See https://github.com/miso-belica/sumy/issues/109
