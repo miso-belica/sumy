@@ -176,6 +176,7 @@ extend-select = [
     "B",  # bugbear: likely bugs and design problems
     "C4",  # comprehensions
     "SIM",  # simplify
+    "RUF",  # ruff-specific rules
     # Clean already, enabled to stay that way
     "PLE",  # pylint errors
     "BLE",  # blind `except Exception`
@@ -193,6 +194,7 @@ extend-select = [
 ignore = [
     "E501",  # line length is left to the author
     "TRY003",  # long messages in `raise X(...)` are fine
+    "RUF001", "RUF002", "RUF003",  # sumy handles Greek, Cyrillic, CJK, ... text, so the "ambiguous" letters are intended
 ]
 
 # Ignore `F401` (unused imports) in all `__init__.py` files.
