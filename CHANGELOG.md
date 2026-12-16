@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased
-- **FIX:** `Tokenizer` keeps words with combining marks (Arabic harakat, Thai vowel signs, Hebrew niqqud).
+- **FIX:** `Tokenizer` keeps words with combining marks (Arabic harakat, Thai vowel signs, Hebrew niqqud) and summarizers ignore combining marks when matching stop words.
 
 ## 0.15.0 (2026-12-14)
 - **INCOMPATIBILITY:** Removed Python 2 compatibility layer.

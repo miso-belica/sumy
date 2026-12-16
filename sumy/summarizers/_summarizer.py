@@ -1,3 +1,4 @@
+import unicodedata
 from collections import namedtuple
 from operator import attrgetter
 
@@ -32,7 +33,11 @@ class AbstractSummarizer:
 
     @staticmethod
     def normalize_word(word):
-        return word.lower()
+        # Stop words are compared with the raw word before stemming, so marks (Arabic
+        # harakat and tanwin, Hebrew niqqud, decomposed accents) must not make a word
+        # miss its entry. NFC first so precomposed letters like "é" stay intact.
+        word = unicodedata.normalize("NFC", word.lower())
+        return "".join(c for c in word if not unicodedata.category(c).startswith("M"))
 
     @staticmethod
     def _get_best_sentences(sentences, count, rating, *args, **kwargs):
