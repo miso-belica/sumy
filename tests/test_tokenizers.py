@@ -57,6 +57,23 @@ def test_language_getter():
      "Ποιό είναι το κείμενο; Αυτό εδώ - και είναι έτοιμο! Τέλεια. Το στέλνω...",
      ('Ποιό', 'είναι', 'το', 'κείμενο', 'Αυτό', 'εδώ', 'και', 'είναι', 'έτοιμο', 'Τέλεια', 'Το', 'στέλνω'),
     ),
+    (
+        "arabic",
+        "قال محمد إن العلم نور، وهذا مهم جداً.",
+        ("قال", "محمد", "إن", "العلم", "نور", "وهذا", "مهم", "جداً"),
+    ),
+    (
+        # words with harakat (combining marks) are words too
+        "arabic",
+        "قَالَ مُحَمَّدٌ إِنَّ الْعِلْمَ نُورٌ.",
+        ("قَالَ", "مُحَمَّدٌ", "إِنَّ", "الْعِلْمَ", "نُورٌ"),
+    ),
+    (
+        # decomposed (NFD) accents are combining marks
+        "english",
+        "The nai\u0308ve cafe\u0301 owner.",
+        ("The", "nai\u0308ve", "cafe\u0301", "owner"),
+    ),
 ])
 def test_tokenize_sentence_to_words(language, sentence, expected_words):
     tokenizer = Tokenizer(language)

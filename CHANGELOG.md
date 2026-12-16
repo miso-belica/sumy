@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **FIX:** Fixed `Tokenizer` dropping every word with a combining mark, like Arabic words with harakat or tanwin (`مُحَمَّدٌ`, `جداً`), Thai words with vowel signs (`รัก`), Hebrew words with niqqud or words with decomposed accents, so all summarizers and ROUGE ignored them.
 
 ## 0.15.0 (2026-12-14)
 - **INCOMPATIBILITY:** Removed Python 2 compatibility layer.
