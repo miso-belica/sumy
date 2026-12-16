@@ -233,8 +233,10 @@ class Tokenizer:
 
     @staticmethod
     def _is_word(word):
-        if not word.isascii():
+        if Tokenizer._WORD_PATTERN.match(word):
+            return True
+        else:
             # `\w` does not match combining marks (Arabic harakat, Thai vowel signs, Hebrew niqqud,
             # decomposed Latin accents...), so check the word without them
-            word = "".join(c for c in word if not unicodedata.category(c).startswith("M"))
-        return bool(Tokenizer._WORD_PATTERN.match(word))
+            stripped = "".join(c for c in word if not unicodedata.category(c).startswith("M"))
+            return bool(Tokenizer._WORD_PATTERN.match(stripped))

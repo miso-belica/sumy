@@ -74,6 +74,18 @@ def test_language_getter():
         "The nai\u0308ve cafe\u0301 owner.",
         ("The", "nai\u0308ve", "cafe\u0301", "owner"),
     ),
+    (
+        # Thai vowel signs are combining marks
+        "thai",
+        "ฉันรักแมว",
+        ("ฉัน", "รัก", "แมว"),
+    ),
+    (
+        # Hebrew niqqud are combining marks
+        "hebrew",
+        "שָׁלוֹם עוֹלָם.",
+        ("שָׁלוֹם", "עוֹלָם"),
+    ),
 ])
 def test_tokenize_sentence_to_words(language, sentence, expected_words):
     tokenizer = Tokenizer(language)
