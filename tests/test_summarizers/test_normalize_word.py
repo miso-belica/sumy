@@ -10,8 +10,6 @@ from sumy.summarizers.sum_basic import SumBasicSummarizer
 from sumy.summarizers.text_rank import TextRankSummarizer
 from sumy.utils import get_stop_words
 
-from ..utils import build_document
-
 
 @pytest.mark.parametrize(("language", "text", "content_words"), [
     # tanwin on stop words (جدا, أيضا) from plain news text, reported in the review of PR 300
@@ -59,6 +57,22 @@ def test_tokenizer_words_all_match_arabic_stop_words():
     ("\u00c9T\u00c9", "été"),
     ("a\u0300", "à"),
     ("příliš", "příliš"),
+    # Thai vowel signs and tone marks are part of the word
+    ("รัก", "รัก"),
+    ("ขึ้น", "ขึ้น"),
+    # so are Devanagari vowel signs
+    ("किताब", "किताब"),
 ])
 def test_normalize_word(word, expected):
     assert LuhnSummarizer.normalize_word(word) == expected
+
+
+def test_thai_content_words_do_not_collide_with_stop_words():
+    summarizer = LuhnSummarizer()
+    summarizer.stop_words = get_stop_words("thai")
+
+    # "ขึ้น" and "คือ" are stop words, "ขน" (fur) and "คอ" (neck) differ only by their marks
+    words = ["ขน", "ขึ้น", "คอ", "คือ"]
+    kept = [w for w in words if summarizer.normalize_word(w) not in summarizer.stop_words]
+
+    assert kept == ["ขน", "คอ"]

@@ -33,11 +33,18 @@ class AbstractSummarizer:
 
     @staticmethod
     def normalize_word(word):
-        # Stop words are compared with the raw word before stemming, so marks (Arabic
-        # harakat and tanwin, Hebrew niqqud, decomposed accents) must not make a word
-        # miss its entry. NFC first so precomposed letters like "é" stay intact.
+        # Stop words are compared with the raw word before stemming, so optional marks
+        # (Arabic harakat and tanwin, Hebrew niqqud, decomposed accents) must not make a
+        # word miss its entry. NFC first so precomposed letters like "é" stay intact.
         word = unicodedata.normalize("NFC", word.lower())
-        return "".join(c for c in word if not unicodedata.category(c).startswith("M"))
+        return "".join(c for c in word if not AbstractSummarizer._is_optional_mark(c))
+
+    @staticmethod
+    def _is_optional_mark(char):
+        # Only the combining accents left after NFC and the Hebrew and Arabic marks are
+        # optional. In scripts like Thai or Devanagari the marks are vowels and tones,
+        # so dropping them would turn different words into the same one.
+        return unicodedata.category(char) == "Mn" and (char <= "\u036f" or "\u0591" <= char <= "\u06ff")
 
     @staticmethod
     def _get_best_sentences(sentences, count, rating, *args, **kwargs):
