@@ -1,6 +1,16 @@
+import importlib
+
 import pytest
 
 from sumy.nlp.tokenizers import Tokenizer
+
+
+def _needs_module(name):
+    try:
+        importlib.import_module(name)
+    except Exception:  # noqa: BLE001 - some builds raise TypeError or ValueError, not ImportError
+        return [pytest.mark.skip(reason=f"{name} is not usable on this Python")]
+    return []
 
 
 def test_missing_language():
@@ -74,17 +84,21 @@ def test_language_getter():
         "The nai\u0308ve cafe\u0301 owner.",
         ("The", "nai\u0308ve", "cafe\u0301", "owner"),
     ),
-    (
-        # Thai vowel signs are combining marks
+    # Thai and Hebrew need optional packages that do not install or import
+    # on every supported Python, so they are skipped where unavailable
+    pytest.param(
         "thai",
         "ฉันรักแมว",
         ("ฉัน", "รัก", "แมว"),
+        marks=_needs_module("pythainlp.tokenize"),
+        id="thai-vowel-signs",
     ),
-    (
-        # Hebrew niqqud are combining marks
+    pytest.param(
         "hebrew",
         "שָׁלוֹם עוֹלָם.",
         ("שָׁלוֹם", "עוֹלָם"),
+        marks=_needs_module("hebrew_tokenizer"),
+        id="hebrew-niqqud",
     ),
 ])
 def test_tokenize_sentence_to_words(language, sentence, expected_words):
