@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased
-- **FIX:** Fixed Tokenizer and summarizers ignoring words with diacritics, like vowelled Arabic, Thai or Hebrew words.
+- **FIX:** Fixed `Tokenizer` dropping words and summarizers missing stop words with diacritics, like vowelled Arabic or Hebrew.
 
 ## 0.15.0 (2026-12-14)
 - **INCOMPATIBILITY:** Removed Python 2 compatibility layer.
