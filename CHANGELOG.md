@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **FIX:** Fixed the `Thai` extra installing a `pythainlp` that fails to import, like 5.0.0 or any 5.0.5+ on Python 3.8.
 
 ## 0.15.1 (2026-12-19)
 - **FIX:** Fixed `Tokenizer` dropping words and summarizers missing stop words with diacritics, like vowelled Arabic or Hebrew.
