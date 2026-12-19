@@ -1,11 +1,6 @@
 /**
- * Installs the sumy wheel into a real Pyodide runtime and imports it.
- *
- * PEP 783 lets PyPI serve wheels for the PyEmscripten platform, and micropip installs them
- * straight from PyPI. sumy is pure Python, so its `py3-none-any` wheel is already the artifact
- * a browser needs -- what actually has to hold is that every dependency sumy declares *for
- * Emscripten* can be resolved and imported there. This checks exactly that, so a release
- * cannot silently stop being installable in the browser.
+ * Installs the sumy wheel into a real Pyodide runtime and imports every module of it, so a
+ * dependency that cannot be resolved or imported under Emscripten fails here, not in a browser.
  *
  * Usage: node check-wheel.mjs [path/to/sumy-*.whl]
  */

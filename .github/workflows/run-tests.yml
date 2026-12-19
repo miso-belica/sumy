@@ -126,13 +126,8 @@ jobs:
           CI: 1
           PYTHONDONTWRITEBYTECODE: 1
 
-  # sumy also has to keep working where it is not CPython on a normal operating system: PEP 783
-  # made PyPI accept wheels for the PyEmscripten platform, so `micropip.install("sumy")` runs
-  # in a browser. Nothing in the matrix above can catch a regression there -- the failure mode
-  # is a dependency that cannot be resolved under Emscripten at all, which only shows up when
-  # something actually resolves it. So this job installs the built wheel into a real Pyodide
-  # runtime and summarizes a document through docs/demo/sumy-browser.mjs, the same module the
-  # demo page uses.
+  # sumy also runs in a browser (docs/in-the-browser.md). Only resolving it under Emscripten
+  # catches a dependency that cannot be installed there, so this job does it in real Pyodide.
   pyodide:
     timeout-minutes: 20
     runs-on: ubuntu-latest

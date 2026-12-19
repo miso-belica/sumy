@@ -66,11 +66,8 @@ classifiers = [
     "Programming Language :: Python :: Implementation :: CPython",
     "Programming Language :: Python :: Implementation :: PyPy",
 ]
-# The `sys_platform != 'emscripten'` markers below are what makes sumy installable in a
-# browser: micropip has to resolve every requirement, and these three cannot be resolved under
-# Emscripten or have nothing to do there. The code paths behind them import lazily and say
-# what is missing, so `pip install sumy` is unchanged everywhere else. Which ones and why:
-# docs/in-the-browser.md.
+# The `sys_platform != 'emscripten'` markers keep these out of a browser install, where they
+# cannot be resolved or are not needed. Why each one: docs/in-the-browser.md.
 dependencies = [
     # 0.6.1 was docopt's first release, docopt-ng's is 0.6.3
     "docopt-ng>=0.6.3; sys_platform != 'emscripten'",

@@ -38,9 +38,7 @@ class HtmlParser(DocumentParser):
     def __init__(self, html_content, tokenizer, url=None):
         super().__init__(tokenizer)
 
-        # Imported here, not at module level: breadability requires docopt, which PyPI only
-        # carries as a source distribution, so it cannot be installed under Emscripten. That
-        # must not stop the plaintext side of sumy from being imported in a browser.
+        # Imported here: sumy does not install breadability in a browser. See docs/in-the-browser.md.
         try:
             from breadability.readable import Article
         except ImportError as error:
