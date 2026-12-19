@@ -49,12 +49,14 @@ still reachable, with a caveat each:
 
 Three things have to happen in the page, and
 [`docs/demo/sumy-browser.mjs`](demo/sumy-browser.mjs) is a plain ES module that does all
-three -- import it instead of writing them again:
+three -- import it instead of writing them again. Import it from a release tag, not from the
+demo site, so a later change to the demo cannot break your page; replace `vX.Y.Z` with the
+sumy release you build on:
 
 ```html
 <script type="module">
   import { loadPyodide } from "https://cdn.jsdelivr.net/pyodide/v314.0.6/full/pyodide.mjs";
-  import { loadSumy, summarize } from "https://miso-belica.github.io/sumy/demo/sumy-browser.mjs";
+  import { loadSumy, summarize } from "https://cdn.jsdelivr.net/gh/miso-belica/sumy@vX.Y.Z/docs/demo/sumy-browser.mjs";
 
   const pyodide = await loadPyodide();
   await loadSumy(pyodide);
@@ -91,4 +93,4 @@ $ cd tools/wasm && npm ci && npm run check   # wheel installs, modules import, t
 ```
 
 To try an unreleased wheel in the demo page itself, serve the `docs` directory and pass the
-wheel's URL: `.../demo/?wheel=/demo/sumy-0.13.0-py3-none-any.whl`.
+wheel's URL: `.../demo/?wheel=/demo/sumy-<version>-py3-none-any.whl`.
