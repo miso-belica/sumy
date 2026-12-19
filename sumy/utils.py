@@ -1,5 +1,4 @@
 import pkgutil
-import sys
 from contextlib import closing
 from functools import wraps
 
@@ -36,11 +35,7 @@ _FETCH_TIMEOUT = (3, 60)
 
 
 def fetch_url(url, timeout=_FETCH_TIMEOUT):
-    if sys.platform == "emscripten":
-        return _fetch_url_in_browser(url)
-
-    # Imported here, not at module level: requests cannot open a socket under Emscripten, so
-    # sumy does not declare it there. Everything else in this module has to keep working.
+    # Imported here: sumy does not install requests in a browser. See docs/in-the-browser.md.
     try:
         import requests
     except ImportError as e:
@@ -52,25 +47,6 @@ def fetch_url(url, timeout=_FETCH_TIMEOUT):
     with closing(requests.get(url, headers=_HTTP_HEADERS, timeout=timeout)) as response:
         response.raise_for_status()
         return response.content
-
-
-def _fetch_url_in_browser(url):
-    """
-    Download a document with the browser's own HTTP client.
-
-    There are no sockets in a browser, so requests cannot work there; Pyodide offers a
-    synchronous XMLHttpRequest client instead. Two consequences of it being the browser's
-    client and not ours: the download is subject to the same-origin policy, so it only
-    succeeds for this page's own origin or a server sending CORS headers, and `timeout` does
-    not apply -- a synchronous request cannot carry one. `_HTTP_HEADERS` is not sent either;
-    a browser sets User-Agent itself and forbids overriding it.
-    """
-    from pyodide.http import pyxhr
-
-    response = pyxhr.get(url)
-    response.raise_for_status()
-
-    return response.content
 
 
 def cached_property(getter):

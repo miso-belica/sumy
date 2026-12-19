@@ -12,23 +12,22 @@ with `micropip`, instead of waiting for them to be built into the Pyodide distri
 
 sumy is pure Python, so it needs no wheel of its own for that platform -- the ordinary
 `sumy-*-py3-none-any.whl` is what runs in the browser. What did need work is the dependency
-list: `micropip` has to resolve every requirement, and three of sumy's cannot be resolved or
-used under Emscripten. They are declared `sys_platform != "emscripten"` in `pyproject.toml`:
+list: `micropip` has to resolve every requirement, and a page should download only what it
+uses. Three of sumy's are declared `sys_platform != "emscripten"` in `pyproject.toml`:
 
 | Dependency         | Why it is skipped in a browser                                             |
 | ------------------ | -------------------------------------------------------------------------- |
 | `breadability`     | requires `docopt`, which PyPI carries only as a source distribution        |
-| `requests`         | cannot open a socket in a browser                                          |
+| `requests`         | only `fetch_url` needs it, and summarizing text does not                   |
 | `docopt-ng`        | drives the `sumy` command line, and a browser has no terminal              |
 
 So a browser install summarizes plain text. The two things that dependency list pays for are
 still reachable, with a caveat each:
 
-* **`sumy.utils.fetch_url` works**, through Pyodide's own synchronous XMLHttpRequest client
-  rather than `requests`. It is the *browser* doing the download, so the same-origin policy
-  applies: only this page's origin, or a server sending CORS headers, will answer. Nothing can
-  be done about that from Python -- for any other page, fetch it through a proxy you control.
-  The `timeout` argument is ignored, since a synchronous request cannot carry one.
+* **`sumy.utils.fetch_url` works after `micropip.install("requests")`.** urllib3 sends the
+  download through the browser's own XMLHttpRequest, so the same-origin policy applies: only
+  the page's origin, or a server sending CORS headers, will answer. For any other page, fetch
+  it through a proxy you control. On the page's main thread `timeout` is ignored.
 * **`HtmlParser` needs a manual dependency dance.** micropip cannot resolve breadability
   (docopt is a source distribution) and cannot get lxml from PyPI -- but the Pyodide
   distribution *has* lxml, so installing the two without their dependency metadata works:

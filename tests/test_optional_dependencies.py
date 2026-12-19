@@ -2,9 +2,9 @@
 Tests for running sumy where some of its dependencies are unavailable.
 
 Pyodide/PyEmscripten cannot install every dependency sumy declares -- ``breadability`` pulls
-in ``docopt``, which has no wheel on PyPI at all -- and ``requests`` cannot open a socket in a
-browser anyway. Summarizing text in the browser must not depend on any of that, so the imports
-below have to survive those modules being missing.
+in ``docopt``, which has no wheel on PyPI at all -- and ``requests`` is left out there because
+summarizing text does not need it. So the imports below have to survive those modules being
+missing.
 
 Setting a module to ``None`` in ``sys.modules`` is what makes ``import`` of it fail; dropping
 sumy's own module forces it to be imported again under that condition. ``monkeypatch`` puts
@@ -71,29 +71,26 @@ def test_html_parser_names_the_dependency_that_actually_failed(monkeypatch):
         html.HtmlParser("<p>Hello.</p>", url=None, tokenizer=None)
 
 
-class FakeXhrResponse:
-    """The part of ``pyodide.http.pyxhr``'s response that fetch_url uses."""
+class FakeResponse:
+    """The part of a ``requests`` response that fetch_url uses."""
 
-    def __init__(self, content):
-        self.content = content
-        self.raised_for_status = False
+    content = b"<html>Downloaded in a tab.</html>"
 
     def raise_for_status(self):
-        self.raised_for_status = True
+        pass
+
+    def close(self):
+        pass
 
 
-def test_fetch_url_uses_the_browsers_own_http_client(monkeypatch):
-    """A browser has no sockets, but Pyodide offers a synchronous XMLHttpRequest client."""
-    response = FakeXhrResponse(b"<html>Downloaded in a tab.</html>")
+def test_fetch_url_uses_requests_in_the_browser_too(monkeypatch):
+    """urllib3 sends requests' downloads through the browser's own XMLHttpRequest there."""
     requested = []
-
-    pyxhr = types.SimpleNamespace(get=lambda url: requested.append(url) or response)
-    monkeypatch.setitem(sys.modules, "pyodide", types.ModuleType("pyodide"))
-    monkeypatch.setitem(sys.modules, "pyodide.http", types.SimpleNamespace(pyxhr=pyxhr))
+    fake_requests = types.SimpleNamespace(get=lambda url, **kwargs: requested.append(url) or FakeResponse())
+    monkeypatch.setitem(sys.modules, "requests", fake_requests)
     monkeypatch.setattr(sys, "platform", "emscripten")
 
-    utils = reimport_without(monkeypatch, "sumy.utils", missing="requests")
+    from sumy.utils import fetch_url
 
-    assert utils.fetch_url("https://example.com/") == b"<html>Downloaded in a tab.</html>"
+    assert fetch_url("https://example.com/") == b"<html>Downloaded in a tab.</html>"
     assert requested == ["https://example.com/"]
-    assert response.raised_for_status
