@@ -91,7 +91,10 @@ def test_language_getter():
         "thai",
         "ฉันรักแมว",
         ("ฉัน", "รัก", "แมว"),
-        marks=_needs_module("pythainlp.tokenize"),
+        marks=pytest.mark.skipif(
+            sys.version_info < (3, 9),
+            reason="pythainlp does not run on Python 3.8: 5.0.0 needs python-crfsuite, 5.2.0 uses dict[str, list]",
+        ),
         id="thai-vowel-signs",
     ),
     pytest.param(
