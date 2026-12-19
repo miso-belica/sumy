@@ -76,15 +76,10 @@ def test_language_getter():
         "The nai\u0308ve cafe\u0301 owner.",
         ("The", "nai\u0308ve", "cafe\u0301", "owner"),
     ),
-    # Thai and Hebrew need optional packages that do not import on every supported Python
     pytest.param(
         "thai",
         "ฉันรักแมว",
         ("ฉัน", "รัก", "แมว"),
-        marks=pytest.mark.skipif(
-            sys.version_info < (3, 9),
-            reason="pythainlp does not run on Python 3.8: 5.0.0 needs python-crfsuite, 5.2.0 uses dict[str, list]",
-        ),
         id="thai-vowel-signs",
     ),
     pytest.param(

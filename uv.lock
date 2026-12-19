@@ -1887,7 +1887,8 @@ requires-dist = [
     { name = "pyarabic", marker = "extra == 'arabic'", specifier = ">=0.6.14" },
     { name = "pycountry", specifier = ">=18.2.23" },
     { name = "pystempel", marker = "extra == 'polish'", specifier = ">=2.0.0" },
-    { name = "pythainlp", marker = "extra == 'thai'", specifier = ">=5.0.0" },
+    { name = "pythainlp", marker = "python_full_version >= '3.9' and extra == 'thai'", specifier = ">=5.0.1" },
+    { name = "pythainlp", marker = "python_full_version < '3.9' and extra == 'thai'", specifier = ">=5.0.1,<5.0.5" },
     { name = "requests", specifier = ">=2.32.4" },
     { name = "tinysegmenter", marker = "extra == 'japanese'", specifier = ">=0.3" },
 ]
