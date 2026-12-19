@@ -159,14 +159,11 @@ jobs:
         run: npm ci
         working-directory: tools/wasm
 
-      # Two separate checks on purpose: the first fails when a dependency or an import breaks
-      # under Emscripten, the second when summarizing itself does. Reading which one went red
-      # is most of the diagnosis.
-      - name: Check the wheel installs and imports under Pyodide
-        run: node tools/wasm/check-wheel.mjs
-
-      - name: Check summarizing works under Pyodide
-        run: node tools/wasm/check-demo.mjs
+      # check-wheel.mjs fails when a dependency or an import breaks under Emscripten,
+      # check-demo.mjs when summarizing itself does; the log names the one that went red.
+      - name: Check the wheel under Pyodide
+        run: npm run check
+        working-directory: tools/wasm
 
   # The `tests` job above pins everything through uv.lock, so it only ever proves that one
   # point in the supported range works. This job resolves every direct dependency to the

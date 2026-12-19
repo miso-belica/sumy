@@ -7,7 +7,7 @@
     "node": ">=20.11"
   },
   "scripts": {
-    "check-wheel": "node check-wheel.mjs"
+    "check": "node check-wheel.mjs && node check-demo.mjs"
   },
   "dependencies": {
     "pyodide": "314.0.6"

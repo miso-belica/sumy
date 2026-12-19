@@ -19,9 +19,7 @@ real Pyodide runtime (node 20.11+):
 
 ```sh
 $ uv build --wheel
-$ cd tools/wasm && npm ci && cd -
-$ node tools/wasm/check-wheel.mjs   # wheel installs, every module imports
-$ node tools/wasm/check-demo.mjs    # a document really gets summarized
+$ cd tools/wasm && npm ci && npm run check   # wheel installs, modules import, text gets summarized
 ```
 
 See @docs/in-the-browser.md for what does and does not work there.

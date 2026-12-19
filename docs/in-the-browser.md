@@ -87,9 +87,7 @@ CI runs both on every pull request and once more on the artifact of every releas
 
 ```sh
 $ uv build --wheel
-$ cd tools/wasm && npm ci && cd -
-$ node tools/wasm/check-wheel.mjs   # the wheel installs and every module imports
-$ node tools/wasm/check-demo.mjs    # a document really gets summarized
+$ cd tools/wasm && npm ci && npm run check   # wheel installs, modules import, text gets summarized
 ```
 
 To try an unreleased wheel in the demo page itself, serve the `docs` directory and pass the
