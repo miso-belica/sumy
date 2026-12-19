@@ -126,6 +126,40 @@ jobs:
           CI: 1
           PYTHONDONTWRITEBYTECODE: 1
 
+  # sumy also runs in a browser (docs/in-the-browser.md). Only resolving it under Emscripten
+  # catches a dependency that cannot be installed there, so this job does it in real Pyodide.
+  pyodide:
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      # No `uv python install`: `uv build` provisions its own interpreter, and nothing else in
+      # this job runs Python -- the checks below run in node.
+      - name: Build the wheel
+        run: uv build --wheel
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: tools/wasm/package-lock.json
+
+      - name: Install Pyodide
+        run: npm ci
+        working-directory: tools/wasm
+
+      # check-wheel.mjs fails when a dependency or an import breaks under Emscripten,
+      # check-demo.mjs when summarizing itself does; the log names the one that went red.
+      - name: Check the wheel under Pyodide
+        run: npm run check
+        working-directory: tools/wasm
+
   # The `tests` job above pins everything through uv.lock, so it only ever proves that one
   # point in the supported range works. This job resolves every direct dependency to the
   # oldest version pyproject.toml claims to accept, which is what a user gets when an older

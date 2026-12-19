@@ -1,7 +1,5 @@
 from string import punctuation
 
-from breadability.readable import Article
-
 from ..models.dom import ObjectDocumentModel, Paragraph, Sentence
 from ..utils import _FETCH_TIMEOUT, cached_property, fetch_url
 from .parser import DocumentParser
@@ -39,6 +37,18 @@ class HtmlParser(DocumentParser):
 
     def __init__(self, html_content, tokenizer, url=None):
         super().__init__(tokenizer)
+
+        # Imported here: sumy does not install breadability in a browser. See docs/in-the-browser.md.
+        try:
+            from breadability.readable import Article
+        except ImportError as error:
+            # `error` is in the message because breadability has its own dependencies: with
+            # breadability installed but lxml missing, "install breadability" is no help.
+            raise ValueError(
+                f"Parsing HTML requires breadability ({error}). "
+                "Please, install it by command 'pip install breadability' or use PlaintextParser."
+            ) from error
+
         self._article = Article(html_content, url)
 
     @cached_property

@@ -1,0 +1,15 @@
+{
+  "name": "sumy-wasm-tools",
+  "private": true,
+  "type": "module",
+  "description": "Checks that the sumy wheel installs and runs under Pyodide (PEP 783 PyEmscripten).",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "check": "node check-wheel.mjs && node check-demo.mjs"
+  },
+  "dependencies": {
+    "pyodide": "314.0.6"
+  }
+}

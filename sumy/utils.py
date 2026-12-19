@@ -2,7 +2,6 @@ import pkgutil
 from contextlib import closing
 from functools import wraps
 
-import requests
 from pycountry import languages
 
 _HTTP_HEADERS = {
@@ -36,6 +35,15 @@ _FETCH_TIMEOUT = (3, 60)
 
 
 def fetch_url(url, timeout=_FETCH_TIMEOUT):
+    # Imported here: sumy does not install requests in a browser. See docs/in-the-browser.md.
+    try:
+        import requests
+    except ImportError as e:
+        raise ValueError(
+            "Downloading a document requires requests. "
+            "Please, install it by command 'pip install requests' or pass the text to sumy yourself."
+        ) from e
+
     with closing(requests.get(url, headers=_HTTP_HEADERS, timeout=timeout)) as response:
         response.raise_for_status()
         return response.content
