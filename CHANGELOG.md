@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.15.1 (2026-12-19)
 - **FIX:** Fixed `Tokenizer` dropping words and summarizers missing stop words with diacritics, like vowelled Arabic or Hebrew.
 
 ## 0.15.0 (2026-12-14)

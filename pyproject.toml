@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sumy"
-version = "0.15.0"
+version = "0.15.1"
 description = "Module for automatic summarization of text documents and HTML pages."
 readme = "README.md"
 license = { text = "Apache License, Version 2.0" }
@@ -132,7 +132,7 @@ include = [
 ]
 
 [tool.bumpversion]
-current_version = "0.15.0"
+current_version = "0.15.1"
 commit = true
 tag = true
 
