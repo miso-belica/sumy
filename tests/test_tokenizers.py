@@ -1,3 +1,5 @@
+import sys
+
 import pytest
 
 from sumy.nlp.tokenizers import Tokenizer
@@ -56,6 +58,44 @@ def test_language_getter():
      "greek",
      "Ποιό είναι το κείμενο; Αυτό εδώ - και είναι έτοιμο! Τέλεια. Το στέλνω...",
      ('Ποιό', 'είναι', 'το', 'κείμενο', 'Αυτό', 'εδώ', 'και', 'είναι', 'έτοιμο', 'Τέλεια', 'Το', 'στέλνω'),
+    ),
+    (
+        "arabic",
+        "قال محمد إن العلم نور، وهذا مهم جداً.",
+        ("قال", "محمد", "إن", "العلم", "نور", "وهذا", "مهم", "جداً"),
+    ),
+    (
+        # words with harakat (combining marks) are words too
+        "arabic",
+        "قَالَ مُحَمَّدٌ إِنَّ الْعِلْمَ نُورٌ.",
+        ("قَالَ", "مُحَمَّدٌ", "إِنَّ", "الْعِلْمَ", "نُورٌ"),
+    ),
+    (
+        # decomposed (NFD) accents are combining marks
+        "english",
+        "The nai\u0308ve cafe\u0301 owner.",
+        ("The", "nai\u0308ve", "cafe\u0301", "owner"),
+    ),
+    # Thai and Hebrew need optional packages that do not import on every supported Python
+    pytest.param(
+        "thai",
+        "ฉันรักแมว",
+        ("ฉัน", "รัก", "แมว"),
+        marks=pytest.mark.skipif(
+            sys.version_info < (3, 9),
+            reason="pythainlp does not run on Python 3.8: 5.0.0 needs python-crfsuite, 5.2.0 uses dict[str, list]",
+        ),
+        id="thai-vowel-signs",
+    ),
+    pytest.param(
+        "hebrew",
+        "שָׁלוֹם עוֹלָם.",
+        ("שָׁלוֹם", "עוֹלָם"),
+        marks=pytest.mark.skipif(
+            sys.version_info >= (3, 15),
+            reason="hebrew_tokenizer imports sre_constants, which Python 3.15 removed",
+        ),
+        id="hebrew-niqqud",
     ),
 ])
 def test_tokenize_sentence_to_words(language, sentence, expected_words):
