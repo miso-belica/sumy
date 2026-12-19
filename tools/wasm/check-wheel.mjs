@@ -32,11 +32,11 @@ import pkgutil
 import sumy
 
 # Every module, so a new one that imports a browser-skipped dependency at module level fails
-# here. Only the command lines are left out: they need docopt-ng, which a browser skips.
+# here. Only sumy_eval's command line is left out: it needs docopt-ng, which a browser skips.
 failures = []
 for module in pkgutil.walk_packages(sumy.__path__, "sumy."):
     name = module.name
-    if name.endswith(".__main__"):
+    if name == "sumy.evaluation.__main__":
         continue
     try:
         importlib.import_module(name)

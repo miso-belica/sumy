@@ -71,6 +71,13 @@ def test_html_parser_names_the_dependency_that_actually_failed(monkeypatch):
         html.HtmlParser("<p>Hello.</p>", url=None, tokenizer=None)
 
 
+def test_command_line_summarizers_import_without_docopt(monkeypatch):
+    """The browser demo builds its summarizers the way the command line does."""
+    main = reimport_without(monkeypatch, "sumy.__main__", missing="docopt")
+
+    assert "lsa" in main.AVAILABLE_METHODS
+
+
 class FakeResponse:
     """The part of a ``requests`` response that fetch_url uses."""
 

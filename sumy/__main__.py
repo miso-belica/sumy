@@ -31,8 +31,6 @@ Options:
 
 import sys
 
-from docopt import docopt
-
 from . import __version__
 from .nlp.stemmers import Stemmer
 from .nlp.tokenizers import Tokenizer
@@ -65,6 +63,10 @@ AVAILABLE_METHODS = {
 
 
 def main(args=None):
+    # Imported here: the browser demo uses this module's summarizers, and a browser does not
+    # install docopt-ng.
+    from docopt import docopt
+
     args = docopt(__doc__, args, version=__version__)
     summarizer, parser, items_count = handle_arguments(args)
 
