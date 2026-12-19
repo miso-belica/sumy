@@ -12,7 +12,7 @@ import path from "node:path";
 import process from "node:process";
 import { loadPyodide } from "pyodide";
 
-import { loadSumy, summarize } from "../../docs/demo/sumy-browser.mjs";
+import { loadSumy, methods, summarize } from "../../docs/demo/sumy-browser.mjs";
 import { findWheel, mountWheel, runCheck } from "./wheel.mjs";
 
 const TEXT = `
@@ -30,27 +30,25 @@ async function main() {
 
   await loadSumy(pyodide, { wheel: wheelUrl });
 
-  const sentences = summarize(pyodide, {
-    text: TEXT,
-    language: "english",
-    method: "lsa",
-    sentenceCount: 2,
-  });
-
-  if (sentences.length !== 2) {
-    throw new Error(`Expected 2 sentences, got ${sentences.length}: ${JSON.stringify(sentences)}`);
-  }
-  // Extractive summarization returns sentences of the document verbatim, except that the
-  // tokenizer joins the lines they were wrapped over.
+  // Every method the page offers, since the page lets the reader pick any of them.
   const document = TEXT.replace(/\s+/g, " ");
-  for (const sentence of sentences) {
-    if (!document.includes(sentence.replace(/\s+/g, " "))) {
-      throw new Error(`Summary sentence is not part of the document: ${sentence}`);
+  for (const method of methods(pyodide)) {
+    const sentences = summarize(pyodide, { text: TEXT, language: "english", method, sentenceCount: 2 });
+
+    if (sentences.length !== 2) {
+      throw new Error(`${method}: expected 2 sentences, got ${sentences.length}: ${JSON.stringify(sentences)}`);
     }
+    // Extractive summarization returns sentences of the document verbatim, except that the
+    // tokenizer joins the lines they were wrapped over.
+    for (const sentence of sentences) {
+      if (!document.includes(sentence.replace(/\s+/g, " "))) {
+        throw new Error(`${method}: summary sentence is not part of the document: ${sentence}`);
+      }
+    }
+    console.log(`${method}: ${sentences.join(" | ")}`);
   }
 
-  console.log(`${path.basename(wheel)} summarizes under Pyodide ${pyodide.version}:`);
-  for (const sentence of sentences) console.log("  * " + sentence);
+  console.log(`${path.basename(wheel)} summarizes under Pyodide ${pyodide.version}.`);
 }
 
 await runCheck(main);

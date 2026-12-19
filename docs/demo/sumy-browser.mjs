@@ -20,13 +20,6 @@ const PUNKT_TAB_URL =
 const NLTK_DATA_DIRECTORY = "/nltk_data";
 
 /**
- * Summarizers usable with nothing but sumy, numpy and punkt_tab installed.
- *
- * The keys of `_SUMMARIZERS` in the bootstrap below, for a page to offer as a choice.
- */
-export const METHODS = ["lsa", "luhn", "lex_rank", "text_rank", "sum_basic", "kl", "reduction", "random"];
-
-/**
  * Languages needing no further packages.
  *
  * The ones left out (arabic, chinese, hebrew, japanese, korean, greek, polish, thai) each need
@@ -50,38 +43,21 @@ import nltk
 
 nltk.data.path.append(${JSON.stringify(NLTK_DATA_DIRECTORY)})
 
+from sumy.__main__ import AVAILABLE_METHODS, build_summarizer
 from sumy.nlp.stemmers import Stemmer
 from sumy.nlp.tokenizers import Tokenizer
 from sumy.parsers.plaintext import PlaintextParser
-from sumy.summarizers.kl import KLSummarizer
-from sumy.summarizers.lex_rank import LexRankSummarizer
-from sumy.summarizers.lsa import LsaSummarizer
-from sumy.summarizers.luhn import LuhnSummarizer
-from sumy.summarizers.random import RandomSummarizer
-from sumy.summarizers.reduction import ReductionSummarizer
-from sumy.summarizers.sum_basic import SumBasicSummarizer
-from sumy.summarizers.text_rank import TextRankSummarizer
 from sumy.utils import get_stop_words
 
-_SUMMARIZERS = {
-    "kl": KLSummarizer,
-    "lex_rank": LexRankSummarizer,
-    "lsa": LsaSummarizer,
-    "luhn": LuhnSummarizer,
-    "random": RandomSummarizer,
-    "reduction": ReductionSummarizer,
-    "sum_basic": SumBasicSummarizer,
-    "text_rank": TextRankSummarizer,
-}
+# The command line's methods, but edmundson: it needs bonus or stigma words, which plain text
+# only gets from headings.
+_sumy_methods = [name for name in AVAILABLE_METHODS if name != "edmundson"]
 
 
 def _sumy_summarize(text, language, method, sentence_count):
     """Summarize plain text, the same way sumy's own command line does."""
-    stemmer = Stemmer(language)
     parser = PlaintextParser.from_string(text, Tokenizer(language))
-
-    summarizer = _SUMMARIZERS[method](stemmer)
-    summarizer.stop_words = get_stop_words(language)
+    summarizer = build_summarizer(AVAILABLE_METHODS[method], get_stop_words(language), Stemmer(language), parser)
 
     return [str(sentence) for sentence in summarizer(parser.document, sentence_count)]
 `;
@@ -136,6 +112,16 @@ export async function loadSumy(pyodide, { wheel = "sumy", punktTabUrl = PUNKT_TA
   await installPunktTab(pyodide, download, punktTabUrl);
 
   pyodide.runPython(BOOTSTRAP);
+}
+
+/** The summarization methods a page can offer, once sumy is loaded. */
+export function methods(pyodide) {
+  const names = pyodide.globals.get("_sumy_methods");
+  try {
+    return names.toJs();
+  } finally {
+    names.destroy();
+  }
 }
 
 /**

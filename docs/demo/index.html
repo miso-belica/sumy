@@ -151,7 +151,7 @@
 <script type="module">
   import { loadPyodide } from "https://cdn.jsdelivr.net/pyodide/v314.0.6/full/pyodide.mjs";
 
-  import { LANGUAGES, METHODS, loadSumy, summarize } from "./sumy-browser.mjs";
+  import { LANGUAGES, loadSumy, methods, summarize } from "./sumy-browser.mjs";
 
   const SAMPLE_TEXT = `Automatic summarization is the process of shortening a set of data computationally, to create a subset that represents the most important or relevant information within the original content.
 Artificial intelligence algorithms are commonly developed and employed to achieve this, specialized for different types of data.
@@ -175,7 +175,7 @@ Such a summary might include verbal innovations, and good abstractive summarizat
     for (const value of values) {
       const option = document.createElement("option");
       option.value = value;
-      option.textContent = value.replace("_", " ");
+      option.textContent = value.replace("-", " ");
       select.append(option);
     }
   }
@@ -186,7 +186,6 @@ Such a summary might include verbal innovations, and good abstractive summarizat
   }
 
   fill(elements.language, LANGUAGES);
-  fill(elements.method, METHODS);
   elements.text.value = SAMPLE_TEXT;
 
   // Pyodide's own stderr is developer detail; what the reader needs is in the status line.
@@ -216,6 +215,8 @@ Such a summary might include verbal innovations, and good abstractive summarizat
     throw error;
   }
 
+  fill(elements.method, methods(pyodide));
+  elements.method.value = "lsa";
   report("Ready — sumy runs locally in this tab.");
   elements.run.disabled = false;
 
