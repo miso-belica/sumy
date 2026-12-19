@@ -16,20 +16,6 @@ import { loadPyodide } from "pyodide";
 
 import { findWheel, mountWheel, runCheck } from "./wheel.mjs";
 
-// Imported in a browser without breadability (docopt has no wheel) or requests (no sockets),
-// so these must not reach for either at import time.
-const REQUIRED_MODULES = [
-  "sumy.utils",
-  "sumy.nlp.tokenizers",
-  "sumy.nlp.stemmers",
-  "sumy.parsers.plaintext",
-  "sumy.parsers.html",
-  "sumy.summarizers.luhn",
-  "sumy.summarizers.lsa",
-  "sumy.summarizers.lex_rank",
-  "sumy.summarizers.text_rank",
-];
-
 async function main() {
   const wheel = findWheel(process.argv[2]);
   const pyodide = await loadPyodide();
@@ -41,9 +27,17 @@ async function main() {
 
   const failures = pyodide.runPython(`
 import importlib
+import pkgutil
 
+import sumy
+
+# Every module, so a new one that imports a browser-skipped dependency at module level fails
+# here. Only the command lines are left out: they need docopt-ng, which a browser skips.
 failures = []
-for name in ${JSON.stringify(REQUIRED_MODULES)}:
+for module in pkgutil.walk_packages(sumy.__path__, "sumy."):
+    name = module.name
+    if name.endswith(".__main__"):
+        continue
     try:
         importlib.import_module(name)
     except Exception as error:
