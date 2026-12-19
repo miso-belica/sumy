@@ -1,6 +1,6 @@
 # How to add new natural language support into Sumy
 
-Let's say [someone wants](https://github.com/miso-belica/sumy/issues/62) to summarize documents in the Russian language by the Sumy. The first thing you will need is a [tokenizer](docs/index.md#Tokenizer). So we can try if there is some support in Sumy.
+Let's say [someone wants](https://github.com/miso-belica/sumy/issues/62) to summarize documents in the Russian language by the Sumy. The first thing you will need is a [tokenizer](index.md#tokenizer). So we can try if there is some support in Sumy.
 
 ```python
 from sumy.nlp.tokenizers import Tokenizer
