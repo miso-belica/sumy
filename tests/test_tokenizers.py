@@ -1,4 +1,5 @@
 import importlib
+import sys
 
 import pytest
 
@@ -97,7 +98,10 @@ def test_language_getter():
         "hebrew",
         "שָׁלוֹם עוֹלָם.",
         ("שָׁלוֹם", "עוֹלָם"),
-        marks=_needs_module("hebrew_tokenizer"),
+        marks=pytest.mark.skipif(
+            sys.version_info >= (3, 15),
+            reason="hebrew_tokenizer imports sre_constants, which Python 3.15 removed",
+        ),
         id="hebrew-niqqud",
     ),
 ])
