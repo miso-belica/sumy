@@ -1,17 +1,8 @@
-import importlib
 import sys
 
 import pytest
 
 from sumy.nlp.tokenizers import Tokenizer
-
-
-def _needs_module(name):
-    try:
-        importlib.import_module(name)
-    except Exception:  # noqa: BLE001 - some builds raise TypeError or ValueError, not ImportError
-        return [pytest.mark.skip(reason=f"{name} is not usable on this Python")]
-    return []
 
 
 def test_missing_language():
@@ -85,8 +76,7 @@ def test_language_getter():
         "The nai\u0308ve cafe\u0301 owner.",
         ("The", "nai\u0308ve", "cafe\u0301", "owner"),
     ),
-    # Thai and Hebrew need optional packages that do not install or import
-    # on every supported Python, so they are skipped where unavailable
+    # Thai and Hebrew need optional packages that do not import on every supported Python
     pytest.param(
         "thai",
         "ฉันรักแมว",
