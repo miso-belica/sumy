@@ -234,6 +234,22 @@ def test_rouge_l_summary_level_scores_identical_summary_as_one():
     assert rouge_l_summary_level(candidates, reference) == pytest.approx(1)
 
 
+def test_rouge_l_summary_level_scores_a_sentence_longer_than_the_recursion_limit():
+    """
+    A transcript or a text without punctuation is one sentence of thousands of words.
+
+    The union LCS was reconstructed by a recursion one call deep per step of the path,
+    so sentences of several hundred words raised `RecursionError`.
+    """
+    text = " ".join(["one", "two", "three", "four", "five"] * 300)
+    reference = PlaintextParser(text, Tokenizer("english")).document.sentences
+    candidates = PlaintextParser(text, Tokenizer("english")).document.sentences
+
+    assert len(reference) == 1
+    assert len(reference[0].words) == 1500
+    assert rouge_l_summary_level(candidates, reference) == pytest.approx(1)
+
+
 def test_rouge_l_summary_level_does_not_count_a_candidate_word_more_than_once():
     """
     A word may be credited only as many times as the summary actually contains it.

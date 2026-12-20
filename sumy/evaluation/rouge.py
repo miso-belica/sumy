@@ -80,17 +80,19 @@ def _recon_lcs_with_positions(x, y):
     """
     table = _lcs(x, y)
 
-    def _recon(i, j):
-        if i == 0 or j == 0:
-            return []
-        elif x[i - 1] == y[j - 1]:
-            return [*_recon(i - 1, j - 1), (x[i - 1], i)]
+    # walk back from the end in a loop, a recursion would be one call deep per step
+    lcs = []
+    i, j = len(x), len(y)
+    while i > 0 and j > 0:
+        if x[i - 1] == y[j - 1]:
+            lcs.append((x[i - 1], i))
+            i, j = i - 1, j - 1
         elif table[i - 1, j] > table[i, j - 1]:
-            return _recon(i - 1, j)
+            i -= 1
         else:
-            return _recon(i, j - 1)
+            j -= 1
 
-    return tuple(_recon(len(x), len(y)))
+    return tuple(reversed(lcs))
 
 
 def rouge_n(evaluated_sentences, reference_sentences, n=2):

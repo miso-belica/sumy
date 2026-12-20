@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **FIX:** Fixed `rouge_l_summary_level` raising `RecursionError` for sentences of several hundred words, like a transcript without punctuation.
 - **FIX:** Fixed the `Thai` extra installing a `pythainlp` that fails to import, like 5.0.0 or any 5.0.5+ on Python 3.8.
 
 ## 0.15.1 (2026-12-19)
