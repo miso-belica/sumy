@@ -5,6 +5,7 @@ extras so the tokenizer tests can run:
 
 ```sh
 $ uv sync --all-extras
+$ uvx ruff check .   # CI fails on any finding; rules live in [tool.ruff] in pyproject.toml
 $ uv run pytest
 ```
 
