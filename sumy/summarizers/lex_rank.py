@@ -15,7 +15,8 @@ class LexRankSummarizer(AbstractSummarizer):
     Source: http://tangra.si.umich.edu/~radev/lexrank/lexrank.pdf
     """
     threshold = 0.1
-    epsilon = 0.1
+    epsilon = 1e-6
+    damping = 0.85
     def __call__(self, document, sentences_count):
         self._ensure_dependencies_installed()
 
@@ -28,7 +29,8 @@ class LexRankSummarizer(AbstractSummarizer):
 
         matrix = self._create_matrix(sentences_words, self.threshold, tf_metrics, idf_metrics)
         scores = self.power_method(matrix, self.epsilon)
-        ratings = dict(zip(document.sentences, scores))
+        # rounded, so rounding errors do not reorder sentences with equal scores
+        ratings = dict(zip(document.sentences, numpy.round(scores / scores.max(), 9)))
 
         return self._get_best_sentences(document.sentences, sentences_count, ratings)
 
@@ -97,8 +99,14 @@ class LexRankSummarizer(AbstractSummarizer):
         # threshold and normalize in place, so only one |sentences|×|sentences| matrix is ever allocated
         numpy.greater(matrix, threshold, out=matrix)
         degrees = matrix.sum(axis=1)
-        degrees[degrees == 0] = 1
+        empty = degrees == 0
+        degrees[empty] = 1
         matrix /= degrees[:, numpy.newaxis]
+        # equations 8 and 9 of the paper with d = 1 - damping, in place for the same reason
+        matrix *= self.damping
+        matrix += (1 - self.damping) / len(sentences)
+        # a sentence without weighted words has no similar sentence, so it links to every sentence
+        matrix[empty] = 1 / len(sentences)
 
         return matrix
 
