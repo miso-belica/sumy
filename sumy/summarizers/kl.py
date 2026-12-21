@@ -53,7 +53,7 @@ class KLSummarizer(AbstractSummarizer):
     def _get_content_words(self, words):
         normalized_words = self._normalize_words(words)
         normalized_content_words = self._filter_out_stop_words(normalized_words)
-        return normalized_content_words
+        return [self.stem_word(w) for w in normalized_content_words]
 
     def compute_tf(self, sentences):
         """
