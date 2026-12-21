@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **INCOMPATIBILITY:** `LexRankSummarizer` can pick different sentences, because it now uses the damping factor from the paper.
 
 ## 0.15.2 (2026-12-22)
 - **FIX:** Fixed `KLSummarizer` ignoring the given `stemmer`.
