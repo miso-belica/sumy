@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **FIX:** Fixed `LexRankSummarizer` omitting the damping factor of the paper and stopping its power iteration too early. Summaries can change.
 
 ## 0.15.2 (2026-12-22)
 - **FIX:** Fixed `KLSummarizer` ignoring the given `stemmer`.

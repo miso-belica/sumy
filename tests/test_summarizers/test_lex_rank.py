@@ -215,3 +215,61 @@ def test_power_method_should_return_finite():
     scores = LexRankSummarizer.power_method(matrix, LexRankSummarizer.epsilon)
 
     assert all(numpy.isfinite(scores))
+
+
+def test_matrix_is_damped():
+    """A damped matrix connects sentences which share no words."""
+    summarizer = LexRankSummarizer()
+    sentences = [["a", "b"], ["a", "c"], ["d", "e"], ["d", "f"]]
+
+    matrix = summarizer._create_matrix(sentences, summarizer.threshold, summarizer._compute_tf(sentences),
+        summarizer._compute_idf(sentences))
+
+    assert matrix.min() == pytest.approx(0.15 / len(sentences))
+
+
+def test_scores_match_table_2_of_the_paper():
+    """Similarities of figure 1 and LexRank scores of table 2 (threshold 0.1) of Erkan and Radev (2004)."""
+    similarities = numpy.array([
+        [1.00, 0.45, 0.02, 0.17, 0.03, 0.22, 0.03, 0.28, 0.06, 0.06, 0.00],
+        [0.45, 1.00, 0.16, 0.27, 0.03, 0.19, 0.03, 0.21, 0.03, 0.15, 0.00],
+        [0.02, 0.16, 1.00, 0.03, 0.00, 0.01, 0.03, 0.04, 0.00, 0.01, 0.00],
+        [0.17, 0.27, 0.03, 1.00, 0.01, 0.16, 0.28, 0.17, 0.00, 0.09, 0.01],
+        [0.03, 0.03, 0.00, 0.01, 1.00, 0.29, 0.05, 0.15, 0.20, 0.04, 0.18],
+        [0.22, 0.19, 0.01, 0.16, 0.29, 1.00, 0.05, 0.29, 0.04, 0.20, 0.03],
+        [0.03, 0.03, 0.03, 0.28, 0.05, 0.05, 1.00, 0.06, 0.00, 0.00, 0.01],
+        [0.28, 0.21, 0.04, 0.17, 0.15, 0.29, 0.06, 1.00, 0.25, 0.20, 0.17],
+        [0.06, 0.03, 0.00, 0.00, 0.20, 0.04, 0.00, 0.25, 1.00, 0.26, 0.38],
+        [0.06, 0.15, 0.01, 0.09, 0.04, 0.20, 0.00, 0.20, 0.26, 1.00, 0.12],
+        [0.00, 0.00, 0.00, 0.01, 0.18, 0.03, 0.01, 0.17, 0.38, 0.12, 1.00],
+    ])
+    expected = [
+        0.6007, 0.8466, 0.3491, 0.7520, 0.5907, 0.7993, 0.3548, 1.0000, 0.5921, 0.6910, 0.5921,
+    ]
+    adjacency = (similarities > 0.1).astype(float)
+    matrix = adjacency / adjacency.sum(axis=1)[:, numpy.newaxis]
+    damping = 0.85
+    matrix = damping * matrix + (1 - damping) / len(matrix)
+
+    scores = LexRankSummarizer.power_method(matrix, LexRankSummarizer.epsilon)
+
+    assert list(scores / scores.max()) == pytest.approx(expected, abs=1e-3)
+
+
+def test_rows_of_the_matrix_sum_to_one_with_a_sentence_without_words():
+    summarizer = LexRankSummarizer()
+    sentences = [["a", "b"], ["a", "c"], [], ["d", "e"]]
+
+    matrix = summarizer._create_matrix(sentences, summarizer.threshold, summarizer._compute_tf(sentences),
+        summarizer._compute_idf(sentences))
+
+    assert list(matrix.sum(axis=1)) == pytest.approx([1.0] * len(sentences))
+
+
+def test_sentences_with_equal_scores_keep_document_order():
+    """No sentence shares a word with another one, so all scores are equal."""
+    document = build_document([f"a{c}px a{c}qx a{c}rx." for c in "abcdefg"])
+
+    summary = LexRankSummarizer()(document, 3)
+
+    assert summary == document.sentences[:3]
