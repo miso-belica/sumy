@@ -19,6 +19,8 @@ jobs:
     permissions:
       contents: write  # pushes the bump commit + tag to main
       id-token: write  # Required for OIDC trusted publishing
+    outputs:
+      tag: ${{ steps.new_tag.outputs.tag }}
 
     steps:
       - uses: actions/checkout@v7
@@ -62,6 +64,12 @@ jobs:
       - name: Build package
         run: uv build
 
+      # Before the push, so a broken Dockerfile stops the release while nothing is published.
+      - name: Build and check the Docker image
+        run: |
+          docker build --tag sumy .
+          docker run --rm sumy --version
+
       # Push before publishing: if this fails, nothing has reached PyPI yet, so there is
       # nothing to reconcile -- fix and re-run. If the publish step below fails instead, main
       # and the tag already correctly describe the release, so re-running just that step later
@@ -102,3 +110,32 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "${{ steps.new_tag.outputs.tag }}" --title "${{ steps.new_tag.outputs.tag }}" --notes-file release-notes.md
+
+  # A separate job, so the Docker Hub token never shares a runner with the tests and their
+  # dependencies, and a failed upload can be re-run without bumping the version again.
+  docker:
+    needs: release
+    runs-on: ubuntu-latest
+    environment: docker-hub  # holds DOCKERHUB_TOKEN, only for main and after a manual approval
+    permissions:
+      contents: read
+    env:
+      IMAGE: misobelica/sumy
+      TAG: ${{ needs.release.outputs.tag }}
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.release.outputs.tag }}
+          persist-credentials: false
+
+      - name: Build the Docker image
+        run: docker build --tag "$IMAGE:latest" --tag "$IMAGE:${TAG#v}" .
+
+      # A stored token, because Docker Hub offers OIDC only to organizations.
+      - name: Publish to Docker Hub
+        env:
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          echo "$DOCKERHUB_TOKEN" | docker login --username misobelica --password-stdin
+          docker push --all-tags "$IMAGE"

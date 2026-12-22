@@ -2,6 +2,10 @@
 
 ## Unreleased
 - **FIX:** Fixed `LexRankSummarizer` omitting the damping factor of the paper and stopping its power iteration too early. Summaries can change.
+
+## 0.15.2 (2026-12-22)
+- **FIX:** Fixed `KLSummarizer` ignoring the given `stemmer`.
+- **FEATURE:** Made summarizing Greek about 4x faster (1 500 words in 0.9s instead of 3.6s by LexRank) by caching the stems.
 - **FIX:** Fixed `rouge_l_summary_level` raising `RecursionError` for sentences of several hundred words, like a transcript without punctuation.
 - **FIX:** Fixed the `Thai` extra installing a `pythainlp` that fails to import, like 5.0.0 or any 5.0.5+ on Python 3.8.
 

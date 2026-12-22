@@ -1,6 +1,8 @@
 """The code of the stem_word function relies on the greek stemmer found in this python module
 greek-stemmer-pos (https://pypi.org/project/greek-stemmer-pos/).
 """
+from functools import lru_cache
+
 _TOTAL_TAGS = frozenset({
     'DDT', 'IDT', 'NNM', 'NNF', 'NNN', 'NNSM', 'NNSF', 'NNSN', 'NNPM', 'NNPF',
     'NNPN', 'NNPSM', 'NNPSF', 'NNPSN', 'VB', 'VBD', 'VBF', 'MD', 'VBS', 'VBDS',
@@ -11,6 +13,8 @@ _TOTAL_TAGS = frozenset({
 _CONSONANTS = frozenset('ΒΓΔΖΘΚΛΜΝΞΠΡΣΤΦΧΨ')
 
 
+# trying all the tags takes about 3 ms per word and words repeat a lot in a text
+@lru_cache(maxsize=100_000)
 def stem_word(word):
     """
     Stem_word() checks if the associated word has the correct tag and stems it.

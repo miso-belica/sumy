@@ -232,3 +232,10 @@ def test_the_sentences_should_be_in_different_order(summarizer):
     reversed_sentences = summarizer(reversed_document, "100%")
 
     assert tuple(reversed(sentences)) == reversed_sentences
+
+
+def test_compute_tf_should_count_word_stems():
+    summarizer = KLSummarizer(lambda word: word.rstrip("s"))
+    sentence = Sentence("dog dogs bird birds.", Tokenizer("english"))
+
+    assert summarizer.compute_tf([sentence]) == {"dog": 0.5, "bird": 0.5}

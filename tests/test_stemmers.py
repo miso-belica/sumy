@@ -37,6 +37,27 @@ def test_stemmer(language, word, stem):
     assert Stemmer(language)(word) == stem
 
 
+def test_greek_stemmer_should_stem_repeated_word_only_once(monkeypatch):
+    """Greek takes about 3 ms per word, because all the POS tags are tried."""
+    greek_library = pytest.importorskip("greek_stemmer").stemmer
+    stem_with_tag = greek_library.stem_word
+    calls = []
+
+    def counting_stem_word(word, tag):
+        calls.append((word, tag))
+        return stem_with_tag(word, tag)
+
+    monkeypatch.setattr(greek_library, "stem_word", counting_stem_word)
+
+    first_stem = Stemmer("greek")("θάλασσα")
+    first_calls = len(calls)
+    second_stem = Stemmer("greek")("θάλασσα")
+
+    assert first_calls > 0
+    assert len(calls) == first_calls
+    assert second_stem == first_stem
+
+
 def test_czech_stemmer_warns_at_the_caller_on_mixed_case():
     czech_stemmer = Stemmer('czech')
 
