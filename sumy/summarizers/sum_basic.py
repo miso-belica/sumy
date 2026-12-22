@@ -5,7 +5,7 @@ class SumBasicSummarizer(AbstractSummarizer):
     """
     SumBasic: a frequency-based summarization system that adjusts word frequencies as
     sentences are extracted.
-    Source: http://www.cis.upenn.edu/~nenkova/papers/ipm.pdf
+    Source: https://pmc.ncbi.nlm.nih.gov/articles/PMC7115785
     """
     def __call__(self, document, sentences_count):
         sentences = document.sentences
@@ -66,7 +66,10 @@ class SumBasicSummarizer(AbstractSummarizer):
 
     @staticmethod
     def _update_tf(word_freq, words_to_update):
-        for w in words_to_update:
+        # SumBasic squares the probability of each word in the chosen
+        # sentence once; a word repeated in that sentence is still one
+        # word, so it must not be squared once per occurrence.
+        for w in set(words_to_update):
             word_freq[w] *= word_freq[w]
         return word_freq
 

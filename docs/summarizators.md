@@ -30,7 +30,7 @@ Sumy's `HtmlParser` can extract such words from the HTML markup if the document 
 ## [LexRank](http://tangra.si.umich.edu/~radev/lexrank/lexrank.pdf) and [TextRank](https://web.eecs.umich.edu/~mihalcea/papers/mihalcea.emnlp04.pdf)
 **Unsupervised approach inspired by algorithms PageRank and HITS** - algorithms inspired on the world wide web. They try to find connections between the sentences and identify the ones connected with the most significant words/topics. You should read the original papers to find out if they are suitable for your use-case.    
     
-## [SumBasic](http://www.cis.upenn.edu/~nenkova/papers/ipm.pdf)
+## [SumBasic](https://pmc.ncbi.nlm.nih.gov/articles/PMC7115785)
 **Method often used as a baseline in the literature** - another one used to compare the score of the algorithms. I think you can use it if you want but it has no special advantage over the LSA or TextRank.
 
 ## [KL-Sum](http://www.aclweb.org/anthology/N09-1041)
