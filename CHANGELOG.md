@@ -6,6 +6,7 @@
 - **FIX:** Fixed `f_score` raising `ValueError` when given sentence iterators.
 - **FIX:** Fixed `read_stop_words` ignoring the first word of a file starting with a UTF-8 byte order mark.
 - **FIX:** Fixed `ReductionSummarizer` overrating a repeated sentence by summing the ratings of its copies.
+- **FIX:** Fixed `SumBasicSummarizer` over-discounting words repeated in a chosen sentence.
 
 ## 0.15.2 (2026-12-22)
 - **FIX:** Fixed `KLSummarizer` ignoring the given `stemmer`.
