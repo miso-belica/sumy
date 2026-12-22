@@ -201,3 +201,12 @@ def test_compute_ratings():
     assert ratings[s0] == 0
     assert ratings[s1] == -2
     assert ratings[s2] == -1
+
+
+def test_update_tf_squares_each_word_once():
+    summarizer = _build_summarizer(EMPTY_STOP_WORDS)
+    word_freq = {"cat": 0.5, "dog": 0.25}
+
+    updated = summarizer._update_tf(dict(word_freq), ["cat", "cat", "cat"])
+
+    assert updated == {"cat": 0.25, "dog": 0.25}

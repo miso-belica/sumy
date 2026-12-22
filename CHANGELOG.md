@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **FIX:** Fixed `SumBasicSummarizer` squaring the probability of a word once per occurrence in the chosen sentence instead of once per word, which over-discounted repeated words.
 
 ## 0.15.2 (2026-12-22)
 - **FIX:** Fixed `KLSummarizer` ignoring the given `stemmer`.
