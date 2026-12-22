@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 0.15.2 (2026-12-22)
 - **FIX:** Fixed `KLSummarizer` ignoring the given `stemmer`.
 - **FEATURE:** Made summarizing Greek about 4x faster (1 500 words in 0.9s instead of 3.6s by LexRank) by caching the stems.
 - **FIX:** Fixed `rouge_l_summary_level` raising `RecursionError` for sentences of several hundred words, like a transcript without punctuation.
