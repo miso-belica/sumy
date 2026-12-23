@@ -58,7 +58,8 @@ class TfDocumentModel:
         :returns int:
             Returns count of words in document.
         """
-        return self._terms.get(term, 0)
+        # Terms are stored lowercased, so look the term up the same way.
+        return self._terms.get(term.lower(), 0)
 
     def normalized_term_frequency(self, term, smooth=0.0):
         """
