@@ -1,3 +1,4 @@
+import re
 from string import punctuation
 
 from breadability.readable import Article
@@ -17,6 +18,9 @@ class HtmlParser(DocumentParser):
         "dfn",
         "em",
     )
+
+    # punctuation that starts a new word: an opening bracket or quote, and a sign with a space after it
+    _WORD_START_PATTERN = re.compile(r'[(\[{#$]|"\w|[&+/<=>|~-](?:\s|$)')
 
     @classmethod
     def from_string(cls, string, url, tokenizer):
@@ -67,6 +71,13 @@ class HtmlParser(DocumentParser):
 
         return any(item in sequence for item in args)
 
+    def _is_attached(self, previous_text, text):
+        """Tells whether the text follows the previous one without a space, like the comma after a link."""
+        if previous_text.endswith(("(", "[", "{")):
+            return True
+
+        return text[0] in punctuation and not self._WORD_START_PATTERN.match(text)
+
     @cached_property
     def document(self):
         # "a", "abbr", "acronym", "b", "big", "blink", "blockquote", "cite", "code",
@@ -86,8 +97,7 @@ class HtmlParser(DocumentParser):
                     sentences.append(Sentence(text, self._tokenizer, is_heading=True))
                 # skip <pre> nodes
                 elif not (annotations and "pre" in annotations):
-                    # be sure to not add empty space between word and punctuations
-                    current_text += "" + text if text[0] in punctuation else " " + text
+                    current_text += text if self._is_attached(current_text, text) else " " + text
 
             new_sentences = self.tokenize_sentences(current_text)
             sentences.extend(Sentence(s, self._tokenizer) for s in new_sentences)
