@@ -22,6 +22,13 @@ def test_ok_custom_stopwords_file():
     assert len(stop_words) == 4
 
 
+def test_custom_stop_words_file_with_byte_order_mark(tmp_path):
+    path = tmp_path / "stopwords.txt"
+    path.write_text("the\nand\n", encoding="utf-8-sig")
+
+    assert read_stop_words(str(path)) == {"the", "and"}
+
+
 def test_custom_stop_words_file_not_found():
     with pytest.raises(FileNotFoundError):
         read_stop_words(expand_resource_path("stopwords/klingon.txt"))

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **FIX:** Fixed `read_stop_words`, and so `--stopwords`, `--bonus-words` and `--stigma-words`, ignoring the first word of a UTF-8 file that starts with a byte order mark.
 
 ## 0.15.2 (2026-12-22)
 - **FIX:** Fixed `KLSummarizer` ignoring the given `stemmer`.
