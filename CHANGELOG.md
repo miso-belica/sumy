@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **FIX:** Fixed the ROUGE metrics comparing words case-sensitively, so `The` at the start of a sentence did not match `the` in the reference. Words are lowercased now, as in ROUGE-1.5.5 and in the cosine similarity and unit overlap of `sumy_eval`.
 
 ## 0.15.2 (2026-12-22)
 - **FIX:** Fixed `KLSummarizer` ignoring the given `stemmer`.
