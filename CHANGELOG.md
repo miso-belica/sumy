@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **FIX:** Fixed `HtmlParser` joining a word in a tag with an opening bracket, quote or sign after it, like `the docs(section 2)` or `cats& dogs`, and adding a space after an opening bracket.
 
 ## 0.15.2 (2026-12-22)
 - **FIX:** Fixed `KLSummarizer` ignoring the given `stemmer`.
