@@ -12,7 +12,8 @@ def _split_into_words(sentences):
     for s in sentences:
         if not isinstance(s, Sentence):
             raise (TypeError("Object in collection must be of type Sentence"))
-        full_text_words.extend(s.words)
+        # lowercased, as ROUGE-1.5.5 does
+        full_text_words.extend(w.lower() for w in s.words)
     return full_text_words
 
 

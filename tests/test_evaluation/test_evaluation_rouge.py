@@ -23,14 +23,14 @@ def test_get_ngrams():
 
 def test_split_into_words():
     sentences1 = PlaintextParser.from_string("One, two two. Two. Three.", Tokenizer("english")).document.sentences
-    assert _split_into_words(sentences1) == ["One", "two", "two", "Two", "Three"]
+    assert _split_into_words(sentences1) == ["one", "two", "two", "two", "three"]
     sentences2 = PlaintextParser.from_string("two two. Two. Three.", Tokenizer("english")).document.sentences
-    assert _split_into_words(sentences2) == ["two", "two", "Two", "Three"]
+    assert _split_into_words(sentences2) == ["two", "two", "two", "three"]
 
 
 def test_get_word_ngrams():
     sentences = PlaintextParser.from_string("This is a test.", Tokenizer("english")).document.sentences
-    expected_ngrams = {("This", "is"), ("is", "a"), ("a", "test")}
+    expected_ngrams = {("this", "is"), ("is", "a"), ("a", "test")}
     found_ngrams = _get_word_ngrams(2, sentences)
 
     assert Counter(expected_ngrams) == found_ngrams
@@ -39,7 +39,7 @@ def test_get_word_ngrams():
 def test_ngrams_for_more_sentences_should_not_return_words_at_boundaries():
     sentences = PlaintextParser.from_string("This is a pencil.\nThis is a eraser.\nThis is a book.", Tokenizer("english")).document.sentences
     expected_ngrams = Counter({
-        ("This", "is"): 3,
+        ("this", "is"): 3,
         ("is", "a"): 3,
         ("a", "pencil"): 1,
         ("a", "eraser"): 1,
@@ -83,6 +83,14 @@ def test_rouge_n():
     # assert rouge_n(candidate, [reference1, reference2], 2) == pytest.approx(3/18)
     # assert rouge_n(candidate, [reference1, reference2], 3) == pytest.approx(2/16)
     # assert rouge_n(candidate, [reference1, reference2], 4) == pytest.approx(1/14)
+
+
+@pytest.mark.parametrize("rouge", [rouge_1, rouge_2, rouge_l_sentence_level, rouge_l_summary_level])
+def test_rouge_ignores_the_case_of_words(rouge):
+    candidate = PlaintextParser("The cat sat on the mat.", Tokenizer("english")).document.sentences
+    reference = PlaintextParser("the cat sat on the mat.", Tokenizer("english")).document.sentences
+
+    assert rouge(candidate, reference) == pytest.approx(1.0)
 
 
 def test_rouge_n_rejects_reference_too_short_for_the_ngram_size():
