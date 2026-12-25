@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **FIX:** Fixed the location method of `EdmundsonSummarizer` missing the bonus of the first or last paragraph when the text starts or ends with a heading in a paragraph of its own.
 
 ## 0.15.2 (2026-12-22)
 - **FIX:** Fixed `KLSummarizer` ignoring the given `stemmer`.
