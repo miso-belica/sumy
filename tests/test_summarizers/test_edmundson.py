@@ -4,6 +4,8 @@ import time
 import pytest
 
 from sumy.nlp.stemmers import null_stemmer
+from sumy.nlp.tokenizers import Tokenizer
+from sumy.parsers.plaintext import PlaintextParser
 from sumy.summarizers.edmundson import EdmundsonSummarizer
 from sumy.summarizers.edmundson_location import EdmundsonLocationMethod
 
@@ -448,6 +450,19 @@ def test_location_method_rates_only_sentence_as_the_last_one_too():
     ratings = method.rate_sentences(document, w_h=0, w_p1=0, w_p2=0, w_s1=0, w_s2=1)
 
     assert list(ratings.values()) == [1, 1, 1]
+
+
+@pytest.mark.parametrize("text", [
+    "TITLE\n\nFirst one.\n\nMiddle one.\n\nLast one.",
+    "First one.\n\nMiddle one.\n\nLast one.\n\nTHE END",
+])
+def test_location_method_ignores_paragraphs_with_only_a_heading(text):
+    document = PlaintextParser.from_string(text, Tokenizer("english")).document
+    method = EdmundsonLocationMethod(null_stemmer, frozenset())
+
+    ratings = method.rate_sentences(document, w_h=0, w_p1=2, w_p2=1, w_s1=0, w_s2=0)
+
+    assert list(ratings.values()) == [2, 0, 1]
 
 
 def test_location_method_1():
