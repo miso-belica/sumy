@@ -171,7 +171,8 @@ class Tokenizer:
     SPECIAL_SENTENCE_TOKENIZERS: ClassVar[dict] = {
         # untrained Punkt, so LANGUAGE_EXTRA_ABREVS apply to it
         'ukrainian': partial(nltk.tokenize.punkt.PunktSentenceTokenizer, lang_vars=UkrainianLanguageVars()),
-        'hebrew': partial(nltk.RegexpTokenizer, r'\.\s+', gaps=True),
+        # a period is removed with the gap, "?" and "!" stay in the sentence
+        'hebrew': partial(nltk.RegexpTokenizer, r'(?:\.|(?<=[?!]))\s+', gaps=True),
         # optional terminator: a required one backtracks quadratically on text without it
         'japanese': partial(nltk.RegexpTokenizer, '[^　！？。]+[！？。]?'),
         'chinese': partial(nltk.RegexpTokenizer, '[^　！？。]+[！？。]?'),
