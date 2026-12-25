@@ -1,3 +1,7 @@
+import math
+
+import pytest
+
 from sumy.nlp.stemmers import Stemmer
 from sumy.summarizers.reduction import ReductionSummarizer
 
@@ -30,6 +34,15 @@ def test_two_sentences():
     assert len(returned) == 2
     assert str(returned[0]) == "I am that 1. sentence"
     assert str(returned[1]) == "And I am 2. winning prize"
+
+
+def test_repeated_sentence_is_rated_like_one_occurrence():
+    document = build_document(("alpha beta", "alpha beta"))
+
+    ratings = ReductionSummarizer().rate_sentences(document)
+
+    # one edge of 2 common words / (log 2 + log 2)
+    assert ratings[document.sentences[0]] == pytest.approx(1 / math.log(2))
 
 
 def test_stop_words_correctly_removed():

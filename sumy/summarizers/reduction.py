@@ -1,5 +1,4 @@
 import math
-from collections import defaultdict
 from itertools import combinations
 
 from ._summarizer import AbstractSummarizer
@@ -13,15 +12,17 @@ class ReductionSummarizer(AbstractSummarizer):
         return self._get_best_sentences(document.sentences, sentences_count, ratings)
 
     def rate_sentences(self, document):
-        sentences_words = [(s, self._to_words_set(s)) for s in document.sentences]
-        ratings = defaultdict(float)
+        sentences = document.sentences
+        sentences_words = [self._to_words_set(s) for s in sentences]
+        # by position, because equal sentences share one key of a dictionary
+        ratings = [0.0] * len(sentences)
 
-        for (sentence1, words1), (sentence2, words2) in combinations(sentences_words, 2):
+        for (i, words1), (j, words2) in combinations(enumerate(sentences_words), 2):
             rank = self._rate_sentences_edge(words1, words2)
-            ratings[sentence1] += rank
-            ratings[sentence2] += rank
+            ratings[i] += rank
+            ratings[j] += rank
 
-        return ratings
+        return dict(zip(sentences, ratings))
 
     def _to_words_set(self, sentence):
         words = map(self.normalize_word, sentence.words)
