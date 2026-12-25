@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **FIX:** Fixed the Greek `Tokenizer` dropping words next to quotes, brackets, the ano teleia `·`, an ellipsis, a dash or a line break.
 
 ## 0.15.2 (2026-12-22)
 - **FIX:** Fixed `KLSummarizer` ignoring the given `stemmer`.

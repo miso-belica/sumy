@@ -186,7 +186,8 @@ class Tokenizer:
         'japanese': JapaneseWordTokenizer(),
         'chinese': ChineseWordTokenizer(),
         'korean': KoreanWordTokenizer(),
-        'greek': nltk.RegexpTokenizer(r"[ ,;;.!?:-]+", gaps=True),
+        # any punctuation but the apostrophe, which is a part of words like "απ'"
+        'greek': nltk.RegexpTokenizer(r"[\s!-&(-/:-@\[-`{-~\u00a7\u00ab\u00b7\u00bb\u037e\u0387\u2010-\u205e]+", gaps=True),
         'arabic': ArabicWordTokenizer(),
         'thai': ThaiWordTokenizer(),
     }
