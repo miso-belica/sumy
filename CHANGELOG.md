@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **FEATURE:** Added `--output-format` (`text` or `json`) to `sumy_eval` for machine-readable JSON output. See https://github.com/miso-belica/sumy/issues/311
 
 ## 0.15.2 (2026-12-22)
 - **FIX:** Fixed `KLSummarizer` ignoring the given `stemmer`.
