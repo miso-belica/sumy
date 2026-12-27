@@ -33,7 +33,7 @@ class TextRankSummarizer(AbstractSummarizer):
 
     def rate_sentences(self, document):
         matrix = self._create_matrix(document)
-        ranks = self.power_method(matrix, self.epsilon)
+        ranks = self._power_method(matrix, self.epsilon)
         return dict(zip(document.sentences, ranks))
 
     def _create_matrix(self, document):
@@ -103,7 +103,7 @@ class TextRankSummarizer(AbstractSummarizer):
         return [self.stem_word(w) for w in words if w not in self._stop_words]
 
     @staticmethod
-    def power_method(matrix, epsilon):
+    def _power_method(matrix, epsilon):
         transposed_matrix = matrix.T
         sentences_count = len(matrix)
         p_vector = numpy.array([1.0 / sentences_count] * sentences_count)
