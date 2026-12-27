@@ -3,6 +3,7 @@
 ## Unreleased
 - **INCOMPATIBILITY:** `LexRankSummarizer` can pick different sentences, because it now uses the damping factor from the paper.
 - **INCOMPATIBILITY:** Made `power_method` of `LexRankSummarizer` and `TextRankSummarizer` private.
+- **FIX:** Fixed `f_score` raising `ValueError` when given sentence iterators.
 
 ## 0.15.2 (2026-12-22)
 - **FIX:** Fixed `KLSummarizer` ignoring the given `stemmer`.

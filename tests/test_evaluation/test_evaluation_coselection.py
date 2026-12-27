@@ -108,6 +108,12 @@ def test_basic_f_score_equals():
     assert result == pytest.approx(1.0)
 
 
+def test_f_score_accepts_iterators():
+    result = f_score(iter(("s1", "s2")), iter(("s2", "s3", "s4")))
+
+    assert result == pytest.approx(2 / 5)
+
+
 def test_f_score_1():
     sentences = (("s1",), ("s1", "s2", "s3", "s4", "s5"))
     result = f_score(*sentences, weight=2.0)
