@@ -36,6 +36,14 @@ def test_page_without_emphasis_or_links_has_no_cue_words():
     assert parser.stigma_words == ()
 
 
+def test_cue_words_in_adjacent_tags_are_not_joined():
+    html = "<p>Some <b>big</b> <b>cats</b> and <a href='/x'>small</a> <a href='/y'>dogs</a> sleep all day in the old town.</p>"
+    parser = HtmlParser.from_string(html, None, Tokenizer("english"))
+
+    assert parser.significant_words == ("big", "cats")
+    assert parser.stigma_words == ("small", "dogs")
+
+
 def test_no_whitespace_before_punctuation_characters():
     text = """
     <p>In <a href="/wiki/Informatica" title="Informatica">informatica</a>, il <b>parsing</b>,

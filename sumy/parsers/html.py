@@ -87,9 +87,13 @@ class HtmlParser(DocumentParser):
         self._article = Article(html_content, url)
 
     @cached_property
+    def _annotated_text(self):
+        return _SpacedTextHandler.parse(self._article.readable_dom)
+
+    @cached_property
     def significant_words(self):
         words = []
-        for paragraph in self._article.main_text:
+        for paragraph in self._annotated_text:
             for text, annotations in paragraph:
                 if self._contains_any(annotations, *self.SIGNIFICANT_TAGS):
                     words.extend(self.tokenize_words(text))
@@ -99,7 +103,7 @@ class HtmlParser(DocumentParser):
     @cached_property
     def stigma_words(self):
         words = []
-        for paragraph in self._article.main_text:
+        for paragraph in self._annotated_text:
             for text, annotations in paragraph:
                 if self._contains_any(annotations, "a", "strike", "s"):
                     words.extend(self.tokenize_words(text))
@@ -119,10 +123,8 @@ class HtmlParser(DocumentParser):
         # "h5", "h6", "i", "ins", "kbd", "li", "marquee", "menu", "ol", "pre", "q",
         # "s", "samp", "strike", "strong", "sub", "sup", "tt", "u", "ul", "var",
 
-        annotated_text = _SpacedTextHandler.parse(self._article.readable_dom)
-
         paragraphs = []
-        for paragraph in annotated_text:
+        for paragraph in self._annotated_text:
             sentences = []
 
             current_text = ""
