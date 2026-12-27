@@ -49,27 +49,20 @@ def test_no_whitespace_before_punctuation_characters():
     )
 
 
-
 @pytest.mark.parametrize(("html", "text"), [
-    ("This is described in <a href='/x'>the docs</a> (section 2).", "This is described in the docs (section 2)."),
+    ("See <a href='/x'>the docs</a> (section 2).", "See the docs (section 2)."),
+    ("The word (<b>bold</b>) is here.", "The word (bold) is here."),
     ("He said <i>loudly</i> \"stop it\" and left.", "He said loudly \"stop it\" and left."),
-    ("The new one costs <b>about</b> $5 there.", "The new one costs about $5 there."),
+    ("It costs <b>about</b> $5 there.", "It costs about $5 there."),
     ("They sell <b>cats</b> & <b>dogs</b> here.", "They sell cats & dogs here."),
     ("It is a <b>library</b> - not a framework.", "It is a library - not a framework."),
-    ("The word (<b>bold</b>) is in brackets.", "The word (bold) is in brackets."),
-])
-def test_whitespace_before_opening_punctuation(html, text):
-    parser = HtmlParser.from_string(f"<html><body><p>{html}</p></body></html>", None, Tokenizer("english"))
-
-    assert [str(s) for s in parser.document.sentences] == [text]
-
-
-@pytest.mark.parametrize(("html", "text"), [
-    ("The page of <b>John</b>'s dog is <b>here</b>.", "The page of John's dog is here."),
-    ("The bag was <b>re</b>-used by them \"many <i>times</i>\".", "The bag was re-used by them \"many times\"."),
+    ("The page of <b>John</b>'s dog.", "The page of John's dog."),
+    ("The bag was <b>re</b>-used.", "The bag was re-used."),
     ("She likes <i>cats</i>, <i>dogs</i>; and <i>birds</i>!", "She likes cats, dogs; and birds!"),
 ])
-def test_no_whitespace_before_closing_punctuation(html, text):
-    parser = HtmlParser.from_string(f"<html><body><p>{html}</p></body></html>", None, Tokenizer("english"))
+def test_whitespace_around_inline_tags(html, text):
+    # breadability drops paragraphs that are too short
+    long_sentence = "It rained all day in the old town, and nobody wanted to go outside for a walk."
+    parser = HtmlParser.from_string(f"<html><body><p>{html} {long_sentence}</p></body></html>", None, Tokenizer("english"))
 
-    assert [str(s) for s in parser.document.sentences] == [text]
+    assert [str(s) for s in parser.document.sentences] == [text, long_sentence]
