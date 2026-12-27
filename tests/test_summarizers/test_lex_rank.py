@@ -199,7 +199,7 @@ def test_power_method_should_return_different_scores_for_sentences():
         [0.7, 0, 0, 0.6, 0],
         [0.5, 0.123, 0, 0.111, 0.9],
     ])
-    scores = LexRankSummarizer.power_method(matrix, LexRankSummarizer.epsilon)
+    scores = LexRankSummarizer._power_method(matrix, LexRankSummarizer.epsilon)
 
     assert len(frozenset(scores.tolist())) > 1
 
@@ -212,7 +212,7 @@ def test_power_method_should_return_finite():
         [0.7, 0, 0, 0.6, 0],
         [0.5, 0.123, 0, 0.111, 0.9],
     ])
-    scores = LexRankSummarizer.power_method(matrix, LexRankSummarizer.epsilon)
+    scores = LexRankSummarizer._power_method(matrix, LexRankSummarizer.epsilon)
 
     assert all(numpy.isfinite(scores))
 
@@ -251,7 +251,7 @@ def test_scores_match_table_2_of_the_paper():
     damping = LexRankSummarizer.damping
     matrix = damping * matrix + (1 - damping) / len(matrix)
 
-    scores = LexRankSummarizer.power_method(matrix, LexRankSummarizer.epsilon)
+    scores = LexRankSummarizer._power_method(matrix, LexRankSummarizer.epsilon)
 
     assert list(scores / scores.max()) == pytest.approx(expected, abs=1e-3)
 
