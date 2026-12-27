@@ -102,6 +102,11 @@ def test_tokenize_sentence_to_words(language, sentence, expected_words):
     assert tokenizer.language == language
 
 
+@pytest.mark.parametrize("mark", list(".,:;\u037e!?·\u0387…-‐‑–—―\"«»“”‘’()[]{}/\\&*@#§\n\xa0"))
+def test_greek_words_are_split_at_punctuation(mark):
+    assert Tokenizer("greek").to_words(f"καλή{mark}μέρα") == ("καλή", "μέρα")
+
+
 @pytest.mark.parametrize(("language", "paragraph", "expected_sentences"), [
     pytest.param(
         "czech",
