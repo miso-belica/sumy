@@ -69,7 +69,7 @@ def get_stop_words(language):
 
 
 def read_stop_words(filename):
-    with open(filename, encoding="utf-8") as open_file:
+    with open(filename, encoding="utf-8-sig") as open_file:
         return parse_stop_words(open_file.read())
 
 

@@ -18,6 +18,8 @@ def f_score(evaluated_sentences, reference_sentences, weight=1.0):
     :returns float:
         Returns 0.0 <= P(E) <= 1.0
     """
+    evaluated_sentences = frozenset(evaluated_sentences)
+    reference_sentences = frozenset(reference_sentences)
     p = precision(evaluated_sentences, reference_sentences)
     r = recall(evaluated_sentences, reference_sentences)
 
