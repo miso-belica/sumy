@@ -174,6 +174,12 @@ def test_tokenize_sentence_to_words(language, sentence, expected_words):
         id="greek-extra-abbreviation",
     ),
     pytest.param(
+        "hebrew",
+        "מה שלומך? אני בסדר! תודה רבה. להתראות.",
+        ("מה שלומך?", "אני בסדר!", "תודה רבה", "להתראות."),
+        id="hebrew",
+    ),
+    pytest.param(
         "japanese",
         "１つ目の文章です。その次は何が来ますか？　「２つ目の文章」です。",
         ("１つ目の文章です。", "その次は何が来ますか？", "「２つ目の文章」です。"),
