@@ -28,7 +28,7 @@ class LexRankSummarizer(AbstractSummarizer):
         idf_metrics = self._compute_idf(sentences_words)
 
         matrix = self._create_matrix(sentences_words, self.threshold, tf_metrics, idf_metrics)
-        scores = self.power_method(matrix, self.epsilon)
+        scores = self._power_method(matrix, self.epsilon)
         # rounded, so rounding errors do not reorder sentences with equal scores
         ratings = dict(zip(document.sentences, numpy.round(scores, 9)))
 
@@ -108,7 +108,7 @@ class LexRankSummarizer(AbstractSummarizer):
         return matrix
 
     @staticmethod
-    def power_method(matrix, epsilon):
+    def _power_method(matrix, epsilon):
         transposed_matrix = matrix.T
         sentences_count = len(matrix)
         p_vector = numpy.array([1.0 / sentences_count] * sentences_count)
