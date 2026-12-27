@@ -34,3 +34,12 @@ existing style and prefixes.
 
 Purely internal work with no observable effect — a refactor, a typo in a comment, test-only
 changes — does not need an entry.
+
+## Opening issues and pull requests
+
+- **Explain the motivation.** Say why the issue or PR exists and what real-world project uses
+  sumy this way. If there is no real use case behind it, say so plainly. Never invent one.
+- **Show input and output.** Give the input as plain text or HTML, never as a URL, because pages
+  change or disappear. Show the code you ran, the actual output and the expected output.
+- **Reply in the review threads.** Answer each review comment in its own thread on the PR. Do not
+  post one summary comment that answers everything.
