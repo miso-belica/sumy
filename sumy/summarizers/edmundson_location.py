@@ -30,7 +30,8 @@ class EdmundsonLocationMethod(AbstractSummarizer):
 
     def _rate_sentences(self, document, significant_words, w_h, w_p1, w_p2, w_s1, w_s2):
         rated_sentences = {}
-        paragraphs = document.paragraphs
+        # a heading followed by an empty line is a paragraph without sentences
+        paragraphs = [p for p in document.paragraphs if p.sentences]
 
         for paragraph_order, paragraph in enumerate(paragraphs):
             sentences = paragraph.sentences

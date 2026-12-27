@@ -7,6 +7,7 @@
 - **FIX:** Fixed `read_stop_words` ignoring the first word of a file starting with a UTF-8 byte order mark.
 - **FIX:** Fixed `ReductionSummarizer` overrating a repeated sentence by summing the ratings of its copies.
 - **FIX:** Fixed `SumBasicSummarizer` over-discounting words repeated in a chosen sentence.
+- **FIX:** Fixed the location method of `EdmundsonSummarizer` missing the bonus of the first or last paragraph when the text starts or ends with a heading in a paragraph of its own.
 
 ## 0.15.2 (2026-12-22)
 - **FIX:** Fixed `KLSummarizer` ignoring the given `stemmer`.
