@@ -41,6 +41,14 @@ def test_dictionary_without_stop_words():
     assert expected == frozenset(dictionary.keys())
 
 
+def test_stop_words_do_not_count_as_content_words_with_the_same_stem():
+    document = build_document(("Actually, it clearly changes.", "Actual change.", "Clear."))
+    summarizer = LsaSummarizer(Stemmer("english"))
+    summarizer.stop_words = get_stop_words("english")
+
+    assert summarizer(document, 1) == (document.sentences[1],)
+
+
 def test_empty_document():
     document = build_document()
     summarizer = LsaSummarizer()

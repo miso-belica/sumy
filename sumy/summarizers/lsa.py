@@ -36,10 +36,13 @@ class LsaSummarizer(AbstractSummarizer):
         if numpy is None:
             raise ValueError("LSA summarizer requires NumPy. Please, install it by command 'pip install numpy'.")
 
+    def _content_stems(self, words):
+        words = map(self.normalize_word, words)
+        return (self.stem_word(w) for w in words if w not in self._stop_words)
+
     def _create_dictionary(self, document):
         """Creates mapping key = word, value = row index"""
-        words = map(self.normalize_word, document.words)
-        unique_words = frozenset(self.stem_word(w) for w in words if w not in self._stop_words)
+        unique_words = frozenset(self._content_stems(document.words))
 
         return {w: i for i, w in enumerate(unique_words)}
 
@@ -62,8 +65,7 @@ class LsaSummarizer(AbstractSummarizer):
         # create matrix |unique words|×|sentences| filled with zeroes
         matrix = numpy.zeros((words_count, sentences_count))
         for col, sentence in enumerate(sentences):
-            for word in map(self.stem_word, sentence.words):
-                # only valid words is counted (not stop-words, ...)
+            for word in self._content_stems(sentence.words):
                 if word in dictionary:
                     row = dictionary[word]
                     matrix[row, col] += 1
