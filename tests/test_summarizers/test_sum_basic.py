@@ -185,9 +185,7 @@ def test_compute_ratings():
     document = ObjectDocumentModel([Paragraph([s0, s1, s2])])
 
     ratings = summarizer._compute_ratings(document.sentences)
-    assert ratings[s0] == 0
-    assert ratings[s1] == -2
-    assert ratings[s2] == -1
+    assert ratings == [0, -2, -1]
 
     # Due to the frequency discounting, after finding sentence s0,
     # s2 should come before s1 since only two of its words get discounted
@@ -198,9 +196,25 @@ def test_compute_ratings():
     document = ObjectDocumentModel([Paragraph([s0, s1, s2])])
 
     ratings = summarizer._compute_ratings(document.sentences)
-    assert ratings[s0] == 0
-    assert ratings[s1] == -2
-    assert ratings[s2] == -1
+    assert ratings == [0, -2, -1]
+
+
+def test_repeated_sentence_copies_are_rated_separately():
+    """https://github.com/miso-belica/sumy/issues/326"""
+    document = build_document(
+        ("The river flooded the town on Monday.", "Subscribe to our newsletter."),
+        ("Trams in the town stopped at noon.", "Subscribe to our newsletter."),
+        ("Crews pumped the river water out of the town.",),
+    )
+    summarizer = _build_summarizer(EMPTY_STOP_WORDS)
+
+    returned = summarizer(document, 3)
+
+    assert list(map(str, returned)) == [
+        "The river flooded the town on Monday.",
+        "Subscribe to our newsletter.",
+        "Trams in the town stopped at noon.",
+    ]
 
 
 def test_update_tf_squares_each_word_once():

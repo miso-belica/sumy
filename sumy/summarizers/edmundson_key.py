@@ -40,12 +40,10 @@ class EdmundsonKeyMethod(AbstractSummarizer):
         words = map(self.stem_word, sentence.words)
         return sum(w in significant_words for w in words)
 
-    def rate_sentences(self, document, weight=0.5):
+    def _rate_sentences(self, document, weight=0.5):
         significant_words = self._compute_significant_words(document, weight)
+        return [self._rate_sentence(sentence, significant_words)
+            for sentence in document.sentences]
 
-        rated_sentences = {}
-        for sentence in document.sentences:
-            rated_sentences[sentence] = self._rate_sentence(sentence,
-                significant_words)
-
-        return rated_sentences
+    def rate_sentences(self, document, weight=0.5):
+        return dict(zip(document.sentences, self._rate_sentences(document, weight)))

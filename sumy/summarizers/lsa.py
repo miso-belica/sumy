@@ -28,9 +28,8 @@ class LsaSummarizer(AbstractSummarizer):
         matrix = self._compute_term_frequency(matrix)
         _u, sigma, v = singular_value_decomposition(matrix, full_matrices=False)
 
-        ranks = iter(self._compute_ranks(sigma, v))
-        return self._get_best_sentences(document.sentences, sentences_count,
-            lambda s: next(ranks))
+        ranks = self._compute_ranks(sigma, v)
+        return self._get_best_sentences(document.sentences, sentences_count, ranks)
 
     def _ensure_dependecies_installed(self):
         if numpy is None:

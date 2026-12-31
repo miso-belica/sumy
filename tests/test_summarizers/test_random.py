@@ -91,3 +91,21 @@ def test_less_than_10_words_should_be_returned():
 
     sentences = summarizer(document, partial(count, 10))
     assert 0 < sum(len(s.words) for s in sentences) <= 10
+
+
+def test_repeated_sentence_copies_are_rated_separately(monkeypatch):
+    """https://github.com/miso-belica/sumy/issues/326"""
+    document = build_document(
+        ("First sentence.", "Repeated."),
+        ("Middle sentence.", "Repeated."),
+        ("Last sentence.",),
+    )
+    summarizer = RandomSummarizer()
+
+    # assign the highest rating to only one copy of the repeated sentence
+    monkeypatch.setattr("sumy.summarizers.random.random.shuffle", lambda items: items.__setitem__(slice(None), [3, 4, 2, 0, 1]))
+
+    sentences = summarizer(document, 2)
+
+    assert list(map(str, sentences)) == ["First sentence.", "Repeated."]
+    assert sentences[1] is document.sentences[1]

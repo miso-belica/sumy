@@ -113,7 +113,6 @@ class KLSummarizer(AbstractSummarizer):
 
     def _compute_ratings(self, sentences):
         word_freq = self.compute_tf(sentences)
-        ratings = {}
 
         # every content word of a sentence is a content word of the document, so the
         # document's vocabulary gives all of them a place in the count arrays below
@@ -122,9 +121,11 @@ class KLSummarizer(AbstractSummarizer):
 
         # make it a list so that a sentence can be looked up by its position
         sentences_list = list(sentences)
+        # by position, because equal sentences share one key of a dictionary
+        ratings = [0] * len(sentences_list)
 
         # get all content words once for efficiency
-        sentences_as_words = [self._get_content_words_in_sentence(s) for s in sentences]
+        sentences_as_words = [self._get_content_words_in_sentence(s) for s in sentences_list]
 
         # the words of a sentence never change, so count them just once as well, into one
         # row of the table of counts
@@ -142,7 +143,7 @@ class KLSummarizer(AbstractSummarizer):
         candidates = numpy.arange(len(sentences_list))
 
         # Removes one sentence per iteration by adding to summary
-        while len(candidates) > 0:
+        for rank in range(len(sentences_list)):
             # calculates the joint frequency of every candidate with the summary at once
             joint_freq = self._joint_freq(
                 sentences_as_freq[candidates],
@@ -156,14 +157,12 @@ class KLSummarizer(AbstractSummarizer):
             # to consider and then add it into the summary
             index_to_remove = self._find_index_of_best_sentence(kls)
             best = candidates[index_to_remove]
-            best_sentence = sentences_list[best]
             summary_len += sentences_lengths[best]
             summary_freq += sentences_as_freq[best]
             candidates = numpy.delete(candidates, index_to_remove)
 
             # value is the iteration in which it was removed multiplied by -1 so that
             # the first sentences removed (the most important) have highest values
-            # a repeated sentence keeps the rating of its first pick
-            ratings.setdefault(best_sentence, -len(ratings))
+            ratings[best] = -rank
 
         return ratings
