@@ -8,10 +8,13 @@ class ReductionSummarizer(AbstractSummarizer):
     """Source: https://github.com/adamfabish/Reduction"""
 
     def __call__(self, document, sentences_count):
-        ratings = self.rate_sentences(document)
+        ratings = self._rate_sentences(document)
         return self._get_best_sentences(document.sentences, sentences_count, ratings)
 
     def rate_sentences(self, document):
+        return dict(zip(document.sentences, self._rate_sentences(document)))
+
+    def _rate_sentences(self, document):
         sentences = document.sentences
         sentences_words = [self._to_words_set(s) for s in sentences]
         # by position, because equal sentences share one key of a dictionary
@@ -22,7 +25,7 @@ class ReductionSummarizer(AbstractSummarizer):
             ratings[i] += rank
             ratings[j] += rank
 
-        return dict(zip(sentences, ratings))
+        return ratings
 
     def _to_words_set(self, sentence):
         words = map(self.normalize_word, sentence.words)

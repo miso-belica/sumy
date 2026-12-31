@@ -1,5 +1,3 @@
-from collections import defaultdict
-
 from ..nlp.stemmers import null_stemmer
 from ._summarizer import AbstractSummarizer
 from .edmundson_cue import EdmundsonCueMethod
@@ -57,32 +55,29 @@ class EdmundsonSummarizer(AbstractSummarizer):
         self._null_words = frozenset(map(self.stem_word, collection))
 
     def __call__(self, document, sentences_count):
-        ratings = defaultdict(int)
+        sentences = document.sentences
+        ratings = [0] * len(sentences)
 
         if self._cue_weight > 0.0:
             method = self._build_cue_method_instance()
-            ratings = self._update_ratings(ratings, method.rate_sentences(document), self._cue_weight)
+            ratings = self._update_ratings(ratings, method._rate_sentences(document), self._cue_weight)
         if self._key_weight > 0.0:
             method = self._build_key_method_instance()
-            ratings = self._update_ratings(ratings, method.rate_sentences(document), self._key_weight)
+            ratings = self._update_ratings(ratings, method._rate_sentences(document), self._key_weight)
         if self._title_weight > 0.0:
             method = self._build_title_method_instance()
-            ratings = self._update_ratings(ratings, method.rate_sentences(document), self._title_weight)
+            ratings = self._update_ratings(ratings, method._rate_sentences(document), self._title_weight)
         if self._location_weight > 0.0:
             method = self._build_location_method_instance()
-            location_ratings = method._rate_sentences(document)
-            return self._get_best_sentences(document.sentences, sentences_count,
-                lambda s: ratings[s] + self._location_weight * next(location_ratings))
+            ratings = self._update_ratings(ratings, method._rate_sentences(document), self._location_weight)
 
-        return self._get_best_sentences(document.sentences, sentences_count, ratings)
+        return self._get_best_sentences(sentences, sentences_count, ratings)
 
     def _update_ratings(self, ratings, new_ratings, weight):
-        assert len(ratings) == 0 or len(ratings) == len(new_ratings)
+        new_ratings = list(new_ratings)
+        assert len(ratings) == len(new_ratings)
 
-        for sentence, rating in new_ratings.items():
-            ratings[sentence] += weight * rating
-
-        return ratings
+        return [r + weight * nr for r, nr in zip(ratings, new_ratings)]
 
     def cue_method(self, document, sentences_count, bonus_word_value=1, stigma_word_value=1):
         summarization_method = self._build_cue_method_instance()

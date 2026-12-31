@@ -30,7 +30,7 @@ class LexRankSummarizer(AbstractSummarizer):
         matrix = self._create_matrix(sentences_words, self.threshold, tf_metrics, idf_metrics)
         scores = self._power_method(matrix, self.epsilon)
         # rounded, so rounding errors do not reorder sentences with equal scores
-        ratings = dict(zip(document.sentences, numpy.round(scores, 9)))
+        ratings = numpy.round(scores, 9)
 
         return self._get_best_sentences(document.sentences, sentences_count, ratings)
 

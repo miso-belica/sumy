@@ -23,7 +23,7 @@ class TextRankSummarizer(AbstractSummarizer):
         if not document.sentences:
             return ()
 
-        ratings = self.rate_sentences(document)
+        ratings = self._rate_sentences(document)
         return self._get_best_sentences(document.sentences, sentences_count, ratings)
 
     @staticmethod
@@ -32,9 +32,11 @@ class TextRankSummarizer(AbstractSummarizer):
             raise ValueError("TextRank summarizer requires NumPy. Please, install it by command 'pip install numpy'.")
 
     def rate_sentences(self, document):
+        return dict(zip(document.sentences, self._rate_sentences(document)))
+
+    def _rate_sentences(self, document):
         matrix = self._create_matrix(document)
-        ranks = self._power_method(matrix, self.epsilon)
-        return dict(zip(document.sentences, ranks))
+        return self._power_method(matrix, self.epsilon)
 
     def _create_matrix(self, document):
         """Create a stochastic matrix for TextRank.

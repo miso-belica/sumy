@@ -44,6 +44,10 @@ class EdmundsonCueMethod(AbstractSummarizer):
 
         return bonus_words_count, stigma_words_count
 
+    def _rate_sentences(self, document, bonus_word_weight=1, stigma_word_weight=1):
+        return [self._rate_sentence(sentence, bonus_word_weight,
+                stigma_word_weight) for sentence in document.sentences]
+
     def rate_sentences(self, document, bonus_word_weight=1, stigma_word_weight=1):
-        return {sentence: self._rate_sentence(sentence, bonus_word_weight,
-                stigma_word_weight) for sentence in document.sentences}
+        return dict(zip(document.sentences, self._rate_sentences(document,
+                bonus_word_weight, stigma_word_weight)))

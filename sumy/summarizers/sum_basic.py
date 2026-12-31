@@ -86,22 +86,21 @@ class SumBasicSummarizer(AbstractSummarizer):
 
     def _compute_ratings(self, sentences):
         word_freq = self._compute_tf(sentences)
-        ratings = {}
-
-        # make it a list so that it can be modified
-        sentences_list = list(sentences)
 
         # get all content words once for efficiency
         sentences_as_words = [self._get_content_words_in_sentence(s) for s in sentences]
+        # by position, because equal sentences share one key of a dictionary
+        indices = list(range(len(sentences_as_words)))
+        ratings = [0] * len(indices)
 
         # Removes one sentence per iteration by adding to summary
-        while len(sentences_list) > 0:
+        for rank in range(len(indices)):
             best_sentence_index = self._find_index_of_best_sentence(word_freq, sentences_as_words)
-            best_sentence = sentences_list.pop(best_sentence_index)
+            best_position = indices.pop(best_sentence_index)
 
-            # value is the iteration in which it was removed multiplied by -1 so that the first sentences removed (the most important) have highest values
-            # a repeated sentence keeps the rating of its first pick
-            ratings.setdefault(best_sentence, -len(ratings))
+            # value is the iteration in which it was removed multiplied by -1 so that
+            # the first sentences removed (the most important) have highest values
+            ratings[best_position] = -rank
 
             # update probabilities
             best_sentence_words = sentences_as_words.pop(best_sentence_index)

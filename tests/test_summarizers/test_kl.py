@@ -82,6 +82,24 @@ def test_repeated_sentence_keeps_rating_of_its_first_pick(empty_stop_words):
     assert list(map(str, returned)) == ["Cats eat fish daily."]
 
 
+def test_repeated_sentence_copies_have_distinct_ratings(empty_stop_words):
+    """https://github.com/miso-belica/sumy/issues/326"""
+    document = build_document((
+        "Dogs chase cats daily.",
+        "Cats eat fish daily.",
+        "Cats eat fish daily.",
+        "Birds sing songs loudly.",
+        "Trees grow tall slowly.",
+    ))
+    summarizer = KLSummarizer()
+    summarizer.stop_words = empty_stop_words
+
+    ratings = summarizer._compute_ratings(document.sentences)
+
+    assert len(ratings) == len(document.sentences)
+    assert len(set(ratings)) == len(document.sentences)
+
+
 def test_compute_word_freq(summarizer):
     words = ["one", "two", "three", "four"]
     freq = summarizer._compute_word_freq(words)

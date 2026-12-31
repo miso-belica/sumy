@@ -51,14 +51,20 @@ class AbstractSummarizer:
 
     @staticmethod
     def _get_best_sentences(sentences, count, rating, *args, **kwargs):
-        rate = rating
         if isinstance(rating, dict):
+            raise TypeError(
+                "Passing ratings as a dict is not supported; pass ratings in the order of sentences."
+            )
+
+        if callable(rating):
+            ratings = (rating(s, *args, **kwargs) for s in sentences)
+        else:
             assert not args
             assert not kwargs
-            def rate(s): return rating[s]
+            ratings = rating
 
-        infos = (SentenceInfo(s, o, rate(s, *args, **kwargs))
-            for o, s in enumerate(sentences))
+        infos = (SentenceInfo(s, o, r)
+            for o, (s, r) in enumerate(zip(sentences, ratings)))
 
         # sort sentences by rating in descending order
         infos = sorted(infos, key=attrgetter("rating"), reverse=True)

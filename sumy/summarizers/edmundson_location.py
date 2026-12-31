@@ -12,8 +12,7 @@ class EdmundsonLocationMethod(AbstractSummarizer):
     def __call__(self, document, sentences_count, w_h, w_p1, w_p2, w_s1, w_s2):
         ratings = self._rate_sentences(document, w_h, w_p1, w_p2, w_s1, w_s2)
 
-        return self._get_best_sentences(document.sentences, sentences_count,
-            lambda s: next(ratings))
+        return self._get_best_sentences(document.sentences, sentences_count, ratings)
 
     def _compute_significant_words(self, document):
         headings = document.headings
