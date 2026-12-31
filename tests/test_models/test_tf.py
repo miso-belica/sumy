@@ -113,3 +113,14 @@ def test_normalized_words_frequencies_with_smoothing_term():
     assert model.normalized_term_frequency("z", 0.5) == pytest.approx(0.5)
 
     assert model.most_frequent_terms() == ("e", "d", "c", "b", "a")
+
+
+def test_term_frequency_ignores_case():
+    # Words are stored lowercased, so a lookup must not depend on the
+    # casing of the queried term.
+    model = TfDocumentModel(("Cat", "cat", "DOG"))
+
+    assert model.term_frequency("Cat") == 2
+    assert model.term_frequency("CAT") == 2
+    assert model.term_frequency("Dog") == 1
+    assert model.normalized_term_frequency("CAT") == pytest.approx(1.0)
