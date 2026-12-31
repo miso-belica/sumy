@@ -218,6 +218,14 @@ def test_tokenize_paragraph_to_sentences(language, paragraph, expected_sentences
     assert tokenizer.language == language
 
 
+@pytest.mark.parametrize(("language", "sentences"), [
+    ("chinese", ("明天放假？！", "太好了！！")),
+    ("japanese", ("明日は休み？！", "やった！！")),
+])
+def test_keep_consecutive_sentence_terminators(language, sentences):
+    assert Tokenizer(language).to_sentences("".join(sentences)) == sentences
+
+
 @pytest.mark.parametrize("language", ["japanese", "chinese"])
 def test_tokenize_long_cjk_paragraph_without_terminator_in_linear_time(language):
     """https://github.com/miso-belica/sumy/security/advisories/GHSA-3hvc-5j3w-jxvf"""

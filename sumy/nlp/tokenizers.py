@@ -173,8 +173,8 @@ class Tokenizer:
         'ukrainian': partial(nltk.tokenize.punkt.PunktSentenceTokenizer, lang_vars=UkrainianLanguageVars()),
         'hebrew': partial(nltk.RegexpTokenizer, r'\.\s+', gaps=True),
         # optional terminator: a required one backtracks quadratically on text without it
-        'japanese': partial(nltk.RegexpTokenizer, '[^　！？。]+[！？。]?'),
-        'chinese': partial(nltk.RegexpTokenizer, '[^　！？。]+[！？。]?'),
+        'japanese': partial(nltk.RegexpTokenizer, '[^　！？。]+[！？。]*'),
+        'chinese': partial(nltk.RegexpTokenizer, '[^　！？。]+[！？。]*'),
         'korean': KoreanSentencesTokenizer,
         'greek': GreekSentencesTokenizer,
         'arabic': ArabicSentencesTokenizer,
