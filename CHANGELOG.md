@@ -8,6 +8,7 @@
 - **FIX:** Fixed `ReductionSummarizer` overrating a repeated sentence by summing the ratings of its copies.
 - **FIX:** Fixed `SumBasicSummarizer` over-discounting words repeated in a chosen sentence.
 - **FIX:** Fixed `EdmundsonSummarizer` rating all copies of a repeated sentence by the position of the last one.
+- **FIX:** Fixed `Tokenizer` dropping consecutive punctuation marks at the end of Chinese and Japanese sentences.
 
 ## 0.15.2 (2026-12-22)
 - **FIX:** Fixed `KLSummarizer` ignoring the given `stemmer`.
