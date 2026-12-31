@@ -450,6 +450,30 @@ def test_location_method_rates_only_sentence_as_the_last_one_too():
     assert list(ratings.values()) == [1, 1, 1]
 
 
+def test_location_method_rates_repeated_sentence_by_its_position():
+    # the ratings are 2, 2, 2, 3
+    document = build_document(("one two", "alpha beta"), ("three four",), ("alpha beta",))
+    summarizer = EdmundsonSummarizer()
+    summarizer.null_words = ("na",)
+
+    sentences = summarizer.location_method(document, 2)
+
+    assert list(map(str, sentences)) == ["one two", "alpha beta"]
+    assert sentences[1] is document.sentences[3]
+
+
+def test_mixed_methods_rate_repeated_sentence_by_its_position():
+    # the location ratings are 2, 2, 2, 3
+    document = build_document(("one two", "alpha beta"), ("three four",), ("alpha beta",))
+    summarizer = EdmundsonSummarizer(cue_weight=0)
+    summarizer.null_words = ("na",)
+
+    sentences = summarizer(document, 2)
+
+    assert list(map(str, sentences)) == ["one two", "alpha beta"]
+    assert sentences[1] is document.sentences[3]
+
+
 def test_location_method_1():
     document = build_document_from_string("""
         # na nb nc ha hb

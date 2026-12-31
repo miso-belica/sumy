@@ -10,11 +10,10 @@ class EdmundsonLocationMethod(AbstractSummarizer):
         self._null_words = null_words
 
     def __call__(self, document, sentences_count, w_h, w_p1, w_p2, w_s1, w_s2):
-        significant_words = self._compute_significant_words(document)
-        ratings = self._rate_sentences(document, significant_words, w_h, w_p1,
-            w_p2, w_s1, w_s2)
+        ratings = self._rate_sentences(document, w_h, w_p1, w_p2, w_s1, w_s2)
 
-        return self._get_best_sentences(document.sentences, sentences_count, ratings)
+        return self._get_best_sentences(document.sentences, sentences_count,
+            lambda s: next(ratings))
 
     def _compute_significant_words(self, document):
         headings = document.headings
@@ -28,8 +27,9 @@ class EdmundsonLocationMethod(AbstractSummarizer):
     def _is_null_word(self, word):
         return word in self._null_words
 
-    def _rate_sentences(self, document, significant_words, w_h, w_p1, w_p2, w_s1, w_s2):
-        rated_sentences = {}
+    def _rate_sentences(self, document, w_h=1, w_p1=1, w_p2=1, w_s1=1, w_s2=1):
+        # by position, because equal sentences share one key of a dictionary
+        significant_words = self._compute_significant_words(document)
         paragraphs = document.paragraphs
 
         for paragraph_order, paragraph in enumerate(paragraphs):
@@ -48,14 +48,12 @@ class EdmundsonLocationMethod(AbstractSummarizer):
                 if sentence_order == len(sentences) - 1:
                     rating += w_s2
 
-                rated_sentences[sentence] = rating
-
-        return rated_sentences
+                yield rating
 
     def _rate_sentence(self, sentence, significant_words):
         words = map(self.stem_word, sentence.words)
         return sum(w in significant_words for w in words)
 
     def rate_sentences(self, document, w_h=1, w_p1=1, w_p2=1, w_s1=1, w_s2=1):
-        significant_words = self._compute_significant_words(document)
-        return self._rate_sentences(document, significant_words, w_h, w_p1, w_p2, w_s1, w_s2)
+        ratings = self._rate_sentences(document, w_h, w_p1, w_p2, w_s1, w_s2)
+        return dict(zip(document.sentences, ratings))

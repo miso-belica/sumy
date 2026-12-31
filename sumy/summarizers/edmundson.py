@@ -70,7 +70,9 @@ class EdmundsonSummarizer(AbstractSummarizer):
             ratings = self._update_ratings(ratings, method.rate_sentences(document), self._title_weight)
         if self._location_weight > 0.0:
             method = self._build_location_method_instance()
-            ratings = self._update_ratings(ratings, method.rate_sentences(document), self._location_weight)
+            location_ratings = method._rate_sentences(document)
+            return self._get_best_sentences(document.sentences, sentences_count,
+                lambda s: ratings[s] + self._location_weight * next(location_ratings))
 
         return self._get_best_sentences(document.sentences, sentences_count, ratings)
 
