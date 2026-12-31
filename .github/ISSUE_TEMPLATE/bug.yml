@@ -1,0 +1,50 @@
+name: Bug report
+description: sumy gives a wrong summary or crashes
+labels: [bug]
+body:
+  - type: textarea
+    id: motivation
+    attributes:
+      label: How did you find it?
+      description: |
+        What were you doing with sumy when this happened? For example: "I summarize news articles
+        in Slovak for a newsletter and one sentence was there twice", or "I was reading the code
+        of LexRank". Any answer is fine, it just has to be true.
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Input text or HTML
+      description: |
+        The smallest text or HTML that reproduces the problem. Paste it, not a URL,
+        because pages change or disappear.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Code or command
+      description: How you ran sumy. Pseudo code is fine if it is clear.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual output
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected output
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: sumy version
+      placeholder: "0.15.2"
+    validations:
+      required: true

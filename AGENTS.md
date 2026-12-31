@@ -28,17 +28,18 @@ minimal change.
 
 ## Update the CHANGELOG for every change worth mentioning
 
-Add a line to the `## Unreleased` section of @CHANGELOG.md for anything an end user
-could notice: bug fixes, new features, new languages, dependency and support changes. Follow the
-existing style and prefixes.
+Add a line to the `## Unreleased` section of `CHANGELOG.md` for anything an end user
+could notice: bug fixes, new features, new languages, dependency and support changes. Use the
+existing prefixes and one brief, high-level sentence, without technical or implementation details.
 
 Purely internal work with no observable effect — a refactor, a typo in a comment, test-only
 changes — does not need an entry.
 
 ## Opening issues and pull requests
 
-- **Explain the motivation.** Say why the issue or PR exists and what real-world project uses
-  sumy this way. If there is no real use case behind it, say so plainly. Never invent one.
+- **Tell how it was found.** Say what you were doing with sumy when you hit the problem or missed
+  the feature. Finding it by reading the code or with a tool is a fine answer, so say that. If you
+  are an agent and don't know, ask the person you work for.
 - **Show input and output.** Give the input as plain text or HTML, never as a URL, because pages
   change or disappear. Show the code you ran, the actual output and the expected output.
 - **Reply in the review threads.** Answer each review comment in its own thread on the PR. Do not

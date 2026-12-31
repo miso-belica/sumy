@@ -1,0 +1,18 @@
+name: Feature request
+description: Suggest a new feature, option or language
+labels: [enhancement]
+body:
+  - type: textarea
+    id: motivation
+    attributes:
+      label: What do you need it for?
+      description: What are you trying to do with sumy, and where does it stop you? What do you do instead now?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should change? Show an example input text and the output you want, if it applies.
+    validations:
+      required: true
