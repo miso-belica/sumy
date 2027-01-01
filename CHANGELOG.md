@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **FIX:** Fixed `LsaSummarizer` counting stop words that share a stem with a content word, like "actually" and "actual".
 - **INCOMPATIBILITY:** `LexRankSummarizer` can pick different sentences, because it now uses the damping factor from the paper.
 - **INCOMPATIBILITY:** Made `power_method` of `LexRankSummarizer` and `TextRankSummarizer` private.
 - **FIX:** Fixed `f_score` raising `ValueError` when given sentence iterators.
