@@ -32,6 +32,13 @@ def test_empty_document():
     assert len(returned) == 0
 
 
+def test_empty_document_rating():
+    document = build_document()
+    summarizer = TextRankSummarizer()
+
+    assert summarizer.rate_sentences(document) == {}
+
+
 def test_single_sentence():
     document = build_document(("I am one sentence",))
     summarizer = TextRankSummarizer()
