@@ -32,6 +32,9 @@ class TextRankSummarizer(AbstractSummarizer):
             raise ValueError("TextRank summarizer requires NumPy. Please, install it by command 'pip install numpy'.")
 
     def rate_sentences(self, document):
+        if not document.sentences:
+            return {}
+
         matrix = self._create_matrix(document)
         ranks = self._power_method(matrix, self.epsilon)
         return dict(zip(document.sentences, ranks))
