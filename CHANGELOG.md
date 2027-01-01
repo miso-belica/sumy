@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **FIX:** Fixed `TextRankSummarizer.rate_sentences` raising `ZeroDivisionError` on an empty document.
 - **INCOMPATIBILITY:** `LexRankSummarizer` can pick different sentences, because it now uses the damping factor from the paper.
 - **INCOMPATIBILITY:** Made `power_method` of `LexRankSummarizer` and `TextRankSummarizer` private.
 - **FIX:** Fixed `f_score` raising `ValueError` when given sentence iterators.
