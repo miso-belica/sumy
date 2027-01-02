@@ -112,16 +112,6 @@ class ArabicWordTokenizer:
         return tokenize(text)
 
 
-class ArabicSentencesTokenizer:
-    @staticmethod
-    def tokenize(text):
-        try:
-            from pyarabic.araby import sentence_tokenize
-        except ImportError as e:
-            raise ValueError("Arabic tokenizer requires pyarabic. Please, install it with 'pip install pyarabic'.") from e
-        return sentence_tokenize(text)
-
-
 class ThaiWordTokenizer:
     @staticmethod
     def tokenize(text):
@@ -177,7 +167,8 @@ class Tokenizer:
         'chinese': partial(nltk.RegexpTokenizer, '[^　！？。]+[！？。]?'),
         'korean': KoreanSentencesTokenizer,
         'greek': GreekSentencesTokenizer,
-        'arabic': ArabicSentencesTokenizer,
+        # the same as pyarabic, but it splits after "!" and not after commas, colons and semicolons
+        'arabic': partial(nltk.RegexpTokenizer, r'(?<=[.!?؟\n])\s+', gaps=True),
         'thai': ThaiSentencesTokenizer,
     }
 
