@@ -16,6 +16,16 @@ def test_handle_plaintext_file_in_utf8(tmp_path):
     assert tuple(map(str, document.sentences)) == ("Čerešne sú zrelé.", "Jahody ešte nie.")
 
 
+def test_handle_reference_summary_with_byte_order_mark(tmp_path):
+    reference = tmp_path / "reference.txt"
+    reference.write_bytes("Cherries are ripe.".encode("utf-8-sig"))
+    args = docopt(main_doc, ["luhn", str(reference), "--text=Cherries are ripe. Strawberries are not."])
+
+    _, _, _, reference_summary = handle_arguments(args)
+
+    assert reference_summary == "Cherries are ripe."
+
+
 def test_handle_file_without_format(tmp_path):
     document = tmp_path / "document.txt"
     document.write_bytes(b"Cherries are ripe. Strawberries are not.")
