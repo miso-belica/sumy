@@ -1,7 +1,8 @@
+import pytest
 from docopt import docopt
 
 from sumy.evaluation.__main__ import __doc__ as main_doc
-from sumy.evaluation.__main__ import handle_arguments
+from sumy.evaluation.__main__ import handle_arguments, main
 
 
 def test_handle_plaintext_file_in_utf8(tmp_path):
@@ -69,3 +70,35 @@ def test_handle_plaintext_url(monkeypatch, tmp_path):
     _, document, _, _ = handle_arguments(args)
 
     assert tuple(map(str, document.sentences)) == ("Cherries are ripe.", "Strawberries are not.")
+
+
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-8-sig"])
+def test_handle_reference_summary_in_utf8(tmp_path, encoding):
+    reference = tmp_path / "reference.txt"
+    reference.write_text("Čerešne sú zrelé.", encoding=encoding)
+    args = docopt(main_doc, ["luhn", str(reference), "--text=Čerešne sú zrelé."])
+
+    _, _, _, reference_summary = handle_arguments(args)
+
+    assert reference_summary == "Čerešne sú zrelé."
+
+
+def test_main_scores_reference_with_byte_order_mark_like_without(tmp_path, capsys):
+    document = tmp_path / "document.txt"
+    document.write_text(
+        "The cat sat on the mat. Dogs bark at night. Birds sing in the morning. Fish swim in the sea.",
+        encoding="utf-8",
+    )
+    reference_text = "The cat sat on the mat. Dogs bark at night."
+    reference = tmp_path / "reference.txt"
+
+    reference.write_text(reference_text, encoding="utf-8")
+    main(["luhn", str(reference), f"--file={document}", "--length=2"])
+    expected = capsys.readouterr().out
+
+    reference.write_text(reference_text, encoding="utf-8-sig")
+    main(["luhn", str(reference), f"--file={document}", "--length=2"])
+    actual = capsys.readouterr().out
+
+    assert actual == expected
+    assert "Precision: 1.000000" in actual

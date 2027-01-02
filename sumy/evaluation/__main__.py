@@ -115,7 +115,7 @@ def handle_arguments(args, default_input_stream=sys.stdin):
     summarizer, parser, items_count = sumy_main.handle_arguments(args, default_input_stream, AVAILABLE_METHODS)
 
     with open(args["<reference_summary>"], "rb") as file:
-        reference_summary = file.read().decode("utf-8")
+        reference_summary = file.read().decode("utf-8-sig")
 
     return summarizer, parser.document, items_count, reference_summary
 
