@@ -5,6 +5,7 @@
 - **INCOMPATIBILITY:** Made `power_method` of `LexRankSummarizer` and `TextRankSummarizer` private.
 - **FIX:** Fixed `f_score` raising `ValueError` when given sentence iterators.
 - **FIX:** Fixed `read_stop_words` ignoring the first word of a file starting with a UTF-8 byte order mark.
+- **FIX:** Fixed the Arabic `Tokenizer` splitting sentences at commas and colons, and not splitting them after `!`.
 - **FIX:** Fixed `ReductionSummarizer` overrating a repeated sentence by summing the ratings of its copies.
 - **FIX:** Fixed `SumBasicSummarizer` over-discounting words repeated in a chosen sentence.
 - **FIX:** Fixed `EdmundsonSummarizer` rating all copies of a repeated sentence by the position of the last one.

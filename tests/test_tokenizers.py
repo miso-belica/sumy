@@ -208,6 +208,24 @@ def test_tokenize_sentence_to_words(language, sentence, expected_words):
         ),
         id="korean",
     ),
+    pytest.param(
+        "arabic",
+        "افتتحت الجامعة مكتبة جديدة، وحضر الطلاب. قال المدير: المكتبة مفتوحة! هل تفتح يوم الجمعة؟ لا أعرف... شكرا.",
+        (
+            "افتتحت الجامعة مكتبة جديدة، وحضر الطلاب.",
+            "قال المدير: المكتبة مفتوحة!",
+            "هل تفتح يوم الجمعة؟",
+            "لا أعرف...",
+            "شكرا.",
+        ),
+        id="arabic",
+    ),
+    pytest.param(
+        "arabic",
+        "مكتبة جديدة\n\nبلغت التكلفة 3.5 مليون.",
+        ("مكتبة جديدة", "بلغت التكلفة 3.5 مليون."),
+        id="arabic-heading-and-number",
+    ),
 ])
 def test_tokenize_paragraph_to_sentences(language, paragraph, expected_sentences):
     tokenizer = Tokenizer(language)
